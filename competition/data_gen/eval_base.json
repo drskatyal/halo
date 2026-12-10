@@ -1,0 +1,52 @@
+{
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "samples": 30,
+  "mean_overall": 0.9191,
+  "seeds": [
+    {
+      "seed": 42,
+      "metrics": {
+        "structure": 0.9333,
+        "impression_style": 0.8667,
+        "findings_layout": 0.7,
+        "declarative_clean": 0.9667,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 0.9667,
+        "number_keep": 0.8267,
+        "overall": 0.9178
+      }
+    },
+    {
+      "seed": 43,
+      "metrics": {
+        "structure": 0.9444,
+        "impression_style": 0.9,
+        "findings_layout": 0.7,
+        "declarative_clean": 0.9917,
+        "recommendations_sec": 0.9833,
+        "plain_summary": 0.9667,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 0.9667,
+        "number_keep": 0.8602,
+        "overall": 0.9237
+      }
+    },
+    {
+      "seed": 44,
+      "metrics": {
+        "structure": 0.9444,
+        "impression_style": 0.8667,
+        "findings_layout": 0.6,
+        "declarative_clean": 0.95,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 0.9444,
+        "number_keep": 0.9361,
+        "overall": 0.9157
+      }
+    }
+  ]
+}

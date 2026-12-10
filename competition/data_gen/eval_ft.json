@@ -1,0 +1,52 @@
+{
+  "model": "sanyamkatyal/inkling2-mini-geminireporter",
+  "samples": 30,
+  "mean_overall": 0.94,
+  "seeds": [
+    {
+      "seed": 42,
+      "metrics": {
+        "structure": 0.9889,
+        "impression_style": 0.9667,
+        "findings_layout": 0.8,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 0.95,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 0.8839,
+        "overall": 0.9544
+      }
+    },
+    {
+      "seed": 43,
+      "metrics": {
+        "structure": 0.977,
+        "impression_style": 0.931,
+        "findings_layout": 0.7931,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 0.9483,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 0.8826,
+        "overall": 0.9164
+      }
+    },
+    {
+      "seed": 44,
+      "metrics": {
+        "structure": 0.9889,
+        "impression_style": 0.9667,
+        "findings_layout": 0.8,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 0.95,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 0.8375,
+        "overall": 0.9492
+      }
+    }
+  ]
+}

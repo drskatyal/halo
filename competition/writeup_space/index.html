@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkling-2-Mini: Preference-Controlled Radiology Smart Generate (Halo ft-inkling)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #111827; background: #f9fafb; }
+    h1, h2, h3 { color: #0f172a; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; }
+    code, pre { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-size: 0.92em; }
+    pre { padding: 14px; overflow-x: auto; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 999px; font-size: 0.85em; font-weight: 600; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">White Circle Halo Competition</span>
+    <span class="badge">Track: ft-inkling</span>
+    <span class="badge">Partner: Modal</span>
+    <h1>Preference-Controlled Radiology Report Generation with Inkling-2-Mini</h1>
+    <p><strong>Team lead:</strong> @drskatyal</p>
+    <p><strong>Checkpoint:</strong> <a href="https://huggingface.co/sanyamkatyal/inkling2-mini-geminireporter-e2">sanyamkatyal/inkling2-mini-geminireporter-e2</a></p>
+    <p><strong>Dataset (15,246 reports):</strong> <a href="https://huggingface.co/datasets/sanyamkatyal/geminireporter-smart-generate-15k">sanyamkatyal/geminireporter-smart-generate-15k</a></p>
+  </div>
+
+  <div class="card">
+    <h2>1. What We Did and Why</h2>
+    <p>Radiologists dictate shorthand findings out of anatomical order, often with spoken self-corrections, and expect a complete, sign-ready report formatted to their personal preferences (declarative vs. narrative prose, subheaded vs. organ-lines vs. paragraph layout, numbered vs. bulleted impression, mm-no-space vs. cm measurements, and optional plain-language patient summaries) without inventing laterality, measurements, or prior comparisons.</p>
+    <p>We post-trained <code>thinkingmachines/Inkling-2-Mini</code> with Halo on a 15,246-example multi-modality dataset modeled on FlowRad (<code>geminireporter</code>) per-user reporting preferences, enabling single-GPU (1x H200 / 96 GB) on-premise deployment.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Method &amp; Dataset</h2>
+    <ul>
+      <li><strong>Dataset (15,246 reports):</strong> 14,996 train / 250 held-out test across CT (3,074), MRI including granular MSK finger/thumb/hand/wrist/knee/spine (5,548), Ultrasound (1,750), X-Ray (1,025), Mammography/PET-CT (1,024), MSK X-Ray/US (725), Pediatric (700), Nuclear Med/Cardiac MRI (700), and Fluoro/IR/DEXA (700), including ~30% normal studies.</li>
+      <li><strong>Teacher Distillation:</strong> Generated via Gemini Batch API (<code>models/gemini-4-hydrogen</code>, <code>LOW</code> thinking with <code>include_thoughts=True</code>) using <code>geminireporter</code>'s <code>USER PROFILE</code> preference directives and compact clinical safety prompt.</li>
+      <li><strong>Training (Halo SFT):</strong> 2 epochs on 1x NVIDIA H200 (Modal) using Halo's native LoRA (<code>lora_r=32</code>, <code>lora_alpha=64</code>, <code>max_length=8192</code>, <code>packing=true</code>, <code>reasoning_effort_field=reasoning_effort</code>). Epoch 1 ran 222 steps (<code>lr=1e-4</code>, 2h 56m, final <code>eval_loss=0.1335</code>, 95.7% token accuracy); Epoch 2 resumed from checkpoint-222 at <code>lr=5e-5</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. Results (3-Seed Evaluation: Seeds 42, 43, 44)</h2>
+    <p>Evaluated on 30 held-out test cases across 3 seeds (<code>batch_size=10</code>, <code>max_new_tokens=1800</code>, <code>temperature=0.2</code>, <code>reasoning_effort=low</code>).</p>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Base Inkling-2-Mini</th><th>Epoch 1 SFT</th><th>Epoch 2 SFT (Final)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Overall Score (Mean 3 Seeds)</strong></td><td>0.9191</td><td>0.9400</td><td><strong>0.9600</strong></td></tr>
+        <tr><td>Seed 42 / 43 / 44</td><td>0.9178 / 0.9237 / 0.9157</td><td>0.9544 / 0.9164 / 0.9492</td><td><strong>0.9599 / 0.9584 / 0.9617</strong></td></tr>
+        <tr><td>Structure (EXAM/FINDINGS/IMPRESSION)</td><td>0.9407</td><td>0.9849</td><td><strong>1.0000</strong></td></tr>
+        <tr><td>Impression Style (numbered/bulleted/prose)</td><td>0.8778</td><td>0.9548</td><td><strong>1.0000</strong></td></tr>
+        <tr><td>Findings Layout (subheaded/hybrid/organ-lines)</td><td>0.6667</td><td>0.7977</td><td><strong>0.8000</strong></td></tr>
+        <tr><td>Declarative Banned-Verb Compliance</td><td>0.9695</td><td><strong>1.0000</strong></td><td>0.9972</td></tr>
+        <tr><td>Laterality Preservation</td><td>0.9593</td><td><strong>1.0000</strong></td><td><strong>1.0000</strong></td></tr>
+        <tr><td>Number / Measurement Preservation</td><td>0.8743</td><td>0.8680</td><td><strong>0.8984</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>4. How to Reproduce</h2>
+    <pre><code>python3 competition/data_gen/eval_smart_generate.py \
+  --model sanyamkatyal/inkling2-mini-geminireporter-e2 \
+  --eval-data sanyamkatyal/geminireporter-smart-generate-15k \
+  --max-samples 30 --seeds 42 43 44 --out eval_ft_e2.json</code></pre>
+    <p>Training command: <code>python3 scripts/training/sft.py competition/configs/inkling2-mini-smart-generate.yaml --report_to=none</code> on 1x H200.</p>
+  </div>
+
+  <div class="card">
+    <h2>5. Platforms Used</h2>
+    <ul>
+      <li><strong>Modal:</strong> Ran all 1x NVIDIA H200 SFT training (Epoch 1 + Epoch 2) and 3-seed evaluations using Halo's <code>hopper-1.3.0</code> container and Modal Volumes v2 (<code>competition/modal_train.py</code>).</li>
+      <li><strong>White Circle Halo:</strong> Open-source training framework used for Inkling-2-Mini LoRA SFT with FlexAttention and packed sequences.</li>
+      <li><strong>Hugging Face:</strong> Hosted the public 15,246-row dataset, LoRA checkpoints, and this static Space writeup.</li>
+      <li><strong>Google Gemini Batch API:</strong> Used <code>models/gemini-4-hydrogen</code> (<code>LOW</code> thinking) to synthesize the 15,246 de-identified training and evaluation cases.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>6. Third-Party Materials &amp; Limitations</h2>
+    <p>Built on <code>thinkingmachines/Inkling-2-Mini</code> (Apache 2.0) and <code>whitecircle/halo</code> (Apache 2.0). Prompt schemas adapted from FlowRad's <code>geminireporter</code>. Limitations: trained on synthetic de-identified dictations (no real patient PHI); developer/research model not cleared as a standalone medical device; <code>findings_layout</code> (0.80) and unit-converted <code>number_keep</code> (0.90) still leave room for Stage 2 RL.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# Inkling-2-Mini — LoRA SFT on 1x H200 for geminireporter Preference-Controlled Smart Generate
+# Trains on 10,000 Gemini 4 Hydrogen/Neon distilled radiology reports with compact LOW thinking.
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset (update hub_dataset_id after upload) ---
+dataset:
+- sanyamkatyal/geminireporter-smart-generate-15k@train
+conversation_field: messages
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+test_size: 0.02
+dataset_num_proc: 8
+
+# --- Sequence & Packing ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 16
+num_train_epochs: 1.0
+
+# --- Checkpointing & Eval ---
+output_dir: checkpoints/inkling2-mini-smart-generate
+save_strategy: steps
+save_steps: 50
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 50
+logging_steps: 1
+report_to: none
