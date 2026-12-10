@@ -48,7 +48,7 @@ finetune:
     - "google: gemini-4-hydrogen"
   eval_command: "python3 competition/data_gen/eval_smart_generate.py --model sanyamkatyal/inkling2-mini-geminireporter-e2 --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_ft_e2.json"
   eval_data: "https://huggingface.co/datasets/sanyamkatyal/geminireporter-smart-generate-15k"
-  post: ""
+  post: "https://x.com/SanyamKatyal92/status/2131081633973583997"
 
 partner:
   used: "Modal (1x H200 serverless GPU training and 3-seed evaluation using halo:hopper-1.3.0)"

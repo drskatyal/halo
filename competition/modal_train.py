@@ -175,6 +175,97 @@ def run_epoch2_pipeline(
     return json.loads(Path(out_path).read_text(encoding="utf-8"))
 
 
+@app.function(
+    image=image,
+    gpu="H200",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=30 * 60,
+)
+def generate_examples(
+    ft_model_id: str = "sanyamkatyal/inkling2-mini-geminireporter-e2",
+    eval_data: str = "sanyamkatyal/geminireporter-smart-generate-15k",
+    n_examples: int = 3,
+) -> list[dict]:
+    import json
+    import sys
+    import torch
+    from datasets import load_dataset
+    from peft import PeftModel
+    from transformers import AutoModelForImageTextToText, AutoTokenizer
+
+    sys.path.insert(0, "/workspace/competition/data_gen")
+    from eval_smart_generate import score_report
+
+    ds = load_dataset(eval_data, split="test")
+    # Pick 3 diverse examples (different findingsStructure & modalities)
+    picked = []
+    seen_fs = set()
+    for r in ds:
+        st = json.loads(r["style_json"])
+        fs = st.get("findingsStructure")
+        if fs not in seen_fs:
+            picked.append((r, st))
+            seen_fs.add(fs)
+        if len(picked) >= n_examples:
+            break
+
+    base_id = "thinkingmachines/Inkling-2-Mini"
+    tokenizer = AutoTokenizer.from_pretrained(base_id, trust_remote_code=True)
+    if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
+        tokenizer.pad_token_id = tokenizer.eos_token_id
+    tokenizer.padding_side = "left"
+
+    base_model = AutoModelForImageTextToText.from_pretrained(
+        base_id, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True
+    )
+    base_model.eval()
+
+    prompts = [
+        tokenizer.apply_chat_template(r["messages"][:2], tokenize=False, add_generation_prompt=True, reasoning_effort="low")
+        for r, _ in picked
+    ]
+    inputs = tokenizer(prompts, return_tensors="pt", padding=True).to(base_model.device)
+    prompt_len = inputs["input_ids"].shape[1]
+
+    def decode_clean(out_ids):
+        outs = []
+        for seq in out_ids:
+            g = tokenizer.decode(seq[prompt_len:], skip_special_tokens=False)
+            g = g.split("<|content_text|>")[-1] if "<|content_text|>" in g else ""
+            g = g.split("<|end_message|>")[0].split("<|content_model_end_sampling|>")[0].strip()
+            outs.append(g)
+        return outs
+
+    torch.manual_seed(42)
+    with torch.no_grad():
+        base_ids = base_model.generate(**inputs, max_new_tokens=1600, do_sample=True, temperature=0.2, top_p=0.95, pad_token_id=tokenizer.pad_token_id)
+    base_outs = decode_clean(base_ids)
+
+    ft_model = PeftModel.from_pretrained(base_model, ft_model_id)
+    ft_model.eval()
+    torch.manual_seed(42)
+    with torch.no_grad():
+        ft_ids = ft_model.generate(**inputs, max_new_tokens=1600, do_sample=True, temperature=0.2, top_p=0.95, pad_token_id=tokenizer.pad_token_id)
+    ft_outs = decode_clean(ft_ids)
+
+    results = []
+    for (r, st), b_txt, f_txt in zip(picked, base_outs, ft_outs):
+        dictation = r["messages"][1]["content"].split("USER INPUT (findings & history):\n")[-1]
+        results.append({
+            "id": r["id"],
+            "modality": r["modality"],
+            "region": r["region"],
+            "style": st,
+            "dictation": dictation,
+            "base_output": b_txt,
+            "ft_output": f_txt,
+            "base_scores": score_report(dictation, st, b_txt),
+            "ft_scores": score_report(dictation, st, f_txt),
+        })
+    return results
+
+
 @app.local_entrypoint()
 def main(
     action: str = "train",
@@ -199,3 +290,9 @@ def main(
             out_name="eval_ft.json",
         )
         print("FINETUNED EVAL:", ft_res["mean_overall"])
+    if action == "examples":
+        import json
+        ex = generate_examples.remote(ft_model_id=hub_model_id, eval_data=dataset_id, n_examples=3)
+        out_p = Path(__file__).parent / "data_gen" / "examples_before_after.json"
+        out_p.write_text(json.dumps(ex, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Saved {len(ex)} examples to {out_p}")

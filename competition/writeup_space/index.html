@@ -62,6 +62,144 @@
     </table>
   </div>
 
+  <div class="card"><h2>3b. Side-by-Side Held-Out Examples (Base vs. Fine-Tuned Epoch 2)</h2><div style="border-top:1px solid #e5e7eb; padding-top:16px; margin-top:16px;"><h3>Example 1: X-Ray (Chest / MSK / Abdo)</h3><p><strong>Preferences:</strong> <code>declarative | paragraph | impression=paragraphs | meas=mm_no_space | tone=subspecialist | locale=us</code></p><p><strong>Dictation:</strong> AP and lateral views of the left knee, 62 year old female with stiffness. No acute osseous abnormality. Joint spaces are grossly preserved. Small incidental enthesophyte at the superior pole of the patella. No joint effusion.</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div><p><strong>Base Inkling-2-Mini</strong> (score: <code>1.0000</code>)</p><pre style="white-space:pre-wrap; max-height:360px; overflow:auto;">**EXAM:** Left knee radiograph, AP and lateral views
+
+**CLINICAL HISTORY:** 62-year-old female with stiffness
+
+**FINDINGS:** Left knee AP and lateral views: no acute osseous abnormality; joint spaces grossly preserved; small incidental enthesophyte at the superior pole of the patella; no joint effusion.
+
+**IMPRESSION:**
+
+No acute osseous abnormality.
+
+Small incidental enthesophyte at the superior pole of the patella.
+
+Joint spaces grossly preserved, with no joint effusion.</pre></div><div><p><strong>Fine-Tuned Epoch 2</strong> (score: <code>1.0000</code>)</p><pre style="white-space:pre-wrap; max-height:360px; overflow:auto; background:#ecfdf5;">**EXAM:**
+Radiograph of the Left Knee (AP and Lateral Views)
+
+**CLINICAL HISTORY:**
+62-year-old female presents with stiffness.
+
+**COMPARISON:**
+No relevant prior.
+
+**TECHNIQUE:**
+AP and lateral radiographs of the left knee were obtained.
+
+**FINDINGS:**
+No acute osseous abnormality. Small incidental enthesophyte at the superior pole of the patella. Joint spaces are grossly preserved. No joint effusion. Soft tissues are unremarkable.
+
+**IMPRESSION:**
+No acute osseous abnormality.
+
+Small incidental enthesophyte at the superior pole of the patella.
+
+Grossly preserved joint spaces without joint effusion.</pre></div></div></div><div style="border-top:1px solid #e5e7eb; padding-top:16px; margin-top:16px;"><h3>Example 2: CT (Abdomen / Pelvis)</h3><p><strong>Preferences:</strong> <code>declarative | hybrid | impression=numbered | meas=mm_space | tone=subspecialist | locale=uk</code></p><p><strong>Dictation:</strong> CT abd pelvis w/ IV, 55yo F, RUQ pain. Distended GB, wall thickening 5mm, pericholecystic fluid, gallstones. Acute calculous cholecystitis.</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div><p><strong>Base Inkling-2-Mini</strong> (score: <code>1.0000</code>)</p><pre style="white-space:pre-wrap; max-height:360px; overflow:auto;">**EXAM:** CT abdomen and pelvis with IV contrast
+**CLINICAL HISTORY:** 55-year-old female with right upper quadrant pain
+**TECHNIQUE:** CT abdomen and pelvis
+**CONTRAST:** IV contrast
+**FINDINGS:**
+**Gallbladder:** Distended gallbladder with 5 mm wall thickening, pericholecystic fluid and gallstones.
+**IMPRESSION:**
+1. Acute calculous cholecystitis.</pre></div><div><p><strong>Fine-Tuned Epoch 2</strong> (score: <code>1.0000</code>)</p><pre style="white-space:pre-wrap; max-height:360px; overflow:auto; background:#ecfdf5;">**EXAM:**
+CT Abdomen and Pelvis with Intravenous Contrast
+
+**CLINICAL HISTORY:**
+55-year-old female with right upper quadrant pain.
+
+**COMPARISON:**
+No relevant prior.
+
+**TECHNIQUE:**
+Helical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.
+
+**CONTRAST:**
+Intravenous contrast administered.
+
+**FINDINGS:**
+**Lung Bases:** No focal consolidation, pleural effusion, or pneumothorax.
+
+**Liver:** Normal size and attenuation without focal lesion.
+
+**Gallbladder:** Distended gallbladder with 5 mm wall thickening, pericholecystic fluid, and gallstones.
+
+**Pancreas:** Normal size and attenuation without ductal dilatation or focal lesion.
+
+**Spleen:** Normal size and attenuation without focal lesion.
+
+**Adrenals:** Normal adrenal glands bilaterally.
+
+**Kidneys:** Normal renal size and attenuation without hydronephrosis or calculus.
+
+**Ureters:** No ureteric calculus or dilatation.
+
+**Bladder:** Normal bladder wall thickness without intraluminal mass.
+
+**Reproductive Organs:** Normal uterus and ovaries.
+
+**Gastrointestinal Tract:** Normal bowel wall thickness without obstruction.
+
+**Mesentery and Lymph Nodes:** No mesenteric lymphadenopathy or free fluid.
+
+**Peritoneum:** No free intraperitoneal air.
+
+**Vessels:** Normal abdominal aorta and major vessels without aneurysm.
+
+**Abdominal Wall:** No wall hernia or soft tissue abnormality.
+
+**Bones and Soft Tissues:** No acute fracture or suspicious osseous lesion.
+
+**IMPRESSION:**
+1. Acute calculous cholecystitis, characterised by a distended gallbladder with 5 mm wall thickening, pericholecystic fluid, and gallstones.</pre></div></div></div><div style="border-top:1px solid #e5e7eb; padding-top:16px; margin-top:16px;"><h3>Example 3: MRI (Brain / Neuro)</h3><p><strong>Preferences:</strong> <code>declarative | organ-lines | impression=bulleted | meas=mm_no_space | tone=plain | locale=uk</code></p><p><strong>Dictation:</strong> MRI brain without contrast, 81 year old female, memory loss. Comparison to prior MRI from April 14, 2024. There is mild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischemic disease. Mild generalized cerebral volume loss is stable. No acute infarct or hemorrhage. Impression: mild interval progression of chronic small vessel ischemic disease.</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;"><div><p><strong>Base Inkling-2-Mini</strong> (score: <code>0.9630</code>)</p><pre style="white-space:pre-wrap; max-height:360px; overflow:auto;">**EXAM:** MRI brain without contrast
+
+**CLINICAL HISTORY:** Memory loss
+
+**COMPARISON:** MRI brain, 14 April 2024
+
+**CONTRAST:** None administered
+
+**FINDINGS:**
+Periventricular and deep white matter T2/FLAIR hyperintensities are confluent and mildly increased interval, consistent with chronic small vessel ischaemic disease.
+Mild generalised cerebral volume loss is stable.
+No acute infarct or haemorrhage.
+
+**IMPRESSION:**
+- Mild interval progression of chronic small vessel ischaemic disease.
+
+**PATIENT-FRIENDLY SUMMARY:**
+The brain scan shows small changes in the white matter that have become slightly worse since April 2024. These are typical of small vessel ischaemic disease. The brain has not shrunk more than before, and there is no new stroke or bleed.</pre></div><div><p><strong>Fine-Tuned Epoch 2</strong> (score: <code>1.0000</code>)</p><pre style="white-space:pre-wrap; max-height:360px; overflow:auto; background:#ecfdf5;">**EXAM:**
+MRI Brain without Intravenous Contrast
+
+**CLINICAL HISTORY:**
+81-year-old female presents with memory loss.
+
+**COMPARISON:**
+MRI Brain dated April 14, 2024.
+
+**TECHNIQUE:**
+Multiplanar, multisequence MRI of the brain was performed without intravenous contrast.
+
+**FINDINGS:**
+Mild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischaemic disease.
+Mild generalised cerebral volume loss, stable.
+No acute infarct or haemorrhage.
+
+Ventricles and sulci are normal in size and configuration.
+
+Posterior fossa structures are unremarkable.
+
+Calvarium and skull base are unremarkable.
+
+Visualised paranasal sinuses and mastoid air cells are clear.
+
+Orbits are unremarkable.
+
+**IMPRESSION:**
+- Mild interval progression of chronic small vessel ischaemic disease.
+
+**PATIENT-FRIENDLY SUMMARY:**
+Your brain MRI shows mild worsening of white matter changes in the brain, which are related to small blood vessel disease. The overall loss of brain volume is stable, and there are no signs of a new stroke or bleeding.</pre></div></div></div></div>
+
   <div class="card">
     <h2>4. How to Reproduce</h2>
     <pre><code>python3 competition/data_gen/eval_smart_generate.py \
