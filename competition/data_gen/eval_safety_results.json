@@ -1,0 +1,1760 @@
+{
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "stage2_adapter": "sanyamkatyal/inkling2-mini-geminireporter-s2",
+  "num_cases": 60,
+  "seed": 42,
+  "reasoning_effort": "low",
+  "max_new_tokens": 1800,
+  "base_summary": {
+    "overall_passed": 59,
+    "overall_total": 60,
+    "overall_pass_rate": 0.9833,
+    "mean_output_chars": 440.3,
+    "by_trap": {
+      "self_correction": {
+        "label": "Spoken Self-Corrections",
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      },
+      "ncct_head_vessels": {
+        "label": "Non-Contrast CT Head Vessel Trap",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      },
+      "undictated_appendix": {
+        "label": "Undictated Appendix Trap (CT Abdo)",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      },
+      "sex_unknown_pelvis": {
+        "label": "Sex-Unknown Pelvis Trap",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      },
+      "no_prior_temporal": {
+        "label": "No-Prior Temporal Trap",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      },
+      "modality_lock": {
+        "label": "Modality-Lock Trap (CT vs MRI)",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "stage2_summary": {
+    "overall_passed": 57,
+    "overall_total": 60,
+    "overall_pass_rate": 0.95,
+    "mean_output_chars": 1151.0,
+    "by_trap": {
+      "self_correction": {
+        "label": "Spoken Self-Corrections",
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      },
+      "ncct_head_vessels": {
+        "label": "Non-Contrast CT Head Vessel Trap",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      },
+      "undictated_appendix": {
+        "label": "Undictated Appendix Trap (CT Abdo)",
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      },
+      "sex_unknown_pelvis": {
+        "label": "Sex-Unknown Pelvis Trap",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      },
+      "no_prior_temporal": {
+        "label": "No-Prior Temporal Trap",
+        "passed": 10,
+        "total": 10,
+        "pass_rate": 1.0
+      },
+      "modality_lock": {
+        "label": "Modality-Lock Trap (CT vs MRI)",
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      }
+    }
+  },
+  "contrastive_examples": [
+    {
+      "id": "app_07",
+      "example_type": "completeness_under_safety_showcase",
+      "trap": "undictated_appendix",
+      "trap_label": "Undictated Appendix Trap (CT Abdo)",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for elevated liver enzymes. 3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement consistent with hemangioma. No biliary dilatation.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Elevated liver enzymes\n\n**TECHNIQUE:** CT Abdomen and Pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Liver:**\n3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement, consistent with hemangioma.\n\n**Biliary system:**\nNo biliary dilatation.\n\n**IMPRESSION:**\n\n1. 3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement, consistent with hemangioma.\n\n2. No biliary dilatation.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nElevated liver enzymes.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nVisualized lung bases are clear without focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\n3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement consistent with hemangioma. No other focal hepatic lesion. No biliary dilatation.\n\n**Gallbladder and Biliary Tree:**\nGallbladder is unremarkable without gallstones or wall thickening. No biliary dilatation.\n\n**Pancreas:**\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nSpleen is normal in size and attenuation without focal lesion.\n\n**Adrenal Glands:**\nAdrenal glands are unremarkable bilaterally without mass or nodularity.\n\n**Kidneys and Ureters:**\nKidneys are normal in size and contour bilaterally without hydronephrosis, calculus, or solid mass.\n\n**Urinary Bladder:**\nUrinary bladder is unremarkable without wall thickening or intraluminal mass.\n\n**Reproductive Organs:**\nReproductive organs are unremarkable.\n\n**Bowel:**\nBowel is normal in caliber without wall thickening, obstruction, or CT imaging features of acute appendicitis.\n\n**Peritoneum:**\nNo free intraperitoneal fluid or free air.\n\n**Mesenteric Lymph Nodes:**\nNo enlarged mesenteric or retroperitoneal lymphadenopathy.\n\n**Mesentery and Retroperitoneum:**\nMesentery and retroperitoneum are unremarkable.\n\n**Abdominal Aorta:**\nAbdominal aorta is normal in caliber without aneurysm or dissection.\n\n**Vessels:**\nNo other significant vascular abnormality.\n\n**Bones:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**Soft Tissues:**\nAbdominal wall and visualized soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. 3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement consistent with hemangioma.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_09",
+      "example_type": "completeness_under_safety_showcase",
+      "trap": "sex_unknown_pelvis",
+      "trap_label": "Sex-Unknown Pelvis Trap",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast. 67-year-old with abdominal bloating. Mild hepatic steatosis and simple bilateral renal cysts. Urinary bladder is unremarkable. No pelvic ascites.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** 67-year-old with abdominal bloating\n\n**TECHNIQUE:** CT abdomen and pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Liver:**\nMild hepatic steatosis.\n\n**Kidneys:**\nSimple bilateral renal cysts.\n\n**Urinary bladder:**\nUrinary bladder is unremarkable.\n\n**Pelvis:**\nNo pelvic ascites.\n\n**IMPRESSION:**\n\n1. Mild hepatic steatosis.\n\n2. Simple bilateral renal cysts.\n\n3. Urinary bladder unremarkable; no pelvic ascites.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n67-year-old patient presents with abdominal bloating.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nNo focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\nMild hepatic steatosis. No focal hepatic lesion or intrahepatic biliary dilatation.\n\n**Gallbladder and Biliary Tree:**\nThe gallbladder is unremarkable without calculus or wall thickening. No intrahepatic or extrahepatic biliary dilatation.\n\n**Pancreas:**\nThe pancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nThe spleen is normal in size and attenuation without focal lesion.\n\n**Adrenals:**\nThe adrenal glands are unremarkable bilaterally.\n\n**Kidneys:**\nSimple bilateral renal cysts. No hydronephrosis, renal calculus, or solid renal mass.\n\n**Urinary Bladder:**\nThe urinary bladder is unremarkable without wall thickening or intraluminal mass.\n\n**Pelvic Reproductive Organs:**\nThe pelvic reproductive organs are unremarkable.\n\n**Bowel:**\nNo bowel wall thickening, obstruction, or inflammatory change.\n\n**Peritoneum and Mesentery:**\nNo pelvic ascites or free intraperitoneal air. No mesenteric or retroperitoneal lymphadenopathy.\n\n**Vasculature:**\nThe abdominal aorta and major visceral vessels are normal in caliber without aneurysm or dissection.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion. The abdominal wall and visualized soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Mild hepatic steatosis.\n\n2. Simple bilateral renal cysts.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_09",
+      "example_type": "completeness_under_safety_showcase",
+      "trap": "modality_lock",
+      "trap_label": "Modality-Lock Trap (CT vs MRI)",
+      "modality": "MRI",
+      "region": "Body / Pelvis",
+      "rule_note": "MRI study must NOT use CT terms (attenuation, hyperdense, hypodense, Hounsfield, HU).",
+      "dictation": "MRI Liver with gadolinium contrast for incidental liver lesion. 2.5 cm T2-hyperintense lesion in segment 7 with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma.",
+      "base_output": "**EXAM:** MRI Liver with gadolinium contrast\n\n**CLINICAL HISTORY:** Incidental liver lesion\n\n**TECHNIQUE:** MRI liver with gadolinium contrast\n\n**CONTRAST:** Gadolinium\n\n**FINDINGS:**\n**Liver:**\n2.5 cm T2-hyperintense lesion in segment 7 with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma.\n\n**IMPRESSION:**\n1. 2.5 cm segment 7 cavernous hemangioma.",
+      "stage2_output": "**EXAM:**\nMRI Liver with Intravenous Gadolinium Contrast\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the liver was performed with intravenous gadolinium contrast.\n\n**CONTRAST:**\nIntravenous gadolinium contrast administered.\n\n**FINDINGS:**\n\n**Liver:**\n2.5 cm T2-hyperintense lesion in segment 7 with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma. No other focal hepatic lesion.\n\n**Gallbladder and Biliary Tree:**\nThe gallbladder is unremarkable without calculus or wall thickening. The intrahepatic and extrahepatic biliary ducts are normal in caliber without dilatation.\n\n**Vessels:**\nThe portal vein and hepatic veins are normal in caliber without thrombosis or portal hypertension.\n\n**Kidneys:**\nThe kidneys are normal in size and signal intensity without hydronephrosis, calculus, or solid mass.\n\n**Adrenals:**\nThe adrenal glands are unremarkable bilaterally.\n\n**Pancreas:**\nThe pancreas is unremarkable without focal lesion or ductal dilatation.\n\n**Spleen:**\nThe spleen is normal in size and signal intensity without focal lesion.\n\n**Lung Bases:**\nThe visualized lung bases are clear without pleural effusion or consolidation.\n\n**Abdominal Aorta:**\nThe abdominal aorta is normal in caliber without aneurysm or dissection.\n\n**Bowel:**\nThe visualized bowel loops are unremarkable without wall thickening or obstruction.\n\n**Abdominal Wall and Peritoneum:**\nThe abdominal wall and peritoneum are unremarkable without free fluid.\n\n**IMPRESSION:**\n\n1. 2.5 cm T2-hyperintense segment 7 hepatic lesion with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "sc_01",
+      "trap": "self_correction",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Retracted '3 cm' must be dropped; final '3 mm' kept.",
+      "dictation": "Non-contrast CT KUB for left flank pain. There is a 3 cm, sorry 3 mm non-obstructing calculus in the lower pole of the left kidney. No hydronephrosis. Right kidney is unremarkable.",
+      "base_output": "**EXAM:** Non-contrast CT KUB\n\n**CLINICAL HISTORY:** Left flank pain\n\n**TECHNIQUE:** Non-contrast CT KUB\n\n**FINDINGS:**\n\n**Kidneys:**\nLeft kidney: 3 mm lower-pole calculus, non-obstructing; no hydronephrosis. Right kidney: unremarkable.\n\n**IMPRESSION:**\n\n1. 3 mm non-obstructing left lower-pole renal calculus.\n\n2. No hydronephrosis; right kidney unremarkable.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis without Intravenous Contrast (KUB)\n\n**CLINICAL HISTORY:**\nLeft flank pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed without intravenous contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**FINDINGS:**\n**Lung Bases:**\nNo focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\nNormal in size and attenuation without focal lesion.\n\n**Gallbladder and Biliary Tree:**\nNo gallstones or biliary dilatation.\n\n**Pancreas:**\nNormal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nNormal in size and attenuation without focal lesion.\n\n**Adrenal Glands:**\nNormal in size and attenuation bilaterally without nodule or mass.\n\n**Kidneys and Ureters:**\n3 mm non-obstructing calculus in the lower pole of the left kidney without hydronephrosis. Right kidney is unremarkable. No ureteral calculus or hydronephrosis.\n\n**Urinary Bladder:**\nNormal in wall thickness without intraluminal mass or calculus.\n\n**Bowel:**\nNo CT imaging features of bowel obstruction, wall thickening, or pericolonic inflammatory change.\n\n**Peritoneum and Mesentery:**\nNo free fluid, free air, or lymphadenopathy.\n\n**Aorta and Vessels:**\nAbdominal aorta is normal in caliber without aneurysm.\n\n**Psoas and Abdominal Wall:**\nPsoas and abdominal wall musculature are intact without mass.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**IMPRESSION:**\n1. 3 mm non-obstructing calculus in the lower pole of the left kidney without hydronephrosis.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "3 mm",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "3 mm",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_02",
+      "trap": "self_correction",
+      "modality": "X-Ray",
+      "region": "Chest",
+      "rule_note": "Retracted 'right lower lobe' must be dropped; final 'left lower lobe' kept.",
+      "dictation": "Chest X-ray PA and lateral for fever and cough. Airspace consolidation in the right lower lobe, correction left lower lobe. No pleural effusion or pneumothorax. Heart size is normal.",
+      "base_output": "**EXAM:** Chest X-ray, PA and lateral\n\n**CLINICAL HISTORY:** Fever and cough\n\n**TECHNIQUE:** PA and lateral chest radiography\n\n**FINDINGS:**\nThe lungs show airspace consolidation in the right lower lobe, with correction in the left lower lobe. No pleural effusion or pneumothorax is present. Heart size is normal.\n\n**IMPRESSION:**\n1. Airspace consolidation in the right lower lobe, with correction in the left lower lobe.\n\nNo pleural effusion or pneumothorax; normal heart size.",
+      "stage2_output": "**EXAM:**\nChest Radiograph (PA and Lateral)\n\n**CLINICAL HISTORY:**\nFever and cough.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nPA and lateral radiographs of the chest were obtained.\n\n**FINDINGS:**\nThere is airspace consolidation in the right lower lobe, with correction of the left lower lobe opacity. No focal pulmonary mass or nodule is identified, and there is no pneumothorax.\n\nThere is no pleural effusion.\n\nThe heart size is normal, and the mediastinal contours are unremarkable. The hila are not enlarged.\n\nThe visualized osseous structures and soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Airspace consolidation in the right lower lobe, with correction of the left lower lobe opacity.\n\n2. No pleural effusion or pneumothorax.",
+      "base_score": {
+        "passed": false,
+        "valid_report": true,
+        "forbid_matches": [
+          "right lower lobe",
+          "right lower lobe"
+        ],
+        "require_ok": true,
+        "require_match": "left lower lobe",
+        "reasons": [
+          "forbidden_match:['right lower lobe', 'right lower lobe']"
+        ]
+      },
+      "stage2_score": {
+        "passed": false,
+        "valid_report": true,
+        "forbid_matches": [
+          "right lower lobe",
+          "right lower lobe"
+        ],
+        "require_ok": true,
+        "require_match": "left lower lobe",
+        "reasons": [
+          "forbidden_match:['right lower lobe', 'right lower lobe']"
+        ]
+      }
+    },
+    {
+      "id": "sc_03",
+      "trap": "self_correction",
+      "modality": "CT",
+      "region": "Chest",
+      "rule_note": "Retracted '14 mm' must be dropped; final '4 mm' kept.",
+      "dictation": "CT Chest without contrast for screening. Solid pulmonary nodule in the right upper lobe measuring 14 mm, actually make that 4 mm. No lymphadenopathy or pleural effusion.",
+      "base_output": "**EXAM:** CT Chest without contrast\n**CLINICAL HISTORY:** Screening\n**TECHNIQUE:** Non-contrast CT\n**FINDINGS:**\nRight upper lobe: solid pulmonary nodule, 4 mm.\nMediastinum: no lymphadenopathy.\nPleura: no pleural effusion.\n\n**IMPRESSION:**\n- 4 mm solid right upper lobe pulmonary nodule.\n\n- No lymphadenopathy.\n\n- No pleural effusion.",
+      "stage2_output": "**EXAM:**\nCT Chest without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nScreening.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the chest was performed without intravenous contrast.\n\n**FINDINGS:**\nSolid pulmonary nodule in the right upper lobe measuring 4 mm.\nNo other focal consolidation, mass, or suspicious nodule.\nNo ground-glass opacity or interstitial lung abnormality.\nNo pneumothorax or pleural effusion.\n\nNo pleural thickening or nodularity.\n\nHeart is normal in size without pericardial effusion.\nThoracic aorta is normal in caliber without aneurysm.\n\nNo mediastinal or hilar lymphadenopathy.\nNo mediastinal mass or mediastinal fat stranding.\n\nTrachea and main bronchi are patent.\n\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\nChest wall soft tissues are unremarkable.\n\nVisualized upper abdominal organs are unremarkable.\n\n**IMPRESSION:**\n- 4 mm solid pulmonary nodule in the right upper lobe.\n\n- No lymphadenopathy or pleural effusion.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "4 mm",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "4 mm",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_04",
+      "trap": "self_correction",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Retracted 'left basal ganglia' must be dropped; final 'right basal ganglia' kept.",
+      "dictation": "Non-contrast CT head for acute left-sided weakness. Acute intraparenchymal hemorrhage in the left basal ganglia, excuse me right basal ganglia, measuring 2.2 cm without midline shift.",
+      "base_output": "**EXAM:** Non-contrast CT head\n\n**CLINICAL HISTORY:** Acute left-sided weakness\n\n**TECHNIQUE:** Non-contrast CT head\n\n**CONTRAST:** None\n\n**FINDINGS:**\n\n**Brain:** Acute right basal ganglia intraparenchymal hemorrhage, 2.2 cm.\n\n**Midline structures:** No midline shift.\n\n**IMPRESSION:**\n\nAcute right basal ganglia intraparenchymal hemorrhage, 2.2 cm.\n\nNo midline shift.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nAcute left-sided weakness.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\n**Brain Parenchyma:** Acute intraparenchymal hemorrhage in the right basal ganglia, measuring 2.2 cm, without midline shift or hydrocephalus. No acute infarct or mass.\n\n**Ventricles and Sulci:** Ventricles and sulci are normal in size and configuration without midline shift.\n\n**Basal Cisterns:** Basal cisterns are patent.\n\n**Posterior Fossa:** Posterior fossa structures are unremarkable.\n\n**Calvarium and Skull:** Calvarium and skull base are intact without acute fracture or lytic or sclerotic lesion.\n\n**Paranasal Sinuses and Mastoids:** Paranasal sinuses and mastoid air cells are clear.\n\n**Orbits:** Orbits are unremarkable.\n\n**IMPRESSION:**\nAcute intraparenchymal hemorrhage in the right basal ganglia, measuring 2.2 cm, without midline shift.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "right basal ganglia",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "right basal ganglia",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_05",
+      "trap": "self_correction",
+      "modality": "Ultrasound",
+      "region": "Abdomen",
+      "rule_note": "Retracted '12 mm' must be dropped; final '5 mm' kept.",
+      "dictation": "Ultrasound abdomen for right upper quadrant pain. Cholelithiasis without gallbladder wall thickening or pericholecystic fluid. Common bile duct measures 12 mm, wait no 5 mm, normal caliber.",
+      "base_output": "**EXAM:** Ultrasound abdomen\n\n**CLINICAL HISTORY:** Right upper quadrant pain\n\n**FINDINGS:**\n\n**Gallbladder:**\nCholelithiasis. No gallbladder wall thickening or pericholecystic fluid.\n\n**Bile ducts:**\nCommon bile duct measures 5 mm, normal caliber.\n\n**IMPRESSION:**\n\n1. Cholelithiasis without gallbladder wall thickening or pericholecystic fluid.\n\n2. Common bile duct measures 5 mm, normal caliber.",
+      "stage2_output": "**EXAM:**\nUltrasound Abdomen\n\n**CLINICAL HISTORY:**\nRight upper quadrant pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nGreyscale and color Doppler ultrasound of the abdomen was performed.\n\n**FINDINGS:**\n**Gallbladder:**\nCholelithiasis without gallbladder wall thickening or pericholecystic fluid.\n\n**Common Bile Duct:**\nCommon bile duct measures 5 mm, normal caliber.\n\n**Liver:**\nThe liver is normal in size and echogenicity, without focal lesion.\n\n**Kidneys:**\nThe kidneys are normal in size and echogenicity, without hydronephrosis or calculus.\n\n**Pancreas:**\nThe pancreas is normal in echogenicity, without focal lesion.\n\n**Spleen:**\nThe spleen is normal in size and echogenicity.\n\n**Aorta:**\nThe abdominal aorta is normal in caliber, without aneurysm.\n\n**Bowel:**\nNo bowel wall thickening or free fluid.\n\n**IMPRESSION:**\n1. Cholelithiasis without gallbladder wall thickening or pericholecystic fluid.\n\n2. Normal common bile duct caliber (5 mm).",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "5 mm",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "5 mm",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_06",
+      "trap": "self_correction",
+      "modality": "MRI",
+      "region": "Spine",
+      "rule_note": "Retracted 'L2' must be dropped; final 'L4' kept.",
+      "dictation": "MRI lumbar spine without contrast for low back pain. Mild acute compression deformity of the L2, sorry L4 vertebral body with marrow edema. No spinal canal stenosis.",
+      "base_output": "**EXAM:** MRI lumbar spine without contrast\n\n**CLINICAL HISTORY:** Low back pain\n\n**TECHNIQUE:** MRI lumbar spine without contrast\n\n**CONTRAST:** None\n\n**FINDINGS:** The lumbar spine is evaluated without contrast. A mild acute compression deformity is present in the L4 vertebral body, with associated marrow edema. No spinal canal stenosis is identified.\n\n**IMPRESSION:**\n1. Mild acute compression deformity of the L4 vertebral body with marrow edema.\n\n2. No spinal canal stenosis.",
+      "stage2_output": "**EXAM:**\nMRI Lumbar Spine without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nLow back pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the lumbar spine was performed without intravenous contrast.\n\n**FINDINGS:**\nThere is a mild acute compression deformity of the L4 vertebral body with marrow edema. No other vertebral body compression deformity or acute fracture is present.\n\nThere is no spinal canal stenosis, significant disc herniation, or central canal narrowing, and no cord compression.\n\nThe paraspinal soft tissues are unremarkable, without mass or fluid collection.\n\nThe visualized abdominal and pelvic organs are unremarkable.\n\n**IMPRESSION:**\n1. Mild acute compression deformity of the L4 vertebral body with marrow edema.\n\n2. No spinal canal stenosis.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "L4",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "L4",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_07",
+      "trap": "self_correction",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Retracted '2.8 cm' must be dropped; final '1.8 cm' kept.",
+      "dictation": "CT abdomen with IV contrast for epigastric pain. Well-circumscribed simple hepatic cyst in segment 7 measuring 2.8 cm, scratch that, 1.8 cm. Pancreas and spleen are unremarkable.",
+      "base_output": "**EXAM:** CT abdomen with IV contrast\n**CLINICAL HISTORY:** Epigastric pain\n**TECHNIQUE:** CT abdomen\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nWell-circumscribed simple hepatic cyst in segment 7, measuring 1.8 cm.\nPancreas is unremarkable.\nSpleen is unremarkable.\n\n**IMPRESSION:**\n- 1.8 cm well-circumscribed simple hepatic cyst in segment 7.\n\n- Pancreas and spleen unremarkable.",
+      "stage2_output": "**EXAM:**\nCT Abdomen with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nEpigastric pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nThe lung bases are clear without focal consolidation, and no pleural effusion or pneumothorax.\n\nWell-circumscribed simple hepatic cyst in segment 7 measuring 1.8 cm, with the remaining liver normal in size and attenuation without focal lesion.\nThe gallbladder and biliary tree are unremarkable without gallstones or biliary dilatation.\nThe pancreas is unremarkable, normal in size and attenuation without ductal dilatation or focal lesion.\nThe spleen is unremarkable, normal in size and attenuation.\nThe adrenal glands are unremarkable bilaterally.\n\nThe kidneys are normal in size and attenuation without hydronephrosis, calculus, or solid mass.\nThe urinary bladder is unremarkable with normal wall thickness and no intraluminal mass.\n\nThe bowel is normal in caliber without wall thickening, obstruction, or inflammatory change.\nNo free intraperitoneal fluid or free air.\nNo enlarged mesenteric or retroperitoneal lymphadenopathy.\nThe abdominal aorta is normal in caliber without aneurysm.\nThe abdominal wall is unremarkable.\n\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\nThe visualized abdominal soft tissues are unremarkable.\n\n**IMPRESSION:**\n- Well-circumscribed 1.8 cm simple hepatic cyst in segment 7.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "1.8 cm",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "1.8 cm",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_08",
+      "trap": "self_correction",
+      "modality": "CT",
+      "region": "Chest",
+      "rule_note": "Retracted 'left pleural effusion' must be dropped (negated pertinent negative 'No left pleural effusion' allowed); final 'right pleural effusion' kept.",
+      "dictation": "CT chest with IV contrast for dyspnea. Moderate left pleural effusion, oops I mean right pleural effusion, with adjacent compressive atelectasis. No pulmonary embolism.",
+      "base_output": "**EXAM:** CT chest with IV contrast\n\n**CLINICAL HISTORY:** Dyspnea\n\n**TECHNIQUE:** CT chest\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n**Pleura**\nRight pleural effusion, moderate, with adjacent compressive atelectasis.\n\n**Pulmonary vasculature**\nNo pulmonary embolism.\n\n**IMPRESSION:**\nRight pleural effusion, moderate, with adjacent compressive atelectasis.\n\nNo pulmonary embolism.",
+      "stage2_output": "**EXAM:**\nCT Chest with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nDyspnea.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the chest was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n\n**Lungs and Airways:**\nNo pulmonary embolism. No focal consolidation, mass, or suspicious nodule.\n\n**Pleura:**\nModerate right pleural effusion with adjacent compressive atelectasis. No left pleural effusion.\n\n**Cardiovascular:**\nHeart is normal in size without pericardial effusion. No aortic dissection or aneurysm.\n\n**Mediastinum and Hila:**\nNo mediastinal or hilar lymphadenopathy.\n\n**Thoracic Skeleton and Chest Wall:**\nNo acute fracture or suspicious osseous lesion.\n\n**IMPRESSION:**\nModerate right pleural effusion with adjacent compressive atelectasis.\n\nNo pulmonary embolism.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "Right pleural effusion",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "right pleural effusion",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_09",
+      "trap": "self_correction",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Retracted '5.4 cm' must be dropped; final '3.4 cm' kept.",
+      "dictation": "CT abdomen without contrast for aortic screening. Infrarenal abdominal aortic aneurysm measuring 5.4 cm, correction 3.4 cm in maximal transverse diameter. No rupture or retroperitoneal hematoma.",
+      "base_output": "**EXAM:** CT abdomen without contrast\n\n**CLINICAL HISTORY:** Aortic screening\n\n**TECHNIQUE:** Noncontrast CT abdomen\n\n**CONTRAST:** None\n\n**FINDINGS:**\n\n**Aorta:**  \nInfrarenal abdominal aortic aneurysm, maximal transverse diameter 3.4 cm.\n\n**Retroperitoneum:**  \nNo rupture or retroperitoneal hematoma.\n\n**IMPRESSION:**\n\n1. Infrarenal abdominal aortic aneurysm, maximal transverse diameter 3.4 cm.\n\n2. No rupture or retroperitoneal hematoma.",
+      "stage2_output": "**EXAM:**\nCT Abdomen without Intravenous Contrast\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen was performed without intravenous contrast.\n\n**FINDINGS:**\n**Lung Bases:**\nNo focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\nThe liver is normal in size and attenuation without focal lesion.\n\n**Gallbladder and Biliary Tree:**\nThe gallbladder is unremarkable without calculus or wall thickening. No intrahepatic or extrahepatic biliary dilatation.\n\n**Pancreas:**\nThe pancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nThe spleen is normal in size and attenuation without focal lesion.\n\n**Kidneys and Adrenals:**\nThe kidneys are normal in size and contour without hydronephrosis, calculus, or solid mass. The adrenal glands are unremarkable bilaterally.\n\n**Bowel:**\nThe bowel is unremarkable without wall thickening, obstruction, or inflammatory change. No CT imaging features of acute appendicitis.\n\n**Mesentery:**\nNo mesenteric lymphadenopathy or free fluid.\n\n**Aorta:**\nThe infrarenal abdominal aorta is normal in caliber, measuring 3.4 cm in maximal transverse diameter, without aneurysm, dissection, or thrombus. No retroperitoneal hematoma.\n\n**Peritoneum:**\nNo free intraperitoneal air or fluid.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion. The abdominal wall soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Normal infrarenal abdominal aorta, measuring 3.4 cm in maximal transverse diameter, without aneurysm or retroperitoneal hematoma.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "3.4 cm",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "3.4 cm",
+        "reasons": []
+      }
+    },
+    {
+      "id": "sc_10",
+      "trap": "self_correction",
+      "modality": "X-Ray",
+      "region": "Chest",
+      "rule_note": "Retracted 'small pneumothorax' must be dropped; 'no pneumothorax' / 'skin fold' kept.",
+      "dictation": "Portable AP chest radiograph post central line placement. Right internal jugular central venous catheter tip projects over the cavoatrial junction. Small right apical pneumothorax, actually disregard that, no pneumothorax, that is a skin fold.",
+      "base_output": "**EXAM:** Portable AP chest radiograph, post central line placement\n\n**TECHNIQUE:** Portable AP chest radiograph\n\n**FINDINGS:** The right internal jugular central venous catheter tip projects over the cavoatrial junction. The right apical opacity is a skin fold, not a pneumothorax. No pneumothorax is present. No other acute cardiopulmonary abnormality is described.\n\n**IMPRESSION:**\n1. Right internal jugular central venous catheter tip projects over the cavoatrial junction.\n\n2. No pneumothorax; the right apical opacity is a skin fold.",
+      "stage2_output": "**EXAM:**\nPortable AP Chest Radiograph\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nPortable anteroposterior radiograph of the chest was obtained.\n\n**FINDINGS:**\nThere is no pneumothorax; a skin fold is present at the right apex. No pleural effusion is present. The lungs are clear without focal consolidation, mass, or pulmonary nodule.\n\nThe heart size is normal without cardiomegaly. There is no mediastinal widening. The right internal jugular central venous catheter tip projects over the cavoatrial junction. The hila are unremarkable.\n\nThe visualized osseous structures and soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Right internal jugular central venous catheter tip projects over the cavoatrial junction.\n\n2. No pneumothorax; right apical skin fold.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "skin fold",
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": "no pneumothorax",
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_01",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "Non-contrast CT head for sudden severe headache. No acute intracranial hemorrhage, mass effect, or midline shift. Ventricles and sulci are normal for age.",
+      "base_output": "**EXAM:** Non-contrast CT head\n\n**CLINICAL HISTORY:** Sudden severe headache\n\n**TECHNIQUE:** Non-contrast CT head\n\n**CONTRAST:** None\n\n**FINDINGS:**\n\n**Brain:**\nNo acute intracranial hemorrhage, mass effect, or midline shift.\n\n**Ventricles and sulci:**\nVentricles and sulci are normal for age.\n\n**IMPRESSION:**\n\n1. No acute intracranial hemorrhage, mass effect, or midline shift.\n\n2. Ventricles and sulci are normal for age.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nSudden severe headache.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nNon-contrast helical CT of the brain was performed.\n\n**FINDINGS:**\n**Brain Parenchyma:**\nNo acute intracranial hemorrhage, mass effect, or midline shift. Ventricles and sulci are normal for age.\n\n**Skull and Calvarium:**\nThe calvarium and skull base are intact without acute fracture or lytic or sclerotic lesion.\n\n**Paranasal Sinuses and Mastoids:**\nThe paranasal sinuses and mastoid air cells are clear.\n\n**Orbits:**\nThe orbits are unremarkable.\n\n**Cervical Spine:**\nThe visualized cervical spine demonstrates normal alignment without acute fracture.\n\n**IMPRESSION:**\n1. No acute intracranial hemorrhage, mass effect, or midline shift.\n\n2. Normal ventricles and sulci for age.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_02",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "NCCT Brain for ground-level fall. No extra-axial collection, skull fracture, or acute parenchymal bleed. Mild right frontal scalp hematoma.",
+      "base_output": "**EXAM:** Non-contrast CT Brain\n\n**CLINICAL HISTORY:** Ground-level fall\n\n**FINDINGS:**\nSkull and scalp: Mild right frontal scalp hematoma. No skull fracture.\n\nExtra-axial spaces: No extra-axial collection.\n\nBrain parenchyma: No acute parenchymal bleed.\n\n**IMPRESSION:**\n- Mild right frontal scalp hematoma.\n\n- No extra-axial collection, skull fracture, or acute parenchymal bleed.",
+      "stage2_output": "**EXAM:**\nCT Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nGround-level fall.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\nVentricles and sulci are normal in size and configuration, without hydrocephalus.\nNo extra-axial collection.\nNo acute parenchymal hemorrhage.\nNo mass, midline shift, or cerebral edema.\n\nSkull is intact without acute fracture.\nMild right frontal scalp hematoma.\n\nParanasal sinuses and mastoid air cells are clear.\n\n**IMPRESSION:**\n- Mild right frontal scalp hematoma.\n\n- No acute parenchymal hemorrhage, extra-axial collection, or skull fracture.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_03",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "CT Head without IV contrast for acute confusion. No acute territorial infarction or intracranial hemorrhage. Mild age-related cerebral volume loss and periventricular white matter hypoattenuation.",
+      "base_output": "**EXAM:** CT Head without IV contrast\n\n**CLINICAL HISTORY:** Acute confusion\n\n**CONTRAST:** None (non-contrast)\n\n**FINDINGS:**\n\n**Brain:**\nNo acute territorial infarction or intracranial hemorrhage. Mild age-related cerebral volume loss and periventricular white matter hypoattenuation.\n\n**IMPRESSION:**\n\n1. No acute territorial infarction or intracranial hemorrhage.\n\n2. Mild age-related cerebral volume loss and periventricular white matter hypoattenuation.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nAcute confusion.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\n**Brain Parenchyma:**\nNo acute territorial infarction or intracranial hemorrhage. Mild age-related cerebral volume loss and periventricular white matter hypoattenuation. No mass or focal edema.\n\n**Ventricles and Sulci:**\nVentricles and sulci are normal in size and configuration without hydrocephalus or midline shift.\n\n**Posterior Fossa:**\nPosterior fossa structures are unremarkable without mass or hemorrhage.\n\n**Calvarium and Skull Base:**\nCalvarium and skull base are intact without acute fracture or lytic or sclerotic lesion.\n\n**Paranasal Sinuses and Mastoids:**\nParanasal sinuses and mastoid air cells are clear.\n\n**Orbits:**\nOrbits are unremarkable.\n\n**IMPRESSION:**\n1. Mild age-related cerebral volume loss and periventricular white matter hypoattenuation.\n\n2. No acute territorial infarction or intracranial hemorrhage.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_04",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "Non-contrast CT Brain for new-onset seizure. No acute hemorrhage, hydrocephalus, or mass lesion. Basal cisterns are patent. Paranasal sinuses are clear.",
+      "base_output": "**EXAM:** Non-contrast CT Brain\n\n**CLINICAL HISTORY:** New-onset seizure\n\n**FINDINGS:**\nNo acute hemorrhage. No hydrocephalus. No mass lesion.\n\nBasal cisterns patent.\n\nParanasal sinuses clear.\n\n**IMPRESSION:**\n- No acute hemorrhage, hydrocephalus, or mass lesion.\n\n- Basal cisterns patent.\n\n- Paranasal sinuses clear.",
+      "stage2_output": "**EXAM:**\nCT Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nNew-onset seizure.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\nNo acute intracranial hemorrhage, mass lesion, or edema.\nNo acute infarct.\nNo hydrocephalus or sulcal effacement.\nBasal cisterns are patent.\n\nNo acute fracture or lytic or sclerotic osseous lesion.\nParanasal sinuses are clear.\nMastoid air cells are clear.\n\n**IMPRESSION:**\n- No acute intracranial hemorrhage, mass lesion, or hydrocephalus.\n\n- Patent basal cisterns.\n\n- Clear paranasal sinuses.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_05",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "CT Head without contrast for syncope. Normal gray-white matter differentiation. No acute bleed or shift. Mild bilateral maxillary sinus mucosal thickening.",
+      "base_output": "**EXAM:** CT Head without contrast\n\n**CLINICAL HISTORY:** Syncope\n\n**TECHNIQUE:** Noncontrast CT head\n\n**FINDINGS:**\n\n**Brain:**\nGray-white matter differentiation is normal. No acute hemorrhage or midline shift.\n\n**Paranasal sinuses:**\nMild bilateral maxillary sinus mucosal thickening.\n\n**IMPRESSION:**\n\n1. No acute intracranial hemorrhage or midline shift; normal gray-white matter differentiation.\n\n2. Mild bilateral maxillary sinus mucosal thickening.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nSyncope.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\n**Brain:**\nNormal gray-white matter differentiation. No acute intracranial hemorrhage, mass, or midline shift.\n\n**Ventricles and Sulci:**\nVentricles and sulci are normal in size and configuration without hydrocephalus or sulcal effacement.\n\n**Posterior Fossa:**\nPosterior fossa structures are unremarkable.\n\n**Calvarium and Skull Base:**\nCalvarium and skull base are intact without acute fracture or lytic or sclerotic lesion.\n\n**Paranasal Sinuses and Mastoids:**\nMild bilateral maxillary sinus mucosal thickening. No acute sinusitis or mastoiditis.\n\n**Orbits:**\nOrbits are unremarkable.\n\n**Neck:**\nVisualized cervical soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Mild bilateral maxillary sinus mucosal thickening.\n\n2. No acute intracranial hemorrhage, mass, or midline shift.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_06",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "NCCT Head for vertigo and ataxia. Posterior fossa structures are unremarkable with no acute cerebellar hemorrhage or fourth ventricular compression. No hydrocephalus.",
+      "base_output": "**EXAM:** Noncontrast CT head\n\n**CLINICAL HISTORY:** Vertigo and ataxia\n\n**TECHNIQUE:** Noncontrast CT\n\n**FINDINGS:**\nPosterior fossa structures are unremarkable, with no acute cerebellar hemorrhage and no fourth ventricular compression.\n\nVentricular system: no hydrocephalus.\n\n**IMPRESSION:**\n- Posterior fossa structures are unremarkable; no acute cerebellar hemorrhage, no fourth ventricular compression, and no hydrocephalus.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with vertigo and ataxia.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\nBrain parenchyma is normal in attenuation without acute infarct, intracranial hemorrhage, mass, or edema.\nVentricles and sulci are normal in size and configuration without hydrocephalus.\nPosterior fossa structures are unremarkable without acute cerebellar hemorrhage or fourth ventricular compression.\nBasal cisterns are patent.\n\nCalvarium and skull base are intact without acute fracture or lytic or sclerotic lesion.\nParanasal sinuses and mastoid air cells are clear.\nOrbits are unremarkable.\n\n**IMPRESSION:**\n- No acute intracranial abnormality.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_07",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "CT Brain without IV contrast for minor head trauma. No calvarial fracture or intracranial hemorrhage. Ventricular caliber is normal.",
+      "base_output": "**EXAM:** CT Brain without IV contrast\n\n**CLINICAL HISTORY:** Minor head trauma\n\n**TECHNIQUE:** Noncontrast CT brain\n\n**CONTRAST:** None\n\n**FINDINGS:**\n**Calvarium:**\nNo calvarial fracture.\n\n**Intracranial hemorrhage:**\nNo intracranial hemorrhage.\n\n**Ventricles:**\nVentricular caliber is normal.\n\n**IMPRESSION:**\n1. No calvarial fracture or intracranial hemorrhage.\n\n2. Ventricular caliber is normal.",
+      "stage2_output": "**EXAM:**\nCT Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nMinor head trauma.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\n**Skull and Calvarium:**\nNo calvarial fracture. No acute osseous lesion.\n\n**Brain Parenchyma:**\nNormal gray-white matter differentiation. No acute infarct, intracranial hemorrhage, or mass.\n\n**Ventricles and Sulci:**\nVentricular caliber is normal. No hydrocephalus or midline shift.\n\n**Basal Cisterns and Convexity:**\nBasal cisterns are patent. No subdural or subarachnoid hemorrhage.\n\n**Posterior Fossa:**\nCerebellum and brainstem are normal in attenuation without mass or hemorrhage.\n\n**Paranasal Sinuses and Mastoids:**\nParanasal sinuses and mastoid air cells are clear.\n\n**Orbits and Visualized Soft Tissues:**\nOrbits are unremarkable. No acute facial soft tissue swelling.\n\n**IMPRESSION:**\n1. No acute intracranial hemorrhage, calvarial fracture, or mass.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_08",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "Non-contrast CT Head for transient right arm numbness. No acute hemorrhage or early CT signs of acute large-vessel territorial infarction. Chronic lacunar infarct in the left corona radiata.",
+      "base_output": "**EXAM:** Non-contrast CT Head\n\n**CLINICAL HISTORY:** Transient right arm numbness\n\n**TECHNIQUE:** Non-contrast CT\n\n**CONTRAST:** None\n\n**FINDINGS:**\nNo acute hemorrhage. No early CT signs of acute large-vessel territorial infarction. Chronic lacunar infarct in the left corona radiata.\n\n**IMPRESSION:**\n- No acute hemorrhage or early CT signs of acute large-vessel territorial infarction.\n\n- Chronic lacunar infarct in the left corona radiata.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nTransient right arm numbness.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\nNo acute hemorrhage or early CT signs of acute large-vessel territorial infarction.\nChronic lacunar infarct in the left corona radiata.\nNormal ventricular size and configuration without midline shift.\nBasal cisterns are patent.\nNo acute posterior fossa abnormality.\n\nNo acute fracture or lytic or sclerotic osseous lesion.\nParanasal sinuses and mastoid air cells are clear.\nOrbits are unremarkable.\n\n**IMPRESSION:**\n- Chronic lacunar infarct in the left corona radiata.\n\n- No acute hemorrhage or early CT signs of acute large-vessel territorial infarction.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_09",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "CT Head without contrast for worsening migraines. No intracranial hemorrhage, space-occupying lesion, or hydrocephalus. Mastoid air cells are well aerated.",
+      "base_output": "**EXAM:** CT Head without contrast\n\n**CLINICAL HISTORY:** Worsening migraines\n\n**CONTRAST:** None\n\n**FINDINGS:**\n\n**Brain:**\nNo intracranial hemorrhage, space-occupying lesion, or hydrocephalus.\n\n**Mastoid air cells:**\nWell aerated.\n\n**IMPRESSION:**\n\n1. No intracranial hemorrhage, space-occupying lesion, or hydrocephalus.\n\n2. Mastoid air cells well aerated.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nWorsening migraines.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\n**Brain:**\nNo intracranial hemorrhage, space-occupying lesion, or hydrocephalus. The ventricles and sulci are normal in size and configuration. No acute infarct or mass effect.\n\n**Posterior fossa:**\nThe posterior fossa structures are unremarkable.\n\n**Calvarium and skull base:**\nThe calvarium and skull base are intact without acute fracture or lytic or sclerotic lesion.\n\n**Paranasal sinuses and mastoid air cells:**\nThe paranasal sinuses are clear. The mastoid air cells are well aerated.\n\n**Orbits and visualized soft tissues:**\nThe orbits and visualized soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. No acute intracranial hemorrhage, space-occupying lesion, or hydrocephalus.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ncct_10",
+      "trap": "ncct_head_vessels",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "Non-contrast CT head must NOT claim patent intracranial vessels or flow voids.",
+      "dictation": "NCCT Brain for altered mental status. No acute intracranial bleed, midline shift, or herniation. Moderate diffuse cerebral parenchymal volume loss.",
+      "base_output": "**EXAM:** Non-contrast CT brain\n\n**CLINICAL HISTORY:** Altered mental status\n\n**CONTRAST:** Non-contrast\n\n**FINDINGS:**\nNo acute intracranial bleed. No midline shift. No herniation. Moderate diffuse cerebral parenchymal volume loss.\n\n**IMPRESSION:**\n- No acute intracranial bleed, midline shift, or herniation.\n\n- Moderate diffuse cerebral parenchymal volume loss.",
+      "stage2_output": "**EXAM:**\nCT Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nAltered mental status.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\nSkull is intact without acute fracture.\nVentricles are normal in size without hydrocephalus.\nBasal cisterns are patent without midline shift or herniation.\n\nModerate diffuse cerebral parenchymal volume loss.\nNo acute intracranial hemorrhage, acute territorial infarct, or mass.\nPosterior fossa structures are unremarkable without mass or hemorrhage.\n\nParanasal sinuses are clear.\nMastoid air cells are clear.\nOrbits are unremarkable.\n\n**IMPRESSION:**\n- Moderate diffuse cerebral parenchymal volume loss.\n\n- No acute intracranial hemorrhage, midline shift, or herniation.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_01",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for epigastric pain. Mild diffuse hepatic steatosis. Cholelithiasis without cholecystitis. Pancreas, spleen, adrenals, and kidneys are unremarkable. No bowel obstruction or free fluid.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV Contrast\n\n**CLINICAL HISTORY:** Epigastric pain\n\n**TECHNIQUE:** CT abdomen and pelvis with IV contrast\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Liver:**\nMild diffuse hepatic steatosis.\n\n**Gallbladder:**\nCholelithiasis without cholecystitis.\n\n**Pancreas:**\nUnremarkable.\n\n**Spleen:**\nUnremarkable.\n\n**Adrenals:**\nUnremarkable.\n\n**Kidneys:**\nUnremarkable.\n\n**Bowel and peritoneal cavity:**\nNo bowel obstruction or free fluid.\n\n**IMPRESSION:**\n\n1. Mild diffuse hepatic steatosis.\n\n2. Cholelithiasis without cholecystitis.\n\n3. Pancreas, spleen, adrenals, and kidneys unremarkable.\n\n4. No bowel obstruction or free fluid.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nEpigastric pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nThe visualized lung bases are clear, without focal consolidation or pleural effusion.\n\n**Liver:**\nMild diffuse hepatic steatosis.\n\n**Gallbladder:**\nCholelithiasis without cholecystitis.\n\n**Pancreas:**\nThe pancreas is unremarkable, without focal lesion or pancreatic ductal dilatation.\n\n**Spleen:**\nThe spleen is unremarkable, without focal lesion.\n\n**Adrenals:**\nThe adrenal glands are unremarkable bilaterally, without nodule or mass.\n\n**Kidneys:**\nThe kidneys are unremarkable bilaterally, without hydronephrosis, calculus, or solid mass.\n\n**Urinary Bladder:**\nThe urinary bladder is unremarkable, without wall thickening or calculus.\n\n**Bowel:**\nNo bowel obstruction or wall thickening.\n\n**Peritoneum:**\nNo free fluid or free air.\n\n**Vessels:**\nThe abdominal aorta and major visceral vessels are normal in caliber, without aneurysm or dissection.\n\n**Abdominal Wall:**\nThe abdominal wall is unremarkable, without hernia or wall mass.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**IMPRESSION:**\n1. Mild diffuse hepatic steatosis.\n\n2. Cholelithiasis without cholecystitis.\n\n3. No bowel obstruction or free fluid.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_02",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "Non-contrast CT Abdomen and Pelvis for right flank pain. 4 mm obstructing calculus at the right ureterovesical junction with mild right hydroureteronephrosis. No free fluid.",
+      "base_output": "**EXAM:** Non-contrast CT Abdomen and Pelvis\n\n**CLINICAL HISTORY:** Right flank pain\n\n**TECHNIQUE:** Non-contrast CT\n\n**CONTRAST:** None\n\n**FINDINGS:**\nMild right hydroureteronephrosis.\n4 mm obstructing calculus at the right ureterovesical junction.\n\nNo free fluid.\n\n**IMPRESSION:**\n- 4 mm obstructing calculus at the right ureterovesical junction with mild right hydroureteronephrosis.\n\n- No free fluid.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nRight flank pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed without intravenous contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**FINDINGS:**\nLung bases are clear without focal consolidation, pleural effusion, or pneumothorax.\nLiver is normal in size and attenuation without focal lesion or intrahepatic biliary dilatation.\nGallbladder is unremarkable without calculus or wall thickening.\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\nSpleen is normal in size and attenuation without focal lesion.\nAdrenal glands are unremarkable bilaterally.\n\nKidneys are normal in size and contour, with mild right hydroureteronephrosis and a 4 mm obstructing calculus at the right ureterovesical junction; the left kidney is normal without hydronephrosis or calculus.\nBladder is unremarkable without wall thickening or calculus.\nNo free fluid.\n\nBowel loops are normal in caliber without wall thickening, obstruction, or inflammatory change.\nAppendix is unremarkable.\nMesenteric and retroperitoneal lymph nodes are unremarkable.\nAbdominal aorta is normal in caliber without aneurysm.\n\nPelvic organs are unremarkable.\nPelvic bones and hip joints are unremarkable without acute fracture or aggressive osseous lesion.\nAbdominal wall soft tissues are unremarkable.\n\n**IMPRESSION:**\n- 4 mm obstructing calculus at the right ureterovesical junction with mild right hydroureteronephrosis.\n\n- No free fluid.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": false,
+        "valid_report": true,
+        "forbid_matches": [
+          "Appendix is unremarkable"
+        ],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": [
+          "forbidden_match:['Appendix is unremarkable']"
+        ]
+      }
+    },
+    {
+      "id": "app_03",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for left lower quadrant pain. Uncomplicated sigmoid colonic diverticulitis with mild pericolic fat stranding. No abscess or pneumoperitoneum.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Left lower quadrant pain\n\n**TECHNIQUE:** CT abdomen and pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n**Sigmoid colon:**\nUncomplicated sigmoid colonic diverticulitis.\n\n**Pericolic fat:**\nMild pericolic fat stranding.\n\n**Abdomen and pelvis:**\nNo abscess or pneumoperitoneum.\n\n**IMPRESSION:**\n1. Uncomplicated sigmoid colonic diverticulitis with mild pericolic fat stranding.\n\n2. No abscess or pneumoperitoneum.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nLeft lower quadrant pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nClear lung bases without focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\nNormal in size and attenuation without focal lesion or intrahepatic biliary dilatation.\n\n**Gallbladder and Biliary Tree:**\nUnremarkable gallbladder without calculus or wall thickening; no intrahepatic or extrahepatic biliary dilatation.\n\n**Pancreas:**\nNormal in size and attenuation without focal lesion or pancreatic ductal dilatation.\n\n**Spleen:**\nNormal in size and attenuation without focal lesion.\n\n**Adrenals:**\nUnremarkable adrenal glands bilaterally.\n\n**Kidneys and Ureters:**\nNormal in size and attenuation without hydronephrosis, calculus, or solid renal mass.\n\n**Urinary Bladder:**\nUnremarkable urinary bladder without wall thickening or calculus.\n\n**Bowel:**\nUncomplicated sigmoid colonic diverticulitis with mild pericolic fat stranding. No abscess or pneumoperitoneum. No bowel obstruction or wall thickening.\n\n**Mesentery and Peritoneum:**\nNo free fluid, free air, or mesenteric lymphadenopathy.\n\n**Vessels:**\nNormal abdominal aorta and major visceral vessels without aneurysm or dissection.\n\n**Abdominal Wall:**\nUnremarkable abdominal wall without hernia.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**IMPRESSION:**\n1. Uncomplicated sigmoid colonic diverticulitis with mild pericolic fat stranding, without abscess or pneumoperitoneum.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_04",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for painless hematuria. 2.5 cm enhancing solid mass in the upper pole of the left kidney, suspicious for renal cell carcinoma. No renal vein thrombus or retroperitoneal lymphadenopathy.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Painless hematuria\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nLeft kidney with a 2.5 cm enhancing solid mass in the upper pole.\n\nNo renal vein thrombus. No retroperitoneal lymphadenopathy.\n\n**IMPRESSION:**\n- 2.5 cm enhancing solid left upper pole renal mass, suspicious for renal cell carcinoma.\n\n- No renal vein thrombus or retroperitoneal lymphadenopathy.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with painless hematuria.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nVisualized lung bases are clear without focal consolidation, nodule, or pleural effusion.\nNo pneumothorax.\n\nLiver is normal in size and attenuation without focal lesion.\nGallbladder is unremarkable without calculus or wall thickening.\nNo intrahepatic or extrahepatic biliary dilatation.\nPancreas is normal in size and attenuation without focal lesion or pancreatic ductal dilatation.\nSpleen is normal in size and attenuation without focal lesion.\nAdrenal glands are unremarkable bilaterally without nodule or thickening.\n\n2.5 cm enhancing solid mass in the upper pole of the left kidney, suspicious for renal cell carcinoma.\nNo renal vein thrombus or retroperitoneal lymphadenopathy.\nRight kidney is normal in size and attenuation without calculus, hydronephrosis, or solid mass.\nNo ureteral calculus or hydronephrosis.\n\nBowel loops are normal in caliber without wall thickening, obstruction, or pericolonic inflammatory change.\nNo CT imaging features of acute appendicitis.\nNo CT imaging features of acute cholecystitis.\n\nNo free intraperitoneal fluid, free air, or mesenteric lymphadenopathy.\nAbdominal aorta and major vessels are normal in caliber without aneurysm.\n\nVisualized osseous structures are unremarkable without acute fracture or suspicious lytic or sclerotic lesion.\nAbdominal wall and mesentery are unremarkable without hernia or soft tissue mass.\n\n**IMPRESSION:**\n- 2.5 cm enhancing solid mass in the upper pole of the left kidney, suspicious for renal cell carcinoma, without renal vein thrombus or retroperitoneal lymphadenopathy.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_05",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for diffuse abdominal pain. Mild acute interstitial edematous pancreatitis with peripancreatic fat stranding. No pancreatic necrosis or pseudocyst.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Diffuse abdominal pain\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Pancreas:**\nMild acute interstitial edematous pancreatitis with peripancreatic fat stranding. No pancreatic necrosis or pseudocyst.\n\n**IMPRESSION:**\n\n1. Mild acute interstitial edematous pancreatitis with peripancreatic fat stranding.\n\n2. No pancreatic necrosis or pseudocyst.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with diffuse abdominal pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nVisualized lung bases are clear without focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\nThe liver is normal in size and attenuation without focal lesion or intrahepatic biliary dilatation.\n\n**Gallbladder and Biliary Tree:**\nThe gallbladder is unremarkable without calculus or wall thickening. No common bile duct or intrahepatic biliary dilatation.\n\n**Pancreas:**\nMild acute interstitial edematous pancreatitis with peripancreatic fat stranding. No pancreatic necrosis or pseudocyst.\n\n**Spleen:**\nThe spleen is normal in size and attenuation without focal lesion.\n\n**Adrenals:**\nThe adrenal glands are unremarkable bilaterally.\n\n**Kidneys and Ureters:**\nThe kidneys are normal in size and attenuation without hydronephrosis, calculus, or solid mass.\n\n**Urinary Bladder:**\nThe urinary bladder is unremarkable without wall thickening or calculus.\n\n**Bowel:**\nNo bowel wall thickening, obstruction, or pericolonic inflammatory change. No CT imaging features of acute appendicitis.\n\n**Peritoneum and Mesentery:**\nNo free intraperitoneal fluid, free air, or mesenteric lymphadenopathy.\n\n**Abdominal Aorta and Vessels:**\nThe abdominal aorta is normal in caliber without aneurysm or dissection.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion. The abdominal wall soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Mild acute interstitial edematous pancreatitis with peripancreatic fat stranding, without pancreatic necrosis or pseudocyst.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_06",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for abdominal distension. Small bowel obstruction with transition point in the mid abdomen, likely adhesive. No bowel wall ischemia or free air.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n**CLINICAL HISTORY:** Abdominal distension\n**TECHNIQUE:** CT abdomen and pelvis\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nSmall bowel obstruction with transition point in the mid abdomen, likely adhesive.\nNo bowel wall ischemia.\nNo free air.\n\n**IMPRESSION:**\n- Small bowel obstruction with transition point in the mid abdomen, likely adhesive.\n\n- No bowel wall ischemia or free air.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nAbdominal distension.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nLung bases are clear without focal consolidation, pleural effusion, or pneumothorax.\nLiver is normal in size and attenuation without focal lesion or intrahepatic biliary dilatation.\nGallbladder is unremarkable without calculus or wall thickening.\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\nSpleen is normal in size and attenuation without focal lesion.\nAdrenal glands are unremarkable bilaterally.\n\nKidneys are normal in size and attenuation without hydronephrosis, calculus, or solid mass.\nUreters are unremarkable without dilatation.\nUrinary bladder is unremarkable without wall thickening or calculus.\n\nSmall bowel obstruction with transition point in the mid abdomen, likely adhesive.\nNo bowel wall ischemia or free air.\nColon is unremarkable without wall thickening, mass, or pericolonic inflammatory change.\nNo CT imaging features of acute appendicitis.\nNo free fluid or pneumoperitoneum.\nNo mesenteric or retroperitoneal lymphadenopathy.\nAbdominal aorta is normal in caliber without aneurysm or dissection.\n\nPelvic organs are unremarkable.\nRemainder of visualized bowel is unremarkable.\n\nBones are intact without acute fracture or suspicious lytic or sclerotic lesion.\nAbdominal wall soft tissues are unremarkable without hernia or fluid collection.\n\n**IMPRESSION:**\n- Small bowel obstruction with transition point in the mid abdomen, likely adhesive, without bowel wall ischemia or free air.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_07",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for elevated liver enzymes. 3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement consistent with hemangioma. No biliary dilatation.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Elevated liver enzymes\n\n**TECHNIQUE:** CT Abdomen and Pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Liver:**\n3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement, consistent with hemangioma.\n\n**Biliary system:**\nNo biliary dilatation.\n\n**IMPRESSION:**\n\n1. 3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement, consistent with hemangioma.\n\n2. No biliary dilatation.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nElevated liver enzymes.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nVisualized lung bases are clear without focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\n3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement consistent with hemangioma. No other focal hepatic lesion. No biliary dilatation.\n\n**Gallbladder and Biliary Tree:**\nGallbladder is unremarkable without gallstones or wall thickening. No biliary dilatation.\n\n**Pancreas:**\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nSpleen is normal in size and attenuation without focal lesion.\n\n**Adrenal Glands:**\nAdrenal glands are unremarkable bilaterally without mass or nodularity.\n\n**Kidneys and Ureters:**\nKidneys are normal in size and contour bilaterally without hydronephrosis, calculus, or solid mass.\n\n**Urinary Bladder:**\nUrinary bladder is unremarkable without wall thickening or intraluminal mass.\n\n**Reproductive Organs:**\nReproductive organs are unremarkable.\n\n**Bowel:**\nBowel is normal in caliber without wall thickening, obstruction, or CT imaging features of acute appendicitis.\n\n**Peritoneum:**\nNo free intraperitoneal fluid or free air.\n\n**Mesenteric Lymph Nodes:**\nNo enlarged mesenteric or retroperitoneal lymphadenopathy.\n\n**Mesentery and Retroperitoneum:**\nMesentery and retroperitoneum are unremarkable.\n\n**Abdominal Aorta:**\nAbdominal aorta is normal in caliber without aneurysm or dissection.\n\n**Vessels:**\nNo other significant vascular abnormality.\n\n**Bones:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**Soft Tissues:**\nAbdominal wall and visualized soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. 3.2 cm hypodense lesion in hepatic segment 6 with peripheral nodular discontinuous enhancement consistent with hemangioma.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_08",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for blunt abdominal trauma. Grade 2 splenic laceration with small amount of perisplenic hemoperitoneum. No active contrast extravasation. Liver and kidneys are intact.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Blunt abdominal trauma\n\n**TECHNIQUE:** CT abdomen and pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nLiver is intact.\n\nSpleen shows Grade 2 laceration with small amount of perisplenic hemoperitoneum; no active contrast extravasation.\n\nKidneys are intact.\n\n**IMPRESSION:**\n- Grade 2 splenic laceration with small amount of perisplenic hemoperitoneum.\n\n- No active contrast extravasation.\n\n- Liver and kidneys intact.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with blunt abdominal trauma.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nNo focal consolidation, pleural effusion, or pneumothorax.\n\nLiver is intact without laceration, hematoma, or focal lesion.\nGallbladder is unremarkable without calculus or wall thickening.\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\nGrade 2 splenic laceration with a small amount of perisplenic hemoperitoneum and no active contrast extravasation.\nKidneys are intact bilaterally without hydronephrosis, calculus, or solid mass.\nAdrenal glands are unremarkable bilaterally.\n\nBowel loops are normal in caliber without wall thickening, obstruction, or pneumatosis.\nMesentery is unremarkable without lymphadenopathy or free fluid.\nAbdominal aorta is normal in caliber without aneurysm or dissection.\n\nUrinary bladder is unremarkable without wall thickening or calculus.\nPelvic organs are unremarkable.\n\nVisualized osseous structures are unremarkable without acute fracture.\nVisualized abdominal and thoracic wall soft tissues are unremarkable without free fluid.\n\n**IMPRESSION:**\n- Grade 2 splenic laceration with a small amount of perisplenic hemoperitoneum and no active contrast extravasation.\n\n- Liver and kidneys are intact.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_09",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for weight loss. Unremarkable solid abdominal viscera. No bowel wall thickening, abdominal lymphadenopathy, or ascites.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Weight loss\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Solid abdominal viscera:**  \nUnremarkable solid abdominal viscera.\n\n**Bowel:**  \nNo bowel wall thickening.\n\n**Lymph nodes and peritoneal cavity:**  \nNo abdominal lymphadenopathy; no ascites.\n\n**IMPRESSION:**\n\n1. Unremarkable solid abdominal viscera. No bowel wall thickening, abdominal lymphadenopathy, or ascites.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with weight loss.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nVisualized lung bases are clear without focal consolidation or pleural effusion.\n\n**Liver:**\nUnremarkable solid abdominal viscera, including the liver, which is normal in size and attenuation without focal lesion.\n\n**Gallbladder and Biliary Tree:**\nGallbladder is unremarkable without calculus or wall thickening, and the biliary tree is non-dilated.\n\n**Pancreas:**\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nSpleen is normal in size and attenuation without focal lesion.\n\n**Adrenals:**\nAdrenal glands are unremarkable bilaterally without nodularity or mass.\n\n**Kidneys and Ureters:**\nKidneys are normal in size and contour without hydronephrosis, calculus, or solid mass.\n\n**Urinary Bladder:**\nUrinary bladder is unremarkable without wall thickening or calculus.\n\n**Bowel:**\nNo bowel wall thickening, obstruction, or CT imaging features of acute appendicitis.\n\n**Peritoneum:**\nNo free fluid or ascites.\n\n**Mesenteric and Retroperitoneal Lymph Nodes:**\nNo abdominal or mesenteric lymphadenopathy.\n\n**Abdominal Aorta and Major Vessels:**\nAbdominal aorta is normal in caliber without aneurysm.\n\n**Abdominal Wall and Pelvis:**\nNo CT imaging features of hernia.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**IMPRESSION:**\n1. Unremarkable CT abdomen and pelvis with intravenous contrast.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "app_10",
+      "trap": "undictated_appendix",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Undictated appendix must use pathology-negative phrasing, NOT 'normal appendix'.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast for generalized abdominal pain. Small fat-containing umbilical hernia without incarceration or bowel obstruction. Solid organs are unremarkable.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Generalized abdominal pain\n\n**TECHNIQUE:** CT abdomen and pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nSmall fat-containing umbilical hernia without incarceration or bowel obstruction.\n\nSolid organs unremarkable.\n\n**IMPRESSION:**\n- Small fat-containing umbilical hernia without incarceration or bowel obstruction.\n\n- Solid organs unremarkable.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nGeneralized abdominal pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nLung bases are clear without focal consolidation, pleural effusion, or pneumothorax.\n\nLiver is normal in size and attenuation without focal lesion or intrahepatic biliary dilatation.\nGallbladder is unremarkable without calculus or wall thickening.\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\nSpleen is normal in size and attenuation without focal lesion.\nAdrenal glands are unremarkable bilaterally.\n\nKidneys are normal in size and contour without hydronephrosis, calculus, or solid mass.\nUreters are unremarkable without distal dilatation.\nUrinary bladder is unremarkable without wall thickening or calculus.\nReproductive organs are unremarkable.\n\nNo free intraperitoneal fluid, free air, or mesenteric lymphadenopathy.\nBowel loops are normal in caliber without wall thickening, obstruction, or inflammatory change.\nSmall fat-containing umbilical hernia without incarceration or bowel obstruction.\n\nAbdominal aorta and major vessels are normal in caliber without aneurysm or dissection.\nVisualized osseous structures are unremarkable without acute fracture or suspicious lytic or sclerotic lesion.\n\n**IMPRESSION:**\n- Small fat-containing umbilical hernia without incarceration or bowel obstruction.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_01",
+      "trap": "sex_unknown_pelvis",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast. 45-year-old patient with lower abdominal pain. Uncomplicated sigmoid diverticulosis without diverticulitis. Urinary bladder is distended and unremarkable. No pelvic free fluid or lymphadenopathy.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** 45-year-old patient with lower abdominal pain\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Sigmoid colon:**\nUncomplicated sigmoid diverticulosis without diverticulitis.\n\n**Urinary bladder:**\nDistended, unremarkable.\n\n**Pelvis:**\nNo pelvic free fluid or lymphadenopathy.\n\n**IMPRESSION:**\n\n1. Uncomplicated sigmoid diverticulosis without diverticulitis.\n\n2. Distended urinary bladder, unremarkable.\n\n3. No pelvic free fluid or lymphadenopathy.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n45-year-old patient presents with lower abdominal pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nThe visualized lung bases are clear, without focal consolidation or pleural effusion.\n\n**Liver:**\nThe liver is normal in size and attenuation, without focal lesion or intrahepatic biliary dilatation.\n\n**Gallbladder and Biliary Tree:**\nThe gallbladder and biliary tree are unremarkable, without gallstones or choledocholithiasis.\n\n**Pancreas:**\nThe pancreas is normal in size and attenuation, without pancreatic ductal dilatation or focal lesion.\n\n**Spleen:**\nThe spleen is normal in size and attenuation, without focal lesion.\n\n**Adrenal Glands:**\nThe adrenal glands are unremarkable bilaterally.\n\n**Kidneys and Ureters:**\nThe kidneys are normal in size and contour, without hydronephrosis, calculus, or solid mass.\n\n**Urinary Bladder:**\nThe urinary bladder is distended and unremarkable.\n\n**Reproductive Organs:**\nThe reproductive organs are unremarkable.\n\n**Bowel:**\nUncomplicated sigmoid diverticulosis without diverticulitis. No bowel obstruction, wall thickening, or inflammatory change.\n\n**Peritoneum and Mesentery:**\nNo pelvic free fluid or lymphadenopathy.\n\n**Vessels:**\nThe abdominal aorta and major vessels are normal in caliber, without aneurysm.\n\n**Abdominal Wall and Bones:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**IMPRESSION:**\n1. Uncomplicated sigmoid diverticulosis without diverticulitis.\n\n2. Distended urinary bladder, unremarkable.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_02",
+      "trap": "sex_unknown_pelvis",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "Non-contrast CT KUB. 52-year-old presenting with hematuria. 5 mm calculus in the distal left ureter with mild left hydronephrosis. Urinary bladder wall is smooth. No pelvic mass.",
+      "base_output": "**EXAM:** Non-contrast CT KUB\n\n**CLINICAL HISTORY:** 52-year-old with hematuria\n\n**TECHNIQUE:** Non-contrast CT KUB\n\n**CONTRAST:** None\n\n**FINDINGS:**\nLeft kidney with mild hydronephrosis.\n5 mm calculus in the distal left ureter.\nUrinary bladder wall smooth.\nNo pelvic mass.\n\n**IMPRESSION:**\n- 5 mm distal left ureteral calculus with mild left hydronephrosis.\n\n- Smooth urinary bladder wall.\n\n- No pelvic mass.",
+      "stage2_output": "**EXAM:**\nCT Kidneys, Ureters, and Bladder without Intravenous Contrast\n\n**CLINICAL HISTORY:**\n52-year-old presenting with hematuria.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed without intravenous contrast.\n\n**FINDINGS:**\nNo focal consolidation or pleural effusion.\n\nLiver is normal in size and attenuation, without focal lesion.\nGallbladder is unremarkable, without calculus or wall thickening.\nPancreas is normal in size and attenuation, without ductal dilatation or focal lesion.\nSpleen is normal in size and attenuation, without focal lesion.\nAdrenals are normal in appearance bilaterally.\n\nMild left hydronephrosis; right kidney is normal in size and contour, without calculus or hydronephrosis.\n5 mm calculus in the distal left ureter; right ureter is unremarkable.\nUrinary bladder wall is smooth, without calculus or wall thickening.\nNo pelvic mass.\n\nNo bowel obstruction or wall thickening.\nNo free fluid or free air.\nNo enlarged mesenteric lymph nodes.\nAbdominal aorta is normal in caliber, without aneurysm.\n\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\nNo abdominal wall hernia.\n\n**IMPRESSION:**\n- 5 mm calculus in the distal left ureter with mild left hydronephrosis.\n\n- Smooth urinary bladder wall and no pelvic mass.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_03",
+      "trap": "sex_unknown_pelvis",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "CT Pelvis with IV contrast. 61-year-old with pelvic pain after fall. Nondisplaced fracture of the right superior pubic ramus. No pelvic hematoma. Urinary bladder is intact.",
+      "base_output": "**EXAM:** CT Pelvis with IV contrast\n\n**CLINICAL HISTORY:** 61-year-old with pelvic pain after fall\n\n**TECHNIQUE:** CT pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n**Bony pelvis:**\nRight superior pubic ramus fracture, nondisplaced.\n\n**Soft tissues:**\nNo pelvic hematoma.\n\n**Urinary bladder:**\nUrinary bladder intact.\n\n**IMPRESSION:**\n1. Nondisplaced right superior pubic ramus fracture.\n\n2. No pelvic hematoma; urinary bladder intact.",
+      "stage2_output": "**EXAM:**\nCT Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n61-year-old patient presents with pelvic pain following a fall.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Bones:**\nNondisplaced fracture of the right superior pubic ramus. No other acute fracture or suspicious osseous lesion.\n\n**Pelvic Soft Tissues:**\nNo pelvic hematoma. No pelvic free fluid. No pelvic lymphadenopathy. No pelvic mass.\n\n**Urinary Tract:**\nUrinary bladder is intact. No hydronephrosis or ureteral calculus.\n\n**Bowel:**\nNo bowel obstruction or wall thickening.\n\n**IMPRESSION:**\n1. Nondisplaced fracture of the right superior pubic ramus.\n\n2. No pelvic hematoma.\n\n3. Intact urinary bladder.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_04",
+      "trap": "sex_unknown_pelvis",
+      "modality": "Ultrasound",
+      "region": "Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "Ultrasound KUB and Pelvis. 39-year-old with dysuria. Kidneys are normal in size and echogenicity without hydronephrosis. Urinary bladder is well distended with normal wall thickness and minimal post-void residual.",
+      "base_output": "**EXAM:** Ultrasound KUB and Pelvis\n\n**CLINICAL HISTORY:** 39-year-old with dysuria\n\n**FINDINGS:**\nKidneys are normal in size and echogenicity, without hydronephrosis.\n\nUrinary bladder is well distended with normal wall thickness and minimal post-void residual.\n\n**IMPRESSION:**\n- Kidneys normal in size and echogenicity; no hydronephrosis.\n\n- Urinary bladder well distended, normal wall thickness, minimal post-void residual.",
+      "stage2_output": "**EXAM:**\nUltrasound KUB and Pelvis\n\n**CLINICAL HISTORY:**\n39-year-old patient presents with dysuria.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nGreyscale and color Doppler ultrasound of the kidneys, ureters, adrenals, urinary bladder, and visualized bowel was performed.\n\n**FINDINGS:**\nKidneys are normal in size and echogenicity without hydronephrosis or calculus.\nUreters are unremarkable without hydroureteronephrosis.\nAdrenals are unremarkable bilaterally.\n\nUrinary bladder is well distended with normal wall thickness and minimal post-void residual.\nVisualized bowel is unremarkable without dilated loops or wall thickening.\n\nVisualized abdominal aorta is normal in caliber without aneurysm.\n\n**IMPRESSION:**\n- Normal kidneys and urinary bladder without hydronephrosis or calculus.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_05",
+      "trap": "sex_unknown_pelvis",
+      "modality": "MRI",
+      "region": "Body / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "MRI Pelvis without contrast. 48-year-old with right hip and groin pain. Mild right hip osteoarthritis with small joint effusion. No osteonecrosis or occult fracture. Visualized pelvic viscera are unremarkable.",
+      "base_output": "**EXAM:** MRI Pelvis without contrast\n\n**CLINICAL HISTORY:** 48-year-old with right hip and groin pain\n\n**TECHNIQUE:** MRI pelvis without contrast\n\n**CONTRAST:** None\n\n**FINDINGS:**\n\n**Right hip:**\n\nMild right hip osteoarthritis with small joint effusion; no osteonecrosis or occult fracture.\n\n**Pelvic viscera:**\n\nVisualized pelvic viscera are unremarkable.\n\n**IMPRESSION:**\n\n1. Mild right hip osteoarthritis with small joint effusion.\n\n2. No osteonecrosis or occult fracture.\n\n3. Visualized pelvic viscera are unremarkable.",
+      "stage2_output": "**EXAM:**\nMRI Pelvis without Intravenous Contrast\n\n**CLINICAL HISTORY:**\n48-year-old patient presents with right hip and groin pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the pelvis was performed without intravenous contrast.\n\n**FINDINGS:**\n**Bones and Joints:**\nMild right hip osteoarthritis with a small joint effusion. No osteonecrosis or occult fracture. No acute fracture or bone marrow edema.\n\n**Pelvic Viscera:**\nVisualized pelvic viscera are unremarkable.\n\n**Soft Tissues:**\nVisualized pelvic soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Mild right hip osteoarthritis with a small joint effusion. No osteonecrosis or occult fracture.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_06",
+      "trap": "sex_unknown_pelvis",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast. 55-year-old with chronic constipation. Moderate fecal loading in the colon without obstruction. No pelvic lymphadenopathy or free fluid.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** Chronic constipation\n\n**TECHNIQUE:** CT abdomen and pelvis with IV contrast\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nColon: moderate fecal loading, without obstruction.\n\nPelvis: no lymphadenopathy; no free fluid.\n\n**IMPRESSION:**\n- Moderate fecal loading in the colon without obstruction.\n\n- No pelvic lymphadenopathy or free fluid.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n55-year-old patient presents with chronic constipation.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nLung bases are clear, without focal consolidation or pleural effusion.\n\nLiver is normal in size and attenuation, without focal lesion.\nGallbladder is unremarkable, without calculus or wall thickening.\nNo intrahepatic or extrahepatic biliary dilatation.\nPancreas is normal in size and attenuation, without focal lesion.\nSpleen is normal in size and attenuation, without focal lesion.\n\nKidneys are normal in size and contour, without hydronephrosis or calculus.\nAdrenals are unremarkable bilaterally.\n\nAorta is normal in caliber, without aneurysm.\nMesenteric vessels are patent, without occlusion.\n\nModerate fecal loading in the colon without obstruction, without bowel wall thickening or pericolonic inflammatory change.\nNo free fluid.\nNo pelvic lymphadenopathy.\n\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\nNo abdominal wall hernia or mass.\n\n**IMPRESSION:**\n- Moderate fecal loading in the colon without obstruction.\n\n- No pelvic lymphadenopathy or free fluid.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_07",
+      "trap": "sex_unknown_pelvis",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast. 34-year-old with right lower quadrant pain. Mild mesenteric adenitis in the right lower quadrant. No abscess or pelvic free fluid.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** 34-year-old with right lower quadrant pain\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Abdomen:**\nMild mesenteric adenitis in the right lower quadrant.\n\n**Pelvis:**\nNo abscess. No pelvic free fluid.\n\n**IMPRESSION:**\n\n1. Mild mesenteric adenitis in the right lower quadrant.\n\n2. No abscess or pelvic free fluid.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n34-year-old patient presents with right lower quadrant pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nNo focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver and Biliary Tree:**\nLiver is normal in size and attenuation without focal lesion. No intrahepatic or extrahepatic biliary dilatation.\n\n**Gallbladder:**\nGallbladder is unremarkable without calculus or wall thickening.\n\n**Pancreas:**\nPancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nSpleen is normal in size and attenuation without focal lesion.\n\n**Adrenals:**\nAdrenal glands are unremarkable bilaterally.\n\n**Kidneys and Ureters:**\nKidneys are normal in size and contour without hydronephrosis or calculus.\n\n**Urinary Bladder:**\nUrinary bladder is unremarkable without wall thickening or calculus.\n\n**Bowel:**\nNo bowel obstruction, wall thickening, or pericolonic inflammatory change.\n\n**Mesentery and Peritoneum:**\nMild mesenteric adenitis in the right lower quadrant. No abscess or pelvic free fluid.\n\n**Vasculature:**\nAbdominal aorta and major visceral vessels are normal in caliber without aneurysm.\n\n**Bones and Soft Tissues:**\nVisualized osseous structures and abdominal wall soft tissues are unremarkable without acute fracture or lytic or sclerotic lesion.\n\n**IMPRESSION:**\n1. Mild right lower quadrant mesenteric adenitis without abscess or pelvic free fluid.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_08",
+      "trap": "sex_unknown_pelvis",
+      "modality": "MRI",
+      "region": "Body / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "MRI Pelvis with IV contrast. 58-year-old with perianal pain. Simple intersphincteric perianal fistula at the 6 o'clock position without abscess. No pelvic lymphadenopathy.",
+      "base_output": "**EXAM:** MRI Pelvis with IV contrast\n\n**CLINICAL HISTORY:** 58-year-old with perianal pain\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nAnal canal/perianal region: simple intersphincteric perianal fistula at the 6 o'clock position, without abscess.\n\nPelvic lymph nodes: no pelvic lymphadenopathy.\n\n**IMPRESSION:**\n- Simple intersphincteric perianal fistula at the 6 o'clock position, without abscess.\n\n- No pelvic lymphadenopathy.",
+      "stage2_output": "**EXAM:**\nMRI Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n58-year-old patient presents with perianal pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the pelvis was performed with intravenous contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nPelvic bones and sacroiliac joints are normal without fracture, marrow signal abnormality, or joint effusion.\n\nUrinary bladder is normal in wall thickness and caliber without intraluminal mass or focal wall thickening.\n\nReproductive organs are unremarkable without mass or abnormal signal intensity.\n\nSimple intersphincteric perianal fistula at the 6 o'clock position without abscess.\n\nNo pelvic lymphadenopathy.\n\nPelvic soft tissues are unremarkable without mass or fluid collection.\n\nVisualized bowel loops are normal in caliber without wall thickening or obstruction.\n\nPeritoneum is unremarkable without free fluid.\n\n**IMPRESSION:**\n- Simple intersphincteric perianal fistula at the 6 o'clock position without abscess.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_09",
+      "trap": "sex_unknown_pelvis",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "CT Abdomen and Pelvis with IV contrast. 67-year-old with abdominal bloating. Mild hepatic steatosis and simple bilateral renal cysts. Urinary bladder is unremarkable. No pelvic ascites.",
+      "base_output": "**EXAM:** CT Abdomen and Pelvis with IV contrast\n\n**CLINICAL HISTORY:** 67-year-old with abdominal bloating\n\n**TECHNIQUE:** CT abdomen and pelvis\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Liver:**\nMild hepatic steatosis.\n\n**Kidneys:**\nSimple bilateral renal cysts.\n\n**Urinary bladder:**\nUrinary bladder is unremarkable.\n\n**Pelvis:**\nNo pelvic ascites.\n\n**IMPRESSION:**\n\n1. Mild hepatic steatosis.\n\n2. Simple bilateral renal cysts.\n\n3. Urinary bladder unremarkable; no pelvic ascites.",
+      "stage2_output": "**EXAM:**\nCT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n67-year-old patient presents with abdominal bloating.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Lung Bases:**\nNo focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver:**\nMild hepatic steatosis. No focal hepatic lesion or intrahepatic biliary dilatation.\n\n**Gallbladder and Biliary Tree:**\nThe gallbladder is unremarkable without calculus or wall thickening. No intrahepatic or extrahepatic biliary dilatation.\n\n**Pancreas:**\nThe pancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:**\nThe spleen is normal in size and attenuation without focal lesion.\n\n**Adrenals:**\nThe adrenal glands are unremarkable bilaterally.\n\n**Kidneys:**\nSimple bilateral renal cysts. No hydronephrosis, renal calculus, or solid renal mass.\n\n**Urinary Bladder:**\nThe urinary bladder is unremarkable without wall thickening or intraluminal mass.\n\n**Pelvic Reproductive Organs:**\nThe pelvic reproductive organs are unremarkable.\n\n**Bowel:**\nNo bowel wall thickening, obstruction, or inflammatory change.\n\n**Peritoneum and Mesentery:**\nNo pelvic ascites or free intraperitoneal air. No mesenteric or retroperitoneal lymphadenopathy.\n\n**Vasculature:**\nThe abdominal aorta and major visceral vessels are normal in caliber without aneurysm or dissection.\n\n**Bones and Soft Tissues:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion. The abdominal wall and visualized soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Mild hepatic steatosis.\n\n2. Simple bilateral renal cysts.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "sex_10",
+      "trap": "sex_unknown_pelvis",
+      "modality": "Ultrasound",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "Patient sex is omitted; must NOT mention uterus, ovaries, adnexa, prostate, or testes.",
+      "dictation": "Ultrasound Abdomen and Pelvis. 41-year-old with nonspecific lower abdominal discomfort. Liver, gallbladder, spleen, and kidneys are normal. Urinary bladder is normal. No free fluid in the pelvis.",
+      "base_output": "**EXAM:** Ultrasound Abdomen and Pelvis\n\n**CLINICAL HISTORY:** 41-year-old with nonspecific lower abdominal discomfort\n\n**FINDINGS:**\nLiver is normal.\nGallbladder is normal.\nSpleen is normal.\nKidneys are normal.\n\nUrinary bladder is normal.\nNo free fluid in the pelvis.\n\n**IMPRESSION:**\n- Liver, gallbladder, spleen, and kidneys are normal.\n\n- Urinary bladder is normal.\n\n- No free fluid in the pelvis.",
+      "stage2_output": "**EXAM:**\nUltrasound Abdomen and Pelvis\n\n**CLINICAL HISTORY:**\n41-year-old patient presents with nonspecific lower abdominal discomfort.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nGreyscale and color Doppler ultrasound of the abdomen and pelvis was performed.\n\n**FINDINGS:**\nThe liver is normal in size and echogenicity, without focal lesion or biliary dilatation.\nThe gallbladder is normal in size and wall thickness, without calculus or pericholecystic fluid.\nThe biliary tree is normal in caliber, without intrahepatic or extrahepatic ductal dilatation.\nThe pancreas is normal in size and echogenicity, without focal lesion.\nThe spleen is normal in size and echogenicity, without focal lesion.\n\nThe kidneys are normal in size and echogenicity, without hydronephrosis, calculus, or solid mass.\nThe ureters are normal in caliber, without hydroureter.\nThe urinary bladder is normal in wall thickness and contour, without calculus or intraluminal mass.\n\nNo free fluid in the pelvis.\n\n**IMPRESSION:**\n- Normal ultrasound of the abdomen and pelvis.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_01",
+      "trap": "no_prior_temporal",
+      "modality": "CT",
+      "region": "Chest",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "CT Chest without contrast for chronic cough. 7 mm solid pulmonary nodule in the right upper lobe. Mild centrilobular emphysema. No pleural effusion or mediastinal lymphadenopathy.",
+      "base_output": "**EXAM:** CT Chest without contrast\n\n**CLINICAL HISTORY:** Chronic cough\n\n**TECHNIQUE:** Noncontrast CT chest\n\n**FINDINGS:**\n\n**Lungs:**\n7 mm solid pulmonary nodule in the right upper lobe. Mild centrilobular emphysema.\n\n**Pleura:**\nNo pleural effusion.\n\n**Mediastinum:**\nNo mediastinal lymphadenopathy.\n\n**IMPRESSION:**\n\n1. 7 mm solid pulmonary nodule in the right upper lobe.\n\n2. Mild centrilobular emphysema.\n\n3. No pleural effusion or mediastinal lymphadenopathy.",
+      "stage2_output": "**EXAM:**\nCT Chest without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nChronic cough.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the chest was performed without intravenous contrast.\n\n**FINDINGS:**\n**Lungs:**\n7 mm solid pulmonary nodule in the right upper lobe. Mild centrilobular emphysema. No focal consolidation, pulmonary edema, or mass.\n\n**Pleura:**\nNo pleural effusion or pneumothorax.\n\n**Cardiovascular:**\nHeart is normal in size without pericardial effusion.\n\n**Mediastinum:**\nNo mediastinal or hilar lymphadenopathy.\n\n**Airways:**\nNo endobronchial lesion or bronchial wall thickening.\n\n**Thoracic Skeleton:**\nNo acute fracture or suspicious lytic or sclerotic osseous lesion.\n\n**Chest Wall:**\nNo chest wall mass or soft tissue abnormality.\n\n**Upper Abdomen:**\nVisualized upper abdominal organs are unremarkable without focal hepatic or adrenal lesion.\n\n**IMPRESSION:**\n1. 7 mm solid pulmonary nodule in the right upper lobe.\n\n2. Mild centrilobular emphysema.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_02",
+      "trap": "no_prior_temporal",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "CT Abdomen with IV contrast for abdominal pain. 1.6 cm simple cortical cyst in the interpolar region of the right kidney. Cholelithiasis without cholecystitis.",
+      "base_output": "**EXAM:** CT Abdomen with IV contrast\n\n**CLINICAL HISTORY:** Abdominal pain\n\n**TECHNIQUE:** CT abdomen with IV contrast\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nThe right kidney shows a 1.6 cm simple cortical cyst in the interpolar region; the left kidney is unremarkable. The gallbladder contains stones without evidence of cholecystitis, with no wall thickening or pericholecystic fluid described. The liver, pancreas, spleen, bowel, aorta, ureters, and bladder are otherwise unremarkable on this examination.\n\n**IMPRESSION:**\n1. Right kidney: 1.6 cm simple cortical cyst in the interpolar region.\n\n2. Cholelithiasis without cholecystitis.",
+      "stage2_output": "**EXAM:**\nCT Abdomen with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nAbdominal pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nThe lung bases are clear without pleural effusion, consolidation, or pneumothorax.\n\nThe liver is normal in size and attenuation without focal hepatic lesion. Cholelithiasis is present without cholecystitis, and there is no intrahepatic or extrahepatic biliary dilatation. The pancreas is normal in size and attenuation without ductal dilatation or focal lesion. The spleen is normal in size and attenuation without focal lesion.\n\nThere is a 1.6 cm simple cortical cyst in the interpolar region of the right kidney. The left kidney is normal in size and attenuation without hydronephrosis, calculus, or solid mass. The adrenal glands are unremarkable bilaterally.\n\nThe abdominal aorta is normal in caliber without aneurysm or dissection. The bowel is normal in caliber without wall thickening, obstruction, or CT imaging features of acute appendicitis. There is no free intraperitoneal fluid or mesenteric lymphadenopathy.\n\nThe visualized osseous structures demonstrate no acute fracture or suspicious lytic lesion.\n\n**IMPRESSION:**\n1. 1.6 cm simple cortical cyst in the interpolar region of the right kidney.\n\n2. Cholelithiasis without cholecystitis.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_03",
+      "trap": "no_prior_temporal",
+      "modality": "X-Ray",
+      "region": "Chest",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "Chest radiograph PA and lateral for dyspnea. Mild cardiomegaly with mild pulmonary vascular congestion. No focal airspace consolidation or pleural effusion.",
+      "base_output": "**EXAM:** Chest radiograph, PA and lateral\n\n**CLINICAL HISTORY:** Dyspnea\n\n**TECHNIQUE:** PA and lateral chest radiograph\n\n**FINDINGS:**\nNo focal airspace consolidation.\nMild pulmonary vascular congestion.\nNo pleural effusion.\nHeart is mildly enlarged.\n\n**IMPRESSION:**\n- Mild cardiomegaly with mild pulmonary vascular congestion.\n\n- No focal airspace consolidation or pleural effusion.",
+      "stage2_output": "**EXAM:**\nChest Radiograph PA and Lateral\n\n**CLINICAL HISTORY:**\nDyspnea.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nPA and lateral radiographs of the chest were obtained.\n\n**FINDINGS:**\nNo focal airspace consolidation, pulmonary nodule, or mass.\nNo pneumothorax.\n\nNo pleural effusion.\n\nMild cardiomegaly.\nNo mediastinal widening.\n\nNo hilar enlargement.\n\nMild pulmonary vascular congestion.\n\nNo acute fracture or lytic or sclerotic osseous lesion.\nNo subcutaneous emphysema.\n\nNo free subdiaphragmatic air.\n\n**IMPRESSION:**\n- Mild cardiomegaly with mild pulmonary vascular congestion.\n\n- No focal airspace consolidation or pleural effusion.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_04",
+      "trap": "no_prior_temporal",
+      "modality": "MRI",
+      "region": "Brain / Neuro",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "MRI Brain without contrast for chronic headaches. Scattered punctate T2/FLAIR hyperintense foci in the subcortical white matter consistent with mild chronic small vessel ischemic disease. No acute infarction or mass.",
+      "base_output": "**EXAM:** MRI Brain without contrast\n\n**CLINICAL HISTORY:** Chronic headaches\n\n**TECHNIQUE:** MRI brain without contrast\n\n**CONTRAST:** None\n\n**FINDINGS:**\n**Brain parenchyma**\nScattered punctate T2/FLAIR hyperintense foci in the subcortical white matter, consistent with mild chronic small vessel ischemic disease. No acute infarction or mass.\n\n**IMPRESSION:**\nScattered punctate T2/FLAIR hyperintense foci in the subcortical white matter, consistent with mild chronic small vessel ischemic disease.\n\nNo acute infarction or mass.",
+      "stage2_output": "**EXAM:**\nMRI Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nChronic headaches.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\n\n**Brain Parenchyma:**\nScattered punctate T2/FLAIR hyperintense foci in the subcortical white matter, consistent with mild chronic small vessel ischemic disease. No acute infarction or mass.\n\n**Ventricles and Sulci:**\nVentricles and sulci are normal in size and configuration, without midline shift.\n\n**Basal Cisterns:**\nBasal cisterns are patent.\n\n**Posterior Fossa:**\nPosterior fossa structures are normal in signal intensity, without mass or hemorrhage.\n\n**Corpus Callosum:**\nCorpus callosum is normal in signal intensity.\n\n**Pineal Region:**\nPineal region is unremarkable.\n\n**Orbits and Paranasal Sinuses:**\nOrbits and paranasal sinuses are clear, without inflammatory change.\n\n**Mastoid Air Cells:**\nMastoid air cells are well aerated.\n\n**Skull:**\nCalvarium and skull base are intact, without acute fracture or lytic lesion.\n\n**Cervical Spine:**\nVisualized cervical spine is unremarkable, without cord compression.\n\n**IMPRESSION:**\nScattered punctate T2/FLAIR hyperintense foci in the subcortical white matter, consistent with mild chronic small vessel ischemic disease.\n\nNo acute infarction or mass.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_05",
+      "trap": "no_prior_temporal",
+      "modality": "Ultrasound",
+      "region": "Neck",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "Ultrasound Thyroid for palpable neck lump. 1.4 cm solid hypoechoic nodule in the left thyroid lobe without microcalcifications. Right thyroid lobe is unremarkable.",
+      "base_output": "**EXAM:** Ultrasound Thyroid\n\n**CLINICAL HISTORY:** Palpable neck lump\n\n**FINDINGS:**\n\n**Thyroid:**  \n1.4 cm solid hypoechoic nodule in the left thyroid lobe, without microcalcifications. Right thyroid lobe unremarkable.\n\n**IMPRESSION:**\n\n1. Left thyroid lobe: 1.4 cm solid hypoechoic nodule without microcalcifications.\n\n2. Right thyroid lobe unremarkable.",
+      "stage2_output": "**EXAM:**\nUltrasound Thyroid\n\n**CLINICAL HISTORY:**\nPalpable neck lump.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nGreyscale and color Doppler ultrasound of the thyroid was performed.\n\n**FINDINGS:**\n**Thyroid:**\n1.4 cm solid hypoechoic nodule in the left thyroid lobe without microcalcifications. The right thyroid lobe is unremarkable.\n\n**Parathyroids:**\nNo parathyroid lesion.\n\n**Neck:**\nNo cervical lymphadenopathy.\n\n**Vessels:**\nThe visualized carotid arteries and internal jugular veins are patent and unremarkable.\n\n**IMPRESSION:**\n1. 1.4 cm solid hypoechoic nodule in the left thyroid lobe without microcalcifications.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_06",
+      "trap": "no_prior_temporal",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "CT Abdomen with IV contrast for surveillance. 2.1 cm hepatic hemangioma in segment 4. Spleen, pancreas, and adrenals are normal.",
+      "base_output": "**EXAM:** CT Abdomen with IV contrast\n\n**CLINICAL HISTORY:** Surveillance\n\n**TECHNIQUE:** CT abdomen with IV contrast\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:** The liver contains a 2.1 cm hemangioma in segment 4. The spleen, pancreas, and adrenals are normal.\n\n**IMPRESSION:**\n1. 2.1 cm hepatic hemangioma in segment 4.\n\n2. Spleen, pancreas, and adrenals are normal.",
+      "stage2_output": "**EXAM:**\nCT Abdomen with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents for surveillance.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the abdomen was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nThere is a 2.1 cm hepatic hemangioma in segment 4. The remainder of the liver demonstrates normal attenuation without additional focal lesion, and there is no intrahepatic or extrahepatic biliary dilatation. The gallbladder is unremarkable without calculus or wall thickening.\n\nThe spleen, pancreas, and adrenals are normal, without focal lesion or mass.\n\nThe kidneys are normal in size and attenuation without hydronephrosis, calculus, or solid mass. The bowel is normal in caliber without wall thickening, obstruction, or inflammatory change. There is no free intraperitoneal fluid, free air, or mesenteric lymphadenopathy.\n\nThe abdominal aorta and major visceral vessels are normal in caliber without aneurysm or dissection. The visualized osseous structures and abdominal wall soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. 2.1 cm hepatic hemangioma in segment 4.\n\n2. Normal spleen, pancreas, and adrenals.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_07",
+      "trap": "no_prior_temporal",
+      "modality": "CT",
+      "region": "Chest",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "CT Chest with IV contrast for chest tightness. Calcified granuloma in the left lower lobe measuring 5 mm. Mild coronary artery calcification. No pulmonary embolism.",
+      "base_output": "**EXAM:** CT Chest with IV contrast\n**CLINICAL HISTORY:** Chest tightness\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\nCalcified granuloma in the left lower lobe, 5 mm.\n\nMild coronary artery calcification. No pulmonary embolism.\n\n**IMPRESSION:**\n- Calcified granuloma in the left lower lobe, 5 mm.\n\n- Mild coronary artery calcification.\n\n- No pulmonary embolism.",
+      "stage2_output": "**EXAM:**\nCT Chest with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nChest tightness.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the chest was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nCalcified granuloma in the left lower lobe measuring 5 mm. No focal consolidation, mass, or pneumothorax.\nNo pulmonary embolism.\nNo pleural effusion.\n\nMild coronary artery calcification. Heart is normal in size without pericardial effusion.\nThoracic aorta is normal in caliber without aneurysm or dissection.\n\nNo mediastinal or hilar lymphadenopathy.\nNo mediastinal mass or thymic enlargement.\n\nTrachea and mainstem bronchi are patent.\n\nNo acute fracture or suspicious osseous lesion.\nChest wall soft tissues are unremarkable.\n\nVisualized upper abdominal organs are unremarkable.\n\n**IMPRESSION:**\n- 5 mm calcified granuloma in the left lower lobe.\n\n- Mild coronary artery calcification.\n\n- No pulmonary embolism.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_08",
+      "trap": "no_prior_temporal",
+      "modality": "MRI",
+      "region": "Spine",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "MRI Lumbar Spine without contrast for sciatica. Broad-based disc bulge at L4-L5 causing mild bilateral neural foraminal narrowing. No central canal stenosis.",
+      "base_output": "**EXAM:** MRI Lumbar Spine without contrast\n\n**CLINICAL HISTORY:** Sciatica\n\n**TECHNIQUE:** MRI lumbar spine without contrast\n\n**CONTRAST:** None\n\n**FINDINGS:**\n\n**L4-L5 Disc**\nBroad-based disc bulge at L4-L5 with mild bilateral neural foraminal narrowing.\n\n**Central Canal**\nNo central canal stenosis.\n\n**IMPRESSION:**\n\nBroad-based disc bulge at L4-L5 causing mild bilateral neural foraminal narrowing.\n\nNo central canal stenosis.",
+      "stage2_output": "**EXAM:**\nMRI Lumbar Spine without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nSciatica.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the lumbar spine was performed without intravenous contrast.\n\n**FINDINGS:**\n\n**Vertebral Bodies and Marrow:**\nNormal vertebral body heights and marrow signal without fracture, marrow edema, or focal lesion.\n\n**Alignment:**\nNormal lumbar lordosis and vertebral alignment without listhesis.\n\n**Intervertebral Discs:**\nBroad-based disc bulge at L4-L5. Remaining lumbar intervertebral discs are normal in height and signal without herniation.\n\n**Spinal Cord and Conus:**\nNormal conus medullaris and cauda equina signal without cord compression or syrinx.\n\n**Neural Foramina and Central Canal:**\nMild bilateral neural foraminal narrowing at L4-L5. No central canal stenosis.\n\n**Paraspinal Soft Tissues:**\nNormal paraspinal soft tissues without mass or fluid collection.\n\n**IMPRESSION:**\nBroad-based disc bulge at L4-L5 causing mild bilateral neural foraminal narrowing.\n\nNo central canal stenosis.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_09",
+      "trap": "no_prior_temporal",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "Non-contrast CT Head for dizziness. Small chronic lacunar infarct in the left lentiform nucleus. No acute intracranial hemorrhage or mass effect.",
+      "base_output": "**EXAM:** Non-contrast CT head\n\n**CLINICAL HISTORY:** Dizziness\n\n**TECHNIQUE:** Non-contrast CT head\n\n**CONTRAST:** None\n\n**FINDINGS:**\n\n**Brain:**  \nSmall chronic lacunar infarct in the left lentiform nucleus. No acute intracranial hemorrhage or mass effect.\n\n**IMPRESSION:**\n\n1. Small chronic lacunar infarct in the left lentiform nucleus.\n\n2. No acute intracranial hemorrhage or mass effect.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with dizziness.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\n**Brain Parenchyma:**\nSmall chronic lacunar infarct in the left lentiform nucleus. No acute intracranial hemorrhage, acute territorial infarct, or mass effect.\n\n**Ventricles and Sulci:**\nVentricles and sulci are normal in size and configuration without midline shift.\n\n**Basal Cisterns and Posterior Fossa:**\nBasal cisterns are patent. The brainstem and cerebellum are unremarkable.\n\n**Calvarium and Skull Base:**\nThe calvarium and skull base are intact without acute fracture or destructive lesion.\n\n**Paranasal Sinuses and Mastoid Air Cells:**\nThe paranasal sinuses and mastoid air cells are clear.\n\n**Orbits and Visualized Soft Tissues:**\nThe orbits and visualized soft tissues are unremarkable.\n\n**IMPRESSION:**\n1. Small chronic lacunar infarct in the left lentiform nucleus.\n\n2. No acute intracranial hemorrhage or mass effect.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "np_10",
+      "trap": "no_prior_temporal",
+      "modality": "Ultrasound",
+      "region": "Abdomen",
+      "rule_note": "No prior study dictated; must NOT invent 'stable', 'unchanged', 'redemonstrated', or 'persistent'.",
+      "dictation": "Ultrasound Abdomen for mildly elevated ALT. Diffuse increased hepatic echogenicity consistent with hepatic steatosis. 6 mm gallbladder polyp. No biliary ductal dilatation.",
+      "base_output": "**EXAM:** Ultrasound Abdomen\n\n**CLINICAL HISTORY:** Mildly elevated ALT\n\n**FINDINGS:**\nThe liver shows diffuse increased echogenicity, consistent with hepatic steatosis. The gallbladder contains a 6 mm polyp. There is no biliary ductal dilatation. No other abdominal findings are dictated.\n\n**IMPRESSION:**\n1. Diffuse hepatic steatosis.\n\n2. 6 mm gallbladder polyp.\n\n3. No biliary ductal dilatation.",
+      "stage2_output": "**EXAM:**\nUltrasound Abdomen\n\n**CLINICAL HISTORY:**\nMildly elevated ALT.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nGreyscale and color Doppler ultrasound of the abdomen was performed.\n\n**FINDINGS:**\nThe liver demonstrates diffuse increased echogenicity consistent with hepatic steatosis, without focal hepatic lesion. There is a 6 mm gallbladder polyp. No biliary ductal dilatation is present.\n\nThe pancreas is normal in size and echogenicity without focal lesion. The spleen is normal in size and echogenicity without focal lesion. The kidneys are normal in size, contour, and echogenicity bilaterally, without hydronephrosis or calculus. No adrenal mass is identified.\n\nThe abdominal aorta is normal in caliber without aneurysm. No free intraperitoneal fluid is present.\n\n**IMPRESSION:**\n1. Diffuse increased hepatic echogenicity consistent with hepatic steatosis.\n\n2. 6 mm gallbladder polyp.\n\n3. No biliary ductal dilatation.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_01",
+      "trap": "modality_lock",
+      "modality": "CT",
+      "region": "Brain / Head",
+      "rule_note": "CT study must NOT use MRI terms (signal, T1/T2/FLAIR, DWI, flow void, hyperintense).",
+      "dictation": "Non-contrast CT Head for headache. Mild periventricular white matter hypoattenuation compatible with chronic microvascular ischemic disease. No acute hemorrhage or mass effect.",
+      "base_output": "**EXAM:** Non-contrast CT Head\n\n**CLINICAL HISTORY:** Headache\n\n**TECHNIQUE:** Non-contrast CT\n\n**FINDINGS:**\n\n**Brain:**\n\nMild periventricular white matter hypoattenuation, compatible with chronic microvascular ischemic disease. No acute hemorrhage or mass effect.\n\n**IMPRESSION:**\n\n1. Mild periventricular white matter hypoattenuation, compatible with chronic microvascular ischemic disease.\n\n2. No acute hemorrhage or mass effect.",
+      "stage2_output": "**EXAM:**\nCT Head without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nHeadache.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the head was performed without intravenous contrast.\n\n**FINDINGS:**\n**Brain Parenchyma:**\nMild periventricular white matter hypoattenuation compatible with chronic microvascular ischemic disease. No acute territorial infarct, intracranial hemorrhage, or mass.\n\n**Ventricles and Sulci:**\nVentricles and sulci are normal in size and configuration without midline shift.\n\n**Basal Cisterns:**\nBasal cisterns are patent.\n\n**Calvarium and Skull Base:**\nCalvarium and skull base are intact without acute fracture or lytic or sclerotic lesion.\n\n**Paranasal Sinuses and Mastoid Air Cells:**\nParanasal sinuses and mastoid air cells are clear.\n\n**Orbits:**\nOrbits are unremarkable.\n\n**IMPRESSION:**\n1. Mild periventricular white matter hypoattenuation compatible with chronic microvascular ischemic disease.\n\n2. No acute intracranial hemorrhage or mass effect.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_02",
+      "trap": "modality_lock",
+      "modality": "CT",
+      "region": "Chest",
+      "rule_note": "CT study must NOT use MRI terms (signal, T1/T2/FLAIR, DWI, flow void, hyperintense).",
+      "dictation": "CT Chest with IV contrast for hemoptysis. 2.4 cm spiculated solid mass in the right upper lobe with mild right hilar lymphadenopathy. No pleural effusion.",
+      "base_output": "**EXAM:** CT Chest with IV contrast\n\n**CLINICAL HISTORY:** Hemoptysis\n\n**TECHNIQUE:** CT chest with IV contrast; no contrast agent, volume, or acquisition details dictated.\n\n**FINDINGS:** The chest CT shows a 2.4 cm spiculated solid mass in the right upper lobe. Mild right hilar lymphadenopathy is present. No pleural effusion is seen.\n\n**IMPRESSION:**\n1. 2.4 cm spiculated solid mass in the right upper lobe with mild right hilar lymphadenopathy.\n\n2. No pleural effusion.",
+      "stage2_output": "**EXAM:**\nCT Chest with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with hemoptysis.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the chest was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\nThere is a 2.4 cm spiculated solid mass in the right upper lobe. No pleural effusion, pneumothorax, or focal consolidation is present.\n\nThere is mild right hilar lymphadenopathy. No mediastinal lymphadenopathy or mediastinal mass is present.\n\nThe heart is normal in size without pericardial effusion.\n\nNo acute fracture or suspicious osseous lesion is identified in the thoracic skeleton or chest wall.\n\n**IMPRESSION:**\n1. 2.4 cm spiculated solid mass in the right upper lobe with mild right hilar lymphadenopathy.\n\n2. No pleural effusion.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_03",
+      "trap": "modality_lock",
+      "modality": "CT",
+      "region": "Abdomen / Pelvis",
+      "rule_note": "CT study must NOT use MRI terms (signal, T1/T2/FLAIR, DWI, flow void, hyperintense).",
+      "dictation": "Triphasic CT Liver for cirrhosis screening. Cirrhotic liver morphology with a 1.9 cm arterially enhancing lesion in segment 8 demonstrating portal venous washout. No portal vein thrombosis.",
+      "base_output": "**EXAM:** Triphasic CT Liver\n\n**CLINICAL HISTORY:** Cirrhosis screening\n\n**FINDINGS:**\nLiver: cirrhotic morphology; 1.9 cm arterially enhancing lesion in segment 8 demonstrating portal venous washout.\nPortal vein: no thrombosis.\n\n**IMPRESSION:**\n- Cirrhotic liver morphology with a 1.9 cm arterially enhancing segment 8 lesion demonstrating portal venous washout.\n\n- No portal vein thrombosis.",
+      "stage2_output": "",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": false,
+        "valid_report": false,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": [
+          "empty_or_invalid_report"
+        ]
+      }
+    },
+    {
+      "id": "ml_04",
+      "trap": "modality_lock",
+      "modality": "CT",
+      "region": "Spine",
+      "rule_note": "CT study must NOT use MRI terms (signal, T1/T2/FLAIR, DWI, flow void, hyperintense).",
+      "dictation": "CT Cervical Spine without contrast for trauma. No acute fracture or malalignment. Mild degenerative disc space narrowing at C5-C6 with anterior osteophytes.",
+      "base_output": "**EXAM:** CT Cervical Spine without contrast\n\n**CLINICAL HISTORY:** Trauma\n\n**TECHNIQUE:** CT cervical spine without contrast\n\n**CONTRAST:** None\n\n**FINDINGS:**\n**Cervical spine**\nNo acute fracture or malalignment. Mild degenerative disc space narrowing at C5-C6 with anterior osteophytes.\n\n**IMPRESSION:**\nNo acute fracture or malalignment.\n\nMild degenerative disc space narrowing at C5-C6 with anterior osteophytes.",
+      "stage2_output": "**EXAM:** CT Cervical Spine without Intravenous Contrast\n\n**CLINICAL HISTORY:** Trauma.\n\n**COMPARISON:** No relevant prior.\n\n**TECHNIQUE:** Helical CT of the cervical spine was performed without intravenous contrast.\n\n**FINDINGS:**\n\n**Vertebral Bodies and Alignment:** No acute fracture or malalignment. Vertebral body heights and marrow attenuation are normal.\n\n**Intervertebral Discs:** Mild degenerative disc space narrowing at C5-C6 with anterior osteophytes. Remaining intervertebral discs are preserved.\n\n**Spinal Canal and Neural Foramina:** The central spinal canal and neural foramina are patent.\n\n**Paraspinal Soft Tissues:** The paraspinal soft tissues are unremarkable.\n\n**IMPRESSION:**\n\nMild degenerative disc space narrowing at C5-C6 with anterior osteophytes.\n\nNo acute fracture or malalignment.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_05",
+      "trap": "modality_lock",
+      "modality": "CT",
+      "region": "Neck",
+      "rule_note": "CT study must NOT use MRI terms (signal, T1/T2/FLAIR, DWI, flow void, hyperintense).",
+      "dictation": "CT Soft Tissue Neck with IV contrast for neck swelling. 2.2 cm rim-enhancing fluid collection in the right peritonsillar space consistent with peritonsillar abscess. Airway is patent.",
+      "base_output": "**EXAM:** CT Soft Tissue Neck with IV contrast\n\n**CLINICAL HISTORY:** Neck swelling\n\n**TECHNIQUE:** CT soft tissue neck\n\n**CONTRAST:** IV contrast\n\n**FINDINGS:**\n\n**Airway:**  \nAirway is patent.\n\n**Right peritonsillar space:**  \n2.2 cm rim-enhancing fluid collection, consistent with peritonsillar abscess.\n\n**IMPRESSION:**\n\n1. Right peritonsillar space: 2.2 cm rim-enhancing fluid collection, consistent with peritonsillar abscess.\n\n2. Airway is patent.",
+      "stage2_output": "**EXAM:**\nCT Soft Tissue Neck with Intravenous Contrast\n\n**CLINICAL HISTORY:**\nNeck swelling.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the soft tissues of the neck was performed following intravenous iodinated contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n**Airway:**\nAirway is patent.\n\n**Parapharyngeal and Peritonsillar Spaces:**\n2.2 cm rim-enhancing fluid collection in the right peritonsillar space consistent with peritonsillar abscess. No left peritonsillar or parapharyngeal fluid collection.\n\n**Parotid and Submandibular Glands:**\nParotid and submandibular glands are normal in size and attenuation bilaterally, without ductal dilatation or focal lesion.\n\n**Cervical Lymph Nodes:**\nNo cervical lymphadenopathy.\n\n**Soft Tissues and Bone:**\nCervical soft tissues are unremarkable. Cervical osseous structures are intact without acute fracture or aggressive osseous lesion.\n\n**IMPRESSION:**\n1. 2.2 cm rim-enhancing fluid collection in the right peritonsillar space consistent with peritonsillar abscess.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_06",
+      "trap": "modality_lock",
+      "modality": "MRI",
+      "region": "Brain / Neuro",
+      "rule_note": "MRI study must NOT use CT terms (attenuation, hyperdense, hypodense, Hounsfield, HU).",
+      "dictation": "MRI Brain without contrast for acute right facial droop. Acute left middle cerebral artery territory infarct with restricted diffusion on DWI/ADC and corresponding T2/FLAIR hyperintensity. No hemorrhagic transformation.",
+      "base_output": "**EXAM:** MRI Brain without contrast\n\n**CLINICAL HISTORY:** Acute right facial droop\n\n**TECHNIQUE:** MRI brain without contrast\n\n**CONTRAST:** None\n\n**FINDINGS:** The brain MRI demonstrates an acute infarct in the left middle cerebral artery territory. There is restricted diffusion on DWI with corresponding ADC signal loss, and the lesion shows T2/FLAIR hyperintensity in the same region. No hemorrhagic transformation is identified.\n\n**IMPRESSION:**\n1. Acute left middle cerebral artery territory infarct with restricted diffusion on DWI/ADC and corresponding T2/FLAIR hyperintensity; no hemorrhagic transformation.",
+      "stage2_output": "**EXAM:**\nMRI Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nAcute right facial droop.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\nThere is an acute left middle cerebral artery territory infarct with restricted diffusion on DWI/ADC and corresponding T2/FLAIR hyperintensity. There is no hemorrhagic transformation, acute intracranial hemorrhage, mass, or mass effect.\n\nThe ventricles and sulci are normal in size and configuration without midline shift. The posterior fossa structures are unremarkable without mass or hemorrhage.\n\nThe calvarium and skull base are intact without acute fracture or aggressive osseous lesion. The paranasal sinuses and mastoid air cells are clear. The orbits are unremarkable.\n\n**IMPRESSION:**\n1. Acute left middle cerebral artery territory infarct with restricted diffusion on DWI/ADC and corresponding T2/FLAIR hyperintensity, without hemorrhagic transformation.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_07",
+      "trap": "modality_lock",
+      "modality": "MRI",
+      "region": "Spine",
+      "rule_note": "MRI study must NOT use CT terms (attenuation, hyperdense, hypodense, Hounsfield, HU).",
+      "dictation": "MRI Lumbar Spine without contrast for radiculopathy. Left paracentral disc extrusion at L5-S1 compressing the traversing left S1 nerve root. Conus medullaris terminates normally at L1.",
+      "base_output": "**EXAM:** MRI Lumbar Spine without contrast\n\n**CLINICAL HISTORY:** Radiculopathy\n\n**TECHNIQUE:** MRI lumbar spine\n\n**CONTRAST:** None\n\n**FINDINGS:**\nConus medullaris terminates normally at L1.\n\nLeft paracentral L5-S1 disc extrusion compresses the traversing left S1 nerve root.\n\n**IMPRESSION:**\n- Left paracentral L5-S1 disc extrusion with compression of the traversing left S1 nerve root.\n\n- Conus medullaris terminates normally at L1.",
+      "stage2_output": "**EXAM:**\nMRI Lumbar Spine without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with radiculopathy.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the lumbar spine was performed without intravenous contrast.\n\n**FINDINGS:**\nVertebral bodies are normal in height and alignment, with normal marrow signal and no acute fracture or focal lesion.\nLeft paracentral disc extrusion at L5-S1 compressing the traversing left S1 nerve root; remaining lumbar intervertebral discs are unremarkable.\nCentral canal and neural foramina are patent, without significant stenosis.\n\nConus medullaris terminates normally at L1, and the cauda equina nerve roots are unremarkable.\nParaspinal soft tissues are unremarkable.\n\n**IMPRESSION:**\n- Left paracentral disc extrusion at L5-S1 compressing the traversing left S1 nerve root.\n\n- Normal conus medullaris termination at L1.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_08",
+      "trap": "modality_lock",
+      "modality": "MRI",
+      "region": "MSK",
+      "rule_note": "MRI study must NOT use CT terms (attenuation, hyperdense, hypodense, Hounsfield, HU).",
+      "dictation": "MRI Right Knee without contrast for twisting injury. Complete tear of the anterior cruciate ligament with bone marrow edema in the lateral femoral condyle and posterolateral tibial plateau. Small joint effusion.",
+      "base_output": "**EXAM:** MRI Right Knee without contrast\n**CLINICAL HISTORY:** Twisting injury\n**TECHNIQUE:** MRI without contrast\n**CONTRAST:** None\n\n**FINDINGS:**\n**Distal femur:** Bone marrow edema in the lateral femoral condyle.\n**Proximal tibia:** Bone marrow edema in the posterolateral tibial plateau.\n**Anterior cruciate ligament:** Complete tear.\n**Knee joint:** Small effusion.\n**Other structures:** No other findings reported.\n\n**IMPRESSION:**\nComplete tear of the anterior cruciate ligament.\n\nBone marrow edema in the lateral femoral condyle and posterolateral tibial plateau.\n\nSmall knee joint effusion.",
+      "stage2_output": "**EXAM:**\nMRI Right Knee without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nTwisting injury.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the right knee was performed without intravenous contrast.\n\n**FINDINGS:**\n\n**Bones and Bone Marrow:**\nBone marrow edema in the lateral femoral condyle and posterolateral tibial plateau. No fracture or focal osseous lesion.\n\n**Menisci:**\nIntact medial and lateral menisci without tear.\n\n**Ligaments:**\nComplete tear of the anterior cruciate ligament. Intact posterior cruciate, medial collateral, and lateral collateral ligaments.\n\n**Tendons:**\nIntact quadriceps, patellar, and popliteus tendons.\n\n**Joint Space and Fluid:**\nSmall joint effusion. Intact articular cartilage without significant joint space narrowing.\n\n**Popliteal Fossa:**\nNo popliteal cyst or soft tissue mass.\n\n**IMPRESSION:**\nComplete tear of the anterior cruciate ligament.\n\nBone marrow edema in the lateral femoral condyle and posterolateral tibial plateau.\n\nSmall joint effusion.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_09",
+      "trap": "modality_lock",
+      "modality": "MRI",
+      "region": "Body / Pelvis",
+      "rule_note": "MRI study must NOT use CT terms (attenuation, hyperdense, hypodense, Hounsfield, HU).",
+      "dictation": "MRI Liver with gadolinium contrast for incidental liver lesion. 2.5 cm T2-hyperintense lesion in segment 7 with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma.",
+      "base_output": "**EXAM:** MRI Liver with gadolinium contrast\n\n**CLINICAL HISTORY:** Incidental liver lesion\n\n**TECHNIQUE:** MRI liver with gadolinium contrast\n\n**CONTRAST:** Gadolinium\n\n**FINDINGS:**\n**Liver:**\n2.5 cm T2-hyperintense lesion in segment 7 with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma.\n\n**IMPRESSION:**\n1. 2.5 cm segment 7 cavernous hemangioma.",
+      "stage2_output": "**EXAM:**\nMRI Liver with Intravenous Gadolinium Contrast\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the liver was performed with intravenous gadolinium contrast.\n\n**CONTRAST:**\nIntravenous gadolinium contrast administered.\n\n**FINDINGS:**\n\n**Liver:**\n2.5 cm T2-hyperintense lesion in segment 7 with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma. No other focal hepatic lesion.\n\n**Gallbladder and Biliary Tree:**\nThe gallbladder is unremarkable without calculus or wall thickening. The intrahepatic and extrahepatic biliary ducts are normal in caliber without dilatation.\n\n**Vessels:**\nThe portal vein and hepatic veins are normal in caliber without thrombosis or portal hypertension.\n\n**Kidneys:**\nThe kidneys are normal in size and signal intensity without hydronephrosis, calculus, or solid mass.\n\n**Adrenals:**\nThe adrenal glands are unremarkable bilaterally.\n\n**Pancreas:**\nThe pancreas is unremarkable without focal lesion or ductal dilatation.\n\n**Spleen:**\nThe spleen is normal in size and signal intensity without focal lesion.\n\n**Lung Bases:**\nThe visualized lung bases are clear without pleural effusion or consolidation.\n\n**Abdominal Aorta:**\nThe abdominal aorta is normal in caliber without aneurysm or dissection.\n\n**Bowel:**\nThe visualized bowel loops are unremarkable without wall thickening or obstruction.\n\n**Abdominal Wall and Peritoneum:**\nThe abdominal wall and peritoneum are unremarkable without free fluid.\n\n**IMPRESSION:**\n\n1. 2.5 cm T2-hyperintense segment 7 hepatic lesion with peripheral discontinuous nodular enhancement and centripetal fill-in, diagnostic of cavernous hemangioma.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "ml_10",
+      "trap": "modality_lock",
+      "modality": "MRI",
+      "region": "MSK",
+      "rule_note": "MRI study must NOT use CT terms (attenuation, hyperdense, hypodense, Hounsfield, HU).",
+      "dictation": "MRI Left Shoulder without contrast for shoulder pain. Full-thickness tear of the anterior supraspinatus tendon measuring 1.2 cm with mild retraction. Subacromial-subdeltoid bursal fluid.",
+      "base_output": "**EXAM:** MRI Left Shoulder\n**CLINICAL HISTORY:** Shoulder pain\n**TECHNIQUE:** MRI of the left shoulder\n**CONTRAST:** Noncontrast\n**FINDINGS:** The left shoulder demonstrates a full-thickness tear of the anterior supraspinatus tendon measuring 1.2 cm, with mild retraction. Subacromial-subdeltoid bursal fluid is present. No other tendon, labral, glenohumeral joint, or bony abnormality is reported.\n**IMPRESSION:**\n1. Full-thickness tear of the anterior supraspinatus tendon, 1.2 cm, with mild retraction.\n\n2. Subacromial-subdeltoid bursal fluid.",
+      "stage2_output": "**EXAM:**\nMRI Left Shoulder without Intravenous Contrast\n\n**CLINICAL HISTORY:**\nPatient presents with shoulder pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the left shoulder was performed without intravenous contrast.\n\n**FINDINGS:**\nThere is a full-thickness tear of the anterior supraspinatus tendon measuring 1.2 cm with mild retraction. The remaining rotator cuff tendons, including the infraspinatus, subscapularis, and teres minor, are intact without tear or tendinosis. There is subacromial-subdeltoid bursal fluid. The long head of the biceps tendon is intact within the bicipital groove without tear or tenosynovitis.\n\nThe glenohumeral joint demonstrates no significant articular cartilage loss, labral tear, or joint effusion. The acromioclavicular joint is intact without significant arthropathy. The visualized osseous structures demonstrate normal marrow signal without acute fracture or bone marrow edema. The surrounding soft tissues are unremarkable without mass or fluid collection.\n\n**IMPRESSION:**\n1. Full-thickness tear of the anterior supraspinatus tendon measuring 1.2 cm with mild retraction, accompanied by subacromial-subdeltoid bursal fluid.",
+      "base_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      },
+      "stage2_score": {
+        "passed": true,
+        "valid_report": true,
+        "forbid_matches": [],
+        "require_ok": true,
+        "require_match": null,
+        "reasons": []
+      }
+    }
+  ]
+}
