@@ -279,6 +279,68 @@
       recall (60%). Stage 1 folded BF16 SFT therefore remains our primary submission, with Stage 2 published transparently alongside it.
     </p>
   </div>
+
+  <div class="card">
+    <h2>How to Reproduce</h2>
+    <p>All configs, dataset-build code, verifier, Modal runner, and deterministic evaluation scripts live on branch <code>ft-gemma</code> (base commit <code>4a6c0a60420262c1da8de11b32277a0d1bc1581b</code>):</p>
+    <pre style="background:#070b16;border:1px solid #233055;border-radius:8px;padding:14px;overflow-x:auto;font-size:12.5px;color:#cbd5e1;"><code># 1. Build &amp; verify the 0-image-overlap multimodal radiology dataset
+python3 competition/data_gen/build_gemma_dataset.py --repo-id sanyamkatyal/medgemma2-radiology-vision-audit
+
+# 2. Stage 1: Halo EP=8 VLM LoRA SFT on 8x H200 (folds to standalone 12-shard BF16)
+torchrun --nproc_per_node=8 scripts/training/sft.py \
+  competition/configs/medgemma2-26b-a4b-vision-audit-sft.yaml --report_to=none
+
+# 3. Deterministic 400-example held-out evaluation (1x H200, greedy decoding, zero LLM-as-a-judge)
+python3 competition/data_gen/eval_gemma_vlm.py \
+  --model sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft \
+  --eval-data sanyamkatyal/medgemma2-radiology-vision-audit \
+  --split test --batch-size 8 --out competition/data_gen/eval_gemma_sft.json
+
+# 4. Stage 2 Ablation: On-policy multimodal rollouts (1x H200) + EP=8 VLM-SMPO (8x H200)
+python3 competition/data_gen/generate_gemma_vlm_rollouts.py \
+  --model sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft --k 4
+torchrun --nproc_per_node=8 scripts/training/preference/smpo.py \
+  competition/configs/medgemma2-26b-a4b-vision-audit-smpo.yaml --report_to=none</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>Platforms Used (Modal Partner Track)</h2>
+    <p>
+      Every GPU stage ran serverless on <strong>Modal</strong> using the official <code>public.ecr.aws/whitecircle/halo:hopper-1.3.0</code>
+      container image, persistent <code>halo-runs</code> Volume (v2), and deployed asynchronous <code>.spawn()</code> calls
+      (<code>competition/modal_gemma.py</code>) so local network drops never interrupted multi-GPU jobs. Choosing Modal enabled rapid
+      on-demand switching between <strong>8x H200</strong> (for EP=8 MoE training) and <strong>1x H200</strong> (for deterministic eval and
+      rollout sampling) plus zero-GPU <strong>8-vCPU</strong> containers for 50 GiB HuggingFace Hub checkpoint uploads:
+    </p>
+    <ul>
+      <li><strong>Stage B &mdash; Base Eval (1x H200):</strong> 6.36 min (400 held-out multimodal examples)</li>
+      <li><strong>Stage C &mdash; EP=8 VLM LoRA SFT (8x H200):</strong> 24.82 min (2 epochs, 258 steps + folded BF16 save) + 6.20 min eval (1x H200)</li>
+      <li><strong>Stage D &mdash; On-Policy Rollouts (1x H200) &amp; EP=8 VLM-SMPO (8x H200):</strong> 11.76 min (1,120 rollouts) + 20.80 min (21 steps, 3 epochs) + 8.58 min eval (1x H200)</li>
+      <li><strong>Hub Uploads (CPU-only, 0 GPUs):</strong> 2.11 min (<code>-sft</code>) + 1.94 min (<code>-rlvr</code>) &mdash; <strong>Total Modal spend: ~$28</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Third-Party Materials &amp; Limitations</h2>
+    <p>
+      <strong>Third-Party Models, Frameworks &amp; Datasets:</strong> Built on
+      <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" target="_blank">google/medgemma-2-26B-A4B-it</a> (Health AI Developer Foundations license),
+      <a href="https://github.com/whitecircle/halo" target="_blank">WhiteCircle Halo</a> (EP=8 MoE VLM SFT &amp; VLM-SMPO framework),
+      and 100% public, ungated research radiology datasets:
+      <a href="https://huggingface.co/datasets/flaviagiammarino/vqa-rad" target="_blank">flaviagiammarino/vqa-rad</a>,
+      <a href="https://huggingface.co/datasets/BoKelvin/SLAKE" target="_blank">BoKelvin/SLAKE</a> (English rows), and
+      <a href="https://huggingface.co/datasets/eltorio/ROCOv2-radiology" target="_blank">eltorio/ROCOv2-radiology</a>.
+    </p>
+    <p>
+      <strong>Clinical Safety &amp; Research Limitations:</strong> Both published checkpoints are research artifacts trained exclusively on
+      public de-identified datasets and are <strong>not cleared or validated as standalone clinical diagnostic medical devices</strong>; any
+      clinical deployment requires prospective validation and board-certified radiologist oversight. Strict RGB SHA-256 deduplication across
+      VQA-RAD removed official-train images overlapping official-test (leaving 327 VQA-RAD vs. 1,400 SLAKE train rows), explaining the larger
+      SLAKE gain (+17.50 pts) vs. VQA-RAD (65.0% &rarr; 61.7%). Finally, Stage 2 VLM-SMPO trained on 52 error-skewed on-policy pairs illustrates
+      a sensitivity-vs-specificity trade-off (100% contradiction recall, 97.5% laterality-flip recall, 60% CONSISTENT recall), motivating
+      Stage 1 folded BF16 SFT as our primary checkpoint.
+    </p>
+  </div>
 </div>
 </body>
 </html>
