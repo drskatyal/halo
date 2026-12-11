@@ -62,8 +62,8 @@ def score_report(dictation: str, style: dict[str, Any], output: str) -> dict[str
     f_text = secs.get("FINDINGS", "")
     fs = style.get("findingsStructure", "narrative")
     if f_text:
-        bold_subs = re.findall(r"(?m)^\*\*[^*]+:\*\*\s*$", f_text)
-        inline_subs = re.findall(r"(?m)^\*\*[^*]+:\*\*\s+\S+", f_text)
+        bold_subs = re.findall(r"(?m)^\*\*[^*]+:\*\*[ \t]*$", f_text)
+        inline_subs = re.findall(r"(?m)^\*\*[^*]+:\*\*[ \t]+\S+", f_text)
         if fs == "subheaded":
             scores["findings_layout"] = 1.0 if (len(bold_subs) >= 2 and len(inline_subs) == 0) else 0.0
         elif fs == "hybrid":

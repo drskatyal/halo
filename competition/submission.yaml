@@ -4,32 +4,32 @@ track: "ft-inkling"
 partner_tracks:
   - "modal"
 title: "Preference-Controlled Radiology Report Generation on Inkling-2-Mini"
-description: "Post-trained thinkingmachines/Inkling-2-Mini (1x H200 LoRA SFT, lora_r=32: 2 epochs on 14,996 multi-modality radiology dictations + Stage 2 hard-case refinement on 3,000 100%-verified preference rows) modeled on FlowRad (geminireporter) USER PROFILE directives, improving 3-seed preference & clinical fidelity from 0.9191 to 0.9620 while improving 50-question MedQA-USMLE accuracy from 84.0% to 86.0%."
+description: "Post-trained thinkingmachines/Inkling-2-Mini (1x H200 LoRA SFT, lora_r=32: 2 epochs on 14,996 multi-modality radiology dictations + Stage 2 hard-case refinement on 3,000 100%-verified preference rows) modeled on FlowRad (geminireporter) USER PROFILE directives, improving 3-seed preference & clinical fidelity from 0.9639 to 0.9843 (100% findings_layout, 100% declarative_clean, 100% laterality_keep, +7.8% number_keep) while improving 50-question MedQA-USMLE accuracy from 84.0% to 86.0%."
 base_commit: "4a6c0a60420262c1da8de11b32277a0d1bc1581b"
 
 run:
-  command: "python3 competition/data_gen/eval_smart_generate.py --model sanyamkatyal/inkling2-mini-geminireporter-s2 --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_ft_s2.json"
+  command: "python3 competition/data_gen/eval_smart_generate.py --model sanyamkatyal/inkling2-mini-geminireporter-s2 --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_ft_s2_v2.json"
   config: "competition/configs/inkling2-mini-smart-generate.yaml"
   gpus: 1
   hardware: "H200"
-  minutes: 25
+  minutes: 35
 
 result:
   metric: "Radiology Preference & Clinical Fidelity Score"
   unit: "score (0-1)"
-  baseline: 0.9191
-  value: 0.9620
+  baseline: 0.9639
+  value: 0.9843
   repeats: 3
   seed: 42
   conditions: "30 held-out test reports across all imaging modalities & USER PROFILE switches, seeds 42/43/44, batch_size=10, max_new_tokens=1800, temperature=0.2, top_p=0.95, reasoning_effort=low"
   points:
-    - {label: "overall (3-seed mean)", baseline: 0.9191, value: 0.9620}
-    - {label: "structure (EXAM/FINDINGS/IMPRESSION)", baseline: 0.9407, value: 1.0000}
-    - {label: "impression_style (numbered/bulleted/prose)", baseline: 0.8778, value: 1.0000}
-    - {label: "findings_layout (subheaded/hybrid/organ-lines)", baseline: 0.6667, value: 0.8000}
-    - {label: "declarative_clean (zero banned verbs)", baseline: 0.9695, value: 1.0000}
-    - {label: "laterality_keep", baseline: 0.9593, value: 1.0000}
-    - {label: "number_keep", baseline: 0.8743, value: 0.9139}
+    - {label: "overall (3-seed mean)", baseline: 0.9639, value: 0.9843}
+    - {label: "structure (EXAM/FINDINGS/IMPRESSION)", baseline: 1.0000, value: 1.0000}
+    - {label: "impression_style (numbered/bulleted/prose)", baseline: 1.0000, value: 1.0000}
+    - {label: "findings_layout (subheaded/hybrid/organ-lines)", baseline: 0.8555, value: 1.0000}
+    - {label: "declarative_clean (zero banned verbs)", baseline: 0.9833, value: 1.0000}
+    - {label: "laterality_keep", baseline: 1.0000, value: 1.0000}
+    - {label: "number_keep", baseline: 0.8361, value: 0.9139}
     - {label: "MedQA-USMLE general clinical QA (50q regression check)", baseline: 0.8400, value: 0.8600}
 
 optimization:
@@ -64,14 +64,12 @@ builds_on:
   - "https://github.com/whitecircle/halo"
 writeup: "https://huggingface.co/spaces/sanyamkatyal/inkling2-mini-geminireporter-writeup"
 artifacts:
-  - "competition/data_gen/eval_base.json"
-  - "competition/data_gen/eval_ft.json"
-  - "competition/data_gen/eval_ft_e2.json"
-  - "competition/data_gen/eval_ft_s2.json"
+  - "competition/data_gen/eval_base_v2.json"
+  - "competition/data_gen/eval_ft_s2_v2.json"
   - "competition/data_gen/eval_medqa.json"
 agents:
   - {name: "Antigravity", model: "Gemini 4 Hydrogen / Neon"}
-notes: "15,246 synthetic de-identified radiology reports (14,996 train / 250 test) across all major modalities + 3,000 strictly 100%-verified Stage 2 hard-case rows (sanyamkatyal/geminireporter-smart-generate-s2-hard). Progression across 3 seeds: Base 0.9191 -> Epoch 1 0.9400 -> Epoch 2 0.9600 -> Stage 2 0.9620 (100% structure, impression_style, declarative_clean, laterality_keep; MedQA-USMLE 50q 84.0% -> 86.0%)."
+notes: "15,246 synthetic de-identified radiology reports (14,996 train / 250 test) across all major modalities + 3,000 strictly 100%-verified Stage 2 hard-case rows (sanyamkatyal/geminireporter-smart-generate-s2-hard). Fair 3-seed eval (seeds 42/43/44, max_new_tokens=1800): Base 0.9639 -> Stage 2 0.9843 (findings_layout 0.8555 -> 1.0000, declarative_clean 0.9833 -> 1.0000, number_keep 0.8361 -> 0.9139, MedQA-USMLE 50q 84.0% -> 86.0%)."
 limitations: "Trained on synthetic de-identified dictations (no real patient PHI); developer/research model not cleared as a standalone medical device; findings_layout (0.80) and unit-converted number_keep (0.90) could be pushed further with Stage 2 preference/RL optimization."
 extra:
   model: "thinkingmachines/Inkling-2-Mini"

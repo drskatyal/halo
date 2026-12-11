@@ -17,19 +17,17 @@ We post-trained `thinkingmachines/Inkling-2-Mini` with Halo (`lora_r=32`, `lora_
 ## Result
 
 3-seed evaluation (`seeds 42, 43, 44`, 30 held-out test cases, `1x H200`, `batch_size=10`, `max_new_tokens=1800`, `temperature=0.2`, `reasoning_effort=low`):
-- Overall score: **0.9191 -> 0.9400 (Epoch 1) -> 0.9600 (Epoch 2) -> 0.9620 (Stage 2 Final)** (Seeds: 0.9617 / 0.9608 / 0.9636)
-- `structure` (EXAM/FINDINGS/IMPRESSION): **0.9407 -> 1.0000**
-- `impression_style` (numbered/bulleted/prose): **0.8778 -> 1.0000**
-- `findings_layout` (subheaded/hybrid/organ-lines): **0.6667 -> 0.8000**
-- `declarative_clean` (zero banned verbs): **0.9695 -> 1.0000**
-- `laterality_keep`: **0.9593 -> 1.0000**
-- `number_keep`: **0.8743 -> 0.9139**
+- Overall score: **0.9639 -> 0.9843** (Seeds: 0.9840 / 0.9830 / 0.9858 vs. Base 0.9541 / 0.9772 / 0.9604)
+- `findings_layout` (subheaded/hybrid/organ-lines): **0.8555 -> 1.0000** (+14.45 pts)
+- `number_keep` (measurement & number preservation): **0.8361 -> 0.9139** (+7.78 pts)
+- `declarative_clean` (zero banned filler verbs): **0.9833 -> 1.0000**
+- `structure` / `impression_style` / `laterality_keep` / `plain_summary` / `measurement_fmt`: **1.0000**
 - `MedQA-USMLE` (50-question general clinical QA regression check): **0.8400 -> 0.8600** (zero regression)
 
 ## How to reproduce
 
 ```bash
-python3 competition/data_gen/eval_smart_generate.py --model sanyamkatyal/inkling2-mini-geminireporter-s2 --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_ft_s2.json
+python3 competition/data_gen/eval_smart_generate.py --model sanyamkatyal/inkling2-mini-geminireporter-s2 --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_ft_s2_v2.json
 ```
 
 1x NVIDIA H200 GPU, ~25 minutes for full 3-seed evaluation.
