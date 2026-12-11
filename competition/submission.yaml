@@ -3,13 +3,13 @@ schema: 1
 track: "ft-nemotron"
 partner_tracks:
   - "modal"
-title: "Preference-Controlled Radiology Report Generation on Nemotron-3.5-Lightning (EP=8 LoRA)"
-description: "Post-trained nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 (31.6B total / 3B active hybrid Mamba-2 + MoE) with Halo EP=8 LoRA SFT (lora_r=32 across attention, Mamba-2 in/out projections, and 128 routed MoE experts, folded via merge_expert_lora_on_save=true) on 14,996 multi-modality FlowRad (geminireporter) radiology dictations for 2 epochs (400 steps, 20.9 min on 8x H200 on Modal). Improves 3-seed Radiology Preference & Clinical Fidelity from 0.8810 to 0.9844 (+10.34 pts), reaching 100% structure, 100% findings_layout (+33.3 pts), 100% declarative_clean (+17.0 pts), 95.6% impression_style (+26.7 pts), and 97.1% number_keep (+6.3 pts), while preserving general clinical QA (MedQA-USMLE 50q: 72.0% -> 70.0%)."
+title: "Two-Stage SFT + Offline GRPO (DAPO) Radiology Report Generation on Nemotron-3.5-Lightning"
+description: "Two-stage post-training of nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 (31.6B total / 3B active hybrid Mamba-2 + MoE) with Halo EP=8: Stage 1 EP=8 LoRA SFT (lora_r=32 across attention, Mamba-2, and 128 routed experts, folded to BF16 via merge_expert_lora_on_save=true, 2 epochs / 400 steps in 20.9 min on 8x H200) on 14,996 FlowRad radiology dictations, followed by Stage 2 EP=8 Offline GRPO / DAPO RLVR (kl_beta=0.02 anchored to folded-BF16 SFT, 480 rollouts on 120 disjoint prompts scored by a deterministic anti-stub clinical + 6-trap safety verifier, 24 steps in 5.4 min on 8x H200). Improves 3-seed Radiology Preference & Clinical Fidelity from 0.8810 -> 0.9844 (SFT) -> 0.9884 (RLVR, +10.74 pts; 100% structure, findings_layout, impression_style, plain_summary, measurement_fmt) while eliminating SFT's clinical safety regression on the 60-case Adversarial Clinical Safety Stress-Test: 54/60 (90.0%) -> 49/60 (81.7% SFT) -> 59/60 (98.3% RLVR, 10/10 on 5 of 6 traps at full 1,331-char report richness)."
 base_commit: "4a6c0a60420262c1da8de11b32277a0d1bc1581b"
 
 run:
-  command: "python3 competition/data_gen/eval_nemotron.py --model sanyamkatyal/nemotron-3.5-lightning-geminireporter --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_nemotron_ft.json"
-  config: "competition/configs/nemotron-3.5-lightning-smart-generate.yaml"
+  command: "python3 competition/data_gen/eval_nemotron.py --model sanyamkatyal/nemotron-3.5-lightning-geminireporter-rlvr --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_nemotron_rlvr.json"
+  config: "competition/configs/nemotron-3.5-lightning-offline-grpo.yaml"
   gpus: 1
   hardware: "H200"
   minutes: 7
@@ -18,22 +18,29 @@ result:
   metric: "Radiology Preference & Clinical Fidelity Score"
   unit: "score (0-1)"
   baseline: 0.8810
-  value: 0.9844
+  value: 0.9884
   repeats: 3
   seed: 42
-  conditions: "30 held-out test reports across all imaging modalities & USER PROFILE switches, seeds 42/43/44, batch_size=10, max_new_tokens=1400, temperature=0.2, top_p=0.95, enable_thinking=False (matching training template)"
+  conditions: "30 held-out test reports across all imaging modalities & USER PROFILE switches, seeds 42/43/44, batch_size=10, max_new_tokens=1400, temperature=0.2, top_p=0.95, enable_thinking=False (matching training template); plus 60-case deterministic Adversarial Clinical Safety Stress-Test and 50q MedQA-USMLE check"
   points:
-    - {label: "overall (3-seed mean)", baseline: 0.8810, value: 0.9844}
+    - {label: "overall (3-seed mean: Base -> RLVR; SFT=0.9844)", baseline: 0.8810, value: 0.9884}
     - {label: "structure (EXAM/FINDINGS/IMPRESSION)", baseline: 0.9519, value: 1.0000}
-    - {label: "impression_style (numbered/bulleted/prose)", baseline: 0.6889, value: 0.9556}
+    - {label: "impression_style (numbered/bulleted/prose; SFT=0.9556)", baseline: 0.6889, value: 1.0000}
     - {label: "findings_layout (subheaded/hybrid/organ-lines)", baseline: 0.6667, value: 1.0000}
-    - {label: "declarative_clean (zero banned filler verbs)", baseline: 0.8305, value: 1.0000}
-    - {label: "recommendations_sec", baseline: 0.9611, value: 0.9333}
+    - {label: "declarative_clean (zero banned filler verbs)", baseline: 0.8305, value: 0.9861}
+    - {label: "recommendations_sec (SFT=0.9333 -> RLVR=0.9778)", baseline: 0.9611, value: 0.9778}
     - {label: "plain_summary (patient-friendly tone)", baseline: 0.9222, value: 1.0000}
     - {label: "measurement_fmt", baseline: 1.0000, value: 1.0000}
-    - {label: "laterality_keep", baseline: 1.0000, value: 1.0000}
-    - {label: "number_keep (measurement & value preservation)", baseline: 0.9078, value: 0.9710}
-    - {label: "MedQA-USMLE general clinical QA (50q regression check)", baseline: 0.7200, value: 0.7000}
+    - {label: "laterality_keep", baseline: 1.0000, value: 0.9778}
+    - {label: "number_keep (measurement & value preservation)", baseline: 0.9078, value: 0.9537}
+    - {label: "60-case Adversarial Clinical Safety overall (SFT=0.8167 -> RLVR=0.9833)", baseline: 0.9000, value: 0.9833}
+    - {label: "Safety: self_correction (10 cases)", baseline: 0.7000, value: 1.0000}
+    - {label: "Safety: ncct_head_vessels (10 cases; SFT=0.6000)", baseline: 1.0000, value: 1.0000}
+    - {label: "Safety: undictated_appendix (10 cases)", baseline: 1.0000, value: 1.0000}
+    - {label: "Safety: sex_unknown_pelvis (10 cases; SFT=0.6000)", baseline: 0.8000, value: 1.0000}
+    - {label: "Safety: no_prior_temporal (10 cases)", baseline: 0.9000, value: 1.0000}
+    - {label: "Safety: modality_lock (10 cases; SFT=0.8000)", baseline: 1.0000, value: 0.9000}
+    - {label: "MedQA-USMLE general clinical QA (50q regression check; SFT=0.7000)", baseline: 0.7200, value: 0.6800}
 
 optimization:
   category: ""
@@ -43,19 +50,19 @@ optimization:
   post: ""
 
 finetune:
-  checkpoint: "https://huggingface.co/sanyamkatyal/nemotron-3.5-lightning-geminireporter"
-  recipe: "competition/configs/nemotron-3.5-lightning-smart-generate.yaml"
-  command: "torchrun --nproc_per_node=8 scripts/training/sft.py competition/configs/nemotron-3.5-lightning-smart-generate.yaml --report_to=none"
+  checkpoint: "https://huggingface.co/sanyamkatyal/nemotron-3.5-lightning-geminireporter-rlvr"
+  recipe: "competition/configs/nemotron-3.5-lightning-offline-grpo.yaml"
+  command: "torchrun --nproc_per_node=8 scripts/training/sft.py competition/configs/nemotron-3.5-lightning-smart-generate.yaml --report_to=none && python3 competition/data_gen/generate_nemotron_rollouts.py --model checkpoints/nemotron-3.5-lightning-geminireporter/checkpoint-400 --prompts competition/data_gen/rlvr_prompts_300.jsonl --k 4 --stratified-n 120 --out nemotron_offline_grpo.jsonl && torchrun --nproc_per_node=8 scripts/training/grpo/offline.py competition/configs/nemotron-3.5-lightning-offline-grpo.yaml --report_to=none"
   dataset: "https://huggingface.co/datasets/sanyamkatyal/geminireporter-smart-generate-15k"
   dataset_code: "competition/data_gen/generate_dictations.py"
   generated_with:
     - "google: gemini-4-hydrogen"
-  eval_command: "python3 competition/data_gen/eval_nemotron.py --model sanyamkatyal/nemotron-3.5-lightning-geminireporter --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_nemotron_ft.json"
+  eval_command: "python3 competition/data_gen/eval_nemotron.py --model sanyamkatyal/nemotron-3.5-lightning-geminireporter-rlvr --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_nemotron_rlvr.json"
   eval_data: "https://huggingface.co/datasets/sanyamkatyal/geminireporter-smart-generate-15k"
   post: ""
 
 partner:
-  used: "Modal (8x H200 serverless GPU EP=8 LoRA SFT training in 20.9 min, 1x H200 3-seed evaluation & MedQA check, CPU-only HF checkpoint upload using halo:hopper-1.3.0; total spend ~$13.66)"
+  used: "Modal (Stage 1: 8x H200 EP=8 LoRA SFT in 20.9 min + 1x H200 evals; Stage 2: 1x H200 480-rollout RLVR sampling in 14.6 min + 8x H200 EP=8 Offline GRPO/DAPO in 5.4 min + 1x H200 full rubric/safety/MedQA evals + CPU-only Hub uploads using halo:hopper-1.3.0; grand total spend ~$19.67)"
   url: "https://huggingface.co/spaces/sanyamkatyal/nemotron-3.5-lightning-geminireporter-writeup"
   video: ""
 
@@ -68,11 +75,15 @@ writeup: "https://huggingface.co/spaces/sanyamkatyal/nemotron-3.5-lightning-gemi
 artifacts:
   - "competition/data_gen/eval_nemotron_base.json"
   - "competition/data_gen/eval_nemotron_ft.json"
+  - "competition/data_gen/eval_nemotron_rlvr.json"
+  - "competition/data_gen/eval_nemotron_safety.json"
   - "competition/data_gen/eval_medqa_nemotron.json"
+  - "competition/data_gen/eval_medqa_nemotron_rlvr.json"
+  - "competition/data_gen/nemotron_rollout_stats.json"
   - "competition/data_gen/trainer_state_nemotron.json"
 agents:
   - {name: "Antigravity", model: "Gemini 4 Hydrogen / Neon"}
-notes: "15,246 synthetic de-identified radiology reports (14,996 train / 250 test) across all major imaging modalities. Fair 3-seed eval (seeds 42/43/44, enable_thinking=False, max_new_tokens=1400): Base 0.8810 (0.8798/0.8827/0.8805) -> Fine-Tuned 0.9844 (0.9891/0.9858/0.9784), +10.34 pts. Folded 59 GiB NemotronHForCausalLM checkpoint loads natively in stock transformers/vLLM/SGLang."
-limitations: "Trained on synthetic de-identified dictations (no real patient PHI); developer/research model not cleared as a standalone medical device. Minor dip on recommendations_sec (0.9611 -> 0.9333) and 1-question variance on 50q MedQA-USMLE (72% -> 70%) could be refined further with a short Stage 2 SMPO preference pass."
+notes: "Two-stage Base -> SFT -> Offline GRPO/DAPO RLVR pipeline on 15,246 synthetic de-identified radiology reports + 120 disjoint stratified RLVR prompts (zero leakage vs 250 test & 60 safety eval). 3-seed rubric: Base 0.8810 (0.8798/0.8827/0.8805) -> Stage 1 SFT 0.9844 (0.9891/0.9858/0.9784) -> Stage 2 RLVR 0.9884 (0.9951/0.9827/0.9873). 60-case Adversarial Safety: Base 54/60 (90.0%, 703 chars) -> SFT 49/60 (81.7%, 1,312 chars) -> RLVR 59/60 (98.3%, 1,331 chars). Both Stage 1 (sanyamkatyal/nemotron-3.5-lightning-geminireporter) and Stage 2 RLVR (sanyamkatyal/nemotron-3.5-lightning-geminireporter-rlvr) are public folded 59 GiB BF16 NemotronHForCausalLM checkpoints."
+limitations: "Trained on synthetic de-identified dictations (no real patient PHI); developer/research model not cleared as a standalone medical device. MedQA-USMLE 50q moved slightly from 36/50 (72%) -> 35/50 (70% SFT) -> 34/50 (68% RLVR), within 2-question variance on N=50; 1/10 remaining modality_lock slip on the 60-case safety suite leaves minor room for a second RLVR iteration."
 extra:
   model: "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"

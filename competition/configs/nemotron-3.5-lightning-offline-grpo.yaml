@@ -1,0 +1,69 @@
+# Offline GRPO (DAPO) RLVR — NVIDIA Nemotron 3.5 Lightning (EP=8, 8x H200)
+# Starts from verified SFT checkpoint and optimizes deterministic clinical preference + 6-trap safety reward.
+# Launch: torchrun --nproc_per_node=8 scripts/training/grpo/offline.py competition/configs/nemotron-3.5-lightning-offline-grpo.yaml
+
+# --- Model ---
+model_name_or_path: /mnt/halo/checkpoints/nemotron-3.5-lightning-geminireporter/checkpoint-400
+moe_balancing: none
+
+# --- Parallelism (EP=8: one dispatch group, DP=8) ---
+expert_parallel_size: 8
+
+# --- Dataset (generated offline by generate_nemotron_rollouts.py) ---
+dataset:
+- /mnt/halo/rlvr_data/nemotron_offline_grpo.jsonl
+test_size: 0.05
+
+# --- Offline GRPO / DAPO Hyperparameters ---
+loss_type: dapo
+advantage_method: quantile_norm
+drop_degenerate_groups: true
+policy_gradient_formulation: prob_weighted
+kl_beta: 0.02
+initial_min_log_prob: -0.5
+min_log_prob: -3.0
+use_chunked_grpo_logprobs: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 2.0
+gradient_accumulation_steps: 2        # 1 x 2 x 8 GPUs = 16 completion rows / step
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 3.0e-06
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 6
+seed: 42
+
+# --- Sequence Lengths ---
+max_prompt_length: 1024
+max_completion_length: 1600
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/nemotron-3.5-lightning-geminireporter-rlvr
+save_steps: 1000                      # single final 59 GiB save at end of training
+eval_strategy: "no"
+save_total_limit: 1
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Generation Callback ---
+generate_eval_examples: false
+
+# --- Data ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+
+# --- PEFT ---
+use_peft: false
+
+# --- Tokens ---
+pad_token: <unk>

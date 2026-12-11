@@ -1,0 +1,12 @@
+{
+  "model": "/mnt/halo/checkpoints/nemotron-3.5-lightning-geminireporter/checkpoint-400",
+  "prompts": 120,
+  "k": 4,
+  "total_rollouts": 480,
+  "non_degenerate_groups": 53,
+  "degenerate_groups": 67,
+  "mean_reward": 0.8759,
+  "safety_pass_rate": 0.8313,
+  "elapsed_min": 14.64,
+  "out": "/mnt/halo/rlvr_data/nemotron_offline_grpo.jsonl"
+}
