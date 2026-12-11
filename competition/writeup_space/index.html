@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nemotron-3.5-Lightning FlowRad Radiology Smart Generate — White Circle Halo ft-nemotron</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --card: #121a24;
+      --border: #223042;
+      --text: #e6edf5;
+      --muted: #93a4b8;
+      --accent: #76b900;
+      --accent2: #22c55e;
+      --base-bar: #64748b;
+      --bad: #ef4444;
+      --good: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #101923 0%, #0f1f18 100%);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(118, 185, 0, 0.16);
+      color: #a6e22e;
+      border: 1px solid rgba(118, 185, 0, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 12px 0 8px; font-size: 28px; line-height: 1.25; }
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .links a {
+      color: #d8f5a2;
+      text-decoration: none;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .links a:hover { border-color: var(--accent); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi .k-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi .k-val { font-size: 26px; font-weight: 700; margin: 6px 0 2px; color: #a6e22e; }
+    .kpi .k-sub { font-size: 13px; color: var(--muted); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 0 0 14px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    h3 { margin: 16px 0 8px; font-size: 16px; color: #c7d6e6; }
+    code {
+      background: rgba(255,255,255,0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    pre {
+      background: #090e14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+    .dot.base { background: var(--base-bar); }
+    .dot.ft { background: var(--accent); }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 270px 1fr 90px;
+      gap: 12px;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .bar-label { font-size: 13.5px; color: #d5e0ec; }
+    .bar-tracks { display: flex; flex-direction: column; gap: 5px; }
+    .track { display: flex; align-items: center; gap: 8px; }
+    .fill { height: 10px; border-radius: 999px; min-width: 4px; }
+    .fill.base { background: var(--base-bar); }
+    .fill.ft { background: linear-gradient(90deg, #76b900, #22c55e); }
+    .val { font-size: 12px; color: var(--muted); width: 48px; }
+    .val.strong { color: #d8f5a2; font-weight: 600; }
+    .delta { text-align: right; font-size: 12.5px; font-weight: 600; }
+    .delta.pos { color: #4ade80; }
+    .delta.neg { color: #f87171; }
+    .delta.neu { color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      background: #0d141d;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: rgba(118,185,0,0.18); color: #d8f5a2; border-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted);
+      background: #0d141d; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    .dictation-box { margin-bottom: 12px; }
+    .box-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 820px) {
+      .diff-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; }
+    }
+    .diff-col { border-radius: 10px; padding: 12px; border: 1px solid var(--border); background: #0d141d; }
+    .base-col { border-color: rgba(239, 68, 68, 0.35); }
+    .ft-col { border-color: rgba(34, 197, 94, 0.45); }
+    .col-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 13.5px; margin-bottom: 8px; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+    .badge.bad { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .badge.good { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="pill">White Circle Halo Competition &bull; Track: ft-nemotron &bull; Partner: Modal</span>
+    <h1>Preference-Controlled Radiology Report Generation on Nemotron-3.5-Lightning</h1>
+    <p class="sub">Post-training <code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code> (31.6B total / 3B active hybrid Mamba-2 + MoE) with Halo EP=8 LoRA SFT on 14,996 FlowRad (geminireporter) multi-modality radiology dictations in 20.9 minutes on Modal 8&times; H200.</p>
+    <p class="sub"><strong>Team lead: @drskatyal</strong></p>
+    <div class="links">
+      <a href="https://huggingface.co/sanyamkatyal/nemotron-3.5-lightning-geminireporter" target="_blank">HF Checkpoint (Folded 59 GiB BF16)</a>
+      <a href="https://huggingface.co/datasets/sanyamkatyal/geminireporter-smart-generate-15k" target="_blank">HF Dataset (15,246 Reports)</a>
+      <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16" target="_blank">Base Model (NVIDIA)</a>
+      <a href="https://github.com/whitecircle/halo" target="_blank">White Circle Halo</a>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="k-label">3-Seed Overall Score</div>
+      <div class="k-val">0.8810 &rarr; 0.9844</div>
+      <div class="k-sub">+10.34 percentage points (30 held-out reports)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Findings Layout Compliance</div>
+      <div class="k-val">66.7% &rarr; 100.0%</div>
+      <div class="k-sub">+33.33 pts across subheaded/hybrid/organ-lines</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Declarative Cleanliness</div>
+      <div class="k-val">83.1% &rarr; 100.0%</div>
+      <div class="k-sub">+16.95 pts (zero banned filler verbs)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">EP=8 LoRA Training Time</div>
+      <div class="k-val">20.9 min</div>
+      <div class="k-sub">8&times; H200 on Modal (~$13.66 total track spend)</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>1. What We Did &amp; Why</h2>
+    <p>Clinical radiologists rely on strict, personalized reporting preferences&mdash;section layout (subheaded, hybrid, organ-lines, prose), impression style (numbered, bulleted, paragraph), declarative voice (banning passive filler such as <em>"is seen"</em> or <em>"there is"</em>), measurement formatting, patient-friendly summaries, and strict preservation of every dictated measurement and laterality. Out of the box, <code>NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code> scores <code>0.8810</code> on our deterministic multi-modality preference rubric, frequently violating findings layout (<code>0.6667</code>), impression style (<code>0.6889</code>), and declarative voice (<code>0.8305</code>).</p>
+    <p>Using <strong>White Circle Halo</strong>'s native Expert Parallelism (<code>EP=8</code>) and hybrid PEFT + grouped expert-LoRA support for <code>nemotron_h</code>, we fine-tuned Nemotron-3.5-Lightning across 14,996 synthetic de-identified dictations (<code>sanyamkatyal/geminireporter-smart-generate-15k</code>) and folded all adapters directly into a standard 59 GiB <code>NemotronHForCausalLM</code> checkpoint that loads natively in stock <code>transformers</code>, <code>vLLM</code>, and <code>SGLang</code>.</p>
+  </section>
+
+  <section>
+    <h2>2. Method &amp; Halo EP=8 LoRA Recipe</h2>
+    <ul>
+      <li><strong>Base Model:</strong> <code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code> (52 layers: 23 Mamba-2, 23 MoE with 128 routed experts top-6, 6 attention; 31.6B total / 3B active).</li>
+      <li><strong>Parallelism &amp; LoRA Targets:</strong> <code>expert_parallel_size: 8</code> (16 routed experts/rank), <code>moe_balancing: bias_update</code>, <code>lora_r: 32</code>, <code>lora_alpha: 64</code> targeting attention (<code>q_proj, k_proj, v_proj, o_proj</code>), Mamba-2 (<code>in_proj, out_proj</code>), and all 128 routed MoE experts (<code>up_proj, down_proj</code> via Halo's grouped expert-LoRA kernel).</li>
+      <li><strong>Folded Servable Export:</strong> <code>merge_expert_lora_on_save: true</code> folds both PEFT and EP expert-LoRA adapters into a clean 13-shard BF16 <code>NemotronHForCausalLM</code> checkpoint with zero custom runtime patches required.</li>
+      <li><strong>Schedule &amp; Packing:</strong> <code>packing: true</code>, <code>max_length: 8192</code>, <code>per_device_train_batch_size: 1</code>, <code>gradient_accumulation_steps: 2</code> (16 packed 8k sequences / ~131k tokens per step), <code>learning_rate: 1e-4</code> cosine with 15 warmup steps, 2 full epochs (400 steps, 49.96M attended tokens), <code>assistant_message_template: "&lt;|im_start|&gt;assistant\n"</code>, <code>pad_token: &lt;unk&gt;</code>.</li>
+      <li><strong>Training Dynamics:</strong> Train loss dropped from <code>1.3670</code> (step 1, 71.0% token acc) to <code>0.6415</code> (step 400); held-out eval loss improved from <code>0.7128</code> (step 55) to <code>0.6317</code> (step 275) / <code>0.6430</code> (step 400, 81.2% token acc) with finite gradients throughout.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Results (3-Seed Fair Evaluation + MedQA Regression Check)</h2>
+    <p>Both Base and Fine-Tuned models were evaluated under identical decoding conditions on 1&times; H200: 30 held-out test reports from <code>sanyamkatyal/geminireporter-smart-generate-15k@test</code>, seeds <code>42, 43, 44</code>, <code>batch_size=10</code>, <code>max_new_tokens=1400</code>, <code>temperature=0.2</code>, <code>top_p=0.95</code>, <code>enable_thinking=False</code>.</p>
+    <div class="legend">
+      <span><span class="dot base"></span>Base Nemotron-3.5-Lightning</span>
+      <span><span class="dot ft"></span>Fine-Tuned (Halo EP=8 LoRA)</span>
+    </div>
+    
+    <div class="bar-row">
+      <div class="bar-label">Overall (3-seed mean)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:88.1%"></div><span class="val">0.8810</span></div>
+        <div class="track"><div class="fill ft" style="width:98.4%"></div><span class="val strong">0.9844</span></div>
+      </div>
+      <div class="delta pos">+10.34 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Structure (EXAM/FINDINGS/IMPRESSION)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:95.2%"></div><span class="val">0.9519</span></div>
+        <div class="track"><div class="fill ft" style="width:100.0%"></div><span class="val strong">1.0000</span></div>
+      </div>
+      <div class="delta pos">+4.81 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Findings Layout (subheaded/hybrid/organ)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:66.7%"></div><span class="val">0.6667</span></div>
+        <div class="track"><div class="fill ft" style="width:100.0%"></div><span class="val strong">1.0000</span></div>
+      </div>
+      <div class="delta pos">+33.33 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Impression Style (numbered/bulleted/prose)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:68.9%"></div><span class="val">0.6889</span></div>
+        <div class="track"><div class="fill ft" style="width:95.6%"></div><span class="val strong">0.9556</span></div>
+      </div>
+      <div class="delta pos">+26.67 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Declarative Clean (zero banned verbs)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:83.0%"></div><span class="val">0.8305</span></div>
+        <div class="track"><div class="fill ft" style="width:100.0%"></div><span class="val strong">1.0000</span></div>
+      </div>
+      <div class="delta pos">+16.95 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Plain Summary (patient-friendly tone)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:92.2%"></div><span class="val">0.9222</span></div>
+        <div class="track"><div class="fill ft" style="width:100.0%"></div><span class="val strong">1.0000</span></div>
+      </div>
+      <div class="delta pos">+7.78 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Number Keep (measurements preserved)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:90.8%"></div><span class="val">0.9078</span></div>
+        <div class="track"><div class="fill ft" style="width:97.1%"></div><span class="val strong">0.9710</span></div>
+      </div>
+      <div class="delta pos">+6.32 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Measurement Format</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:100.0%"></div><span class="val">1.0000</span></div>
+        <div class="track"><div class="fill ft" style="width:100.0%"></div><span class="val strong">1.0000</span></div>
+      </div>
+      <div class="delta neu">+0.00 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Laterality Keep</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:100.0%"></div><span class="val">1.0000</span></div>
+        <div class="track"><div class="fill ft" style="width:100.0%"></div><span class="val strong">1.0000</span></div>
+      </div>
+      <div class="delta neu">+0.00 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Recommendations Section</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:96.1%"></div><span class="val">0.9611</span></div>
+        <div class="track"><div class="fill ft" style="width:93.3%"></div><span class="val strong">0.9333</span></div>
+      </div>
+      <div class="delta neg">-2.78 pts</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">MedQA-USMLE (50q regression check)</div>
+      <div class="bar-tracks">
+        <div class="track"><div class="fill base" style="width:72.0%"></div><span class="val">0.7200</span></div>
+        <div class="track"><div class="fill ft" style="width:70.0%"></div><span class="val strong">0.7000</span></div>
+      </div>
+      <div class="delta neg">-2.00 pts</div>
+    </div>
+
+    <h3>Per-Seed Overall Breakdown</h3>
+    <table>
+      <thead><tr><th>Model</th><th>Seed 42</th><th>Seed 43</th><th>Seed 44</th><th>3-Seed Mean</th><th>Eval Time (1&times; H200)</th></tr></thead>
+      <tbody>
+        <tr><td>Base (<code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code>)</td><td>0.8798</td><td>0.8827</td><td>0.8805</td><td><strong>0.8810</strong></td><td>7.39 min</td></tr>
+        <tr><td>Fine-Tuned (<code>sanyamkatyal/nemotron-3.5-lightning-geminireporter</code>)</td><td>0.9891</td><td>0.9858</td><td>0.9784</td><td><strong>0.9844 (+0.1034)</strong></td><td>6.09 min</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13.5px; color:var(--muted); margin-top:10px;"><strong>General Clinical Capability Check (MedQA-USMLE, N=50):</strong> Base <code>36/50 (72.0%)</code> vs. Fine-Tuned <code>35/50 (70.0%)</code> &mdash; within 1 question of baseline, confirming general medical reasoning is preserved.</p>
+  </section>
+
+  <section>
+    <h2>4. Before vs. After Examples (Held-Out Test Split)</h2>
+    <div class="tabs"><button class="tab-btn active" onclick="showTab(0)">Case 1: MRI (0.66 &rarr; 1.00)</button><button class="tab-btn " onclick="showTab(1)">Case 2: X-Ray (0.78 &rarr; 1.00)</button><button class="tab-btn " onclick="showTab(2)">Case 3: CT (0.89 &rarr; 1.00)</button></div>
+    
+    <div class="tab-panel active" id="tab-0">
+      <div class="meta-bar">
+        <span><strong>Modality:</strong> MRI</span>
+        <span><strong>Profile:</strong> <code>findingsStructure=organ-lines, impressionStyle=bulleted, writingStyle=declarative, tone=plain</code></span>
+        <span><strong>Base Failures Fixed:</strong> <code>structure, impression_style, declarative_clean, plain_summary</code></span>
+      </div>
+      <div class="dictation-box">
+        <div class="box-title">Raw Radiologist Dictation</div>
+        <pre>MRI brain without contrast, 81 year old female, memory loss. Comparison to prior MRI from April 14, 2024. There is mild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischemic disease. Mild generalized cerebral volume loss is stable. No acute infarct or hemorrhage. Impression: mild interval progression of chronic small vessel ischemic disease.</pre>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-col base-col">
+          <div class="col-head">Base Nemotron-3.5-Lightning <span class="badge bad">Score: 0.6574</span></div>
+          <pre>**EXAM:** MRI brain without contrast
+**CLINICAL HISTORY:** 81 year old female, memory loss
+**COMPARISON:** Prior MRI from April 14, 2024
+**TECHNIQUE:** MRI brain without contrast
+**FINDINGS:**
+The brain shows mild generalized cerebral volume loss, stable compared to prior. There is confluent periventricular and deep white matter T2 FLAIR hyperintensity, consistent with chronic small vessel ischemic disease. There is mild interval progression of these white matter changes compared to the prior study. No acute infarct, hemorrhage, or mass effect is identified. The pituitary gland and basal cisterns are normal. The posterior fossa structures are unremarkable.
+IMPRESSION: - mild interval progression of chronic small vessel ischemic disease.
+- stable generalized cerebral volume loss.
+PATIENT-FRIENDLY SUMMARY: The scan shows age-related changes in the brain&#x27;s white matter that have slightly worsened since the last scan, along with some general shrinkage of the brain. These findings are consistent with small vessel disease and are not due to a new stroke or bleed.</pre>
+        </div>
+        <div class="diff-col ft-col">
+          <div class="col-head">Fine-Tuned (Halo EP=8 LoRA) <span class="badge good">Score: 1.0000</span></div>
+          <pre>**EXAM:**
+MRI Brain without Intravenous Contrast
+
+**CLINICAL HISTORY:**
+81-year-old female with memory loss.
+
+**COMPARISON:**
+MRI Brain dated April 14, 2024.
+
+**TECHNIQUE:**
+Multiplanar, multisequence MRI of the brain was performed without intravenous contrast.
+
+**FINDINGS:**
+Mild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischemic disease.
+No acute infarct or hemorrhage.
+
+Stable mild generalized cerebral volume loss.
+
+Ventricles and sulci are unremarkable.
+
+Posterior fossa is unremarkable.
+
+Visualised intracranial flow voids are unremarkable.
+
+Calvarium and skull base are unremarkable.
+
+Paranasal sinuses and mastoid air cells are clear.
+
+Orbits are unremarkable.
+
+**IMPRESSION:**
+- Mild interval progression of chronic small vessel ischemic disease.
+
+- Stable mild generalized cerebral volume loss.
+
+**PATIENT-FRIENDLY SUMMARY:**
+The MRI of the brain shows that the mild changes in the white matter, which are related to small blood vessel wear and tear, have progressed slightly since the last scan in April 2024. There is no sign of a new stroke or bleeding in the brain. The mild loss of brain volume is unchanged.</pre>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel " id="tab-1">
+      <div class="meta-bar">
+        <span><strong>Modality:</strong> X-Ray</span>
+        <span><strong>Profile:</strong> <code>findingsStructure=subheaded, impressionStyle=bulleted, writingStyle=narrative, tone=subspecialist</code></span>
+        <span><strong>Base Failures Fixed:</strong> <code>impression_style, findings_layout</code></span>
+      </div>
+      <div class="dictation-box">
+        <div class="box-title">Raw Radiologist Dictation</div>
+        <pre>AP chest 74 year old female for line placement. Right PICC line tip terminates at the cavoatrial junction, no, slightly high in the distal SVC. Lungs are clear.</pre>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-col base-col">
+          <div class="col-head">Base Nemotron-3.5-Lightning <span class="badge bad">Score: 0.7778</span></div>
+          <pre>**EXAM:** AP chest
+
+**CLINICAL HISTORY:** 74 year old female for line placement.
+
+**TECHNIQUE:** AP chest radiograph.
+
+**FINDINGS:**
+**Lungs:** Lung fields are clear with no focal consolidation, effusion, or pneumonitis visualized.
+
+**Heart:** Cardiac silhouette is within normal limits.
+
+**Mediastinum:** Mediastinal contours are unremarkable.
+
+**Diaphragm:** Both hemidiaphragms are visualized and intact.
+
+**Soft tissues:** Subcutaneous tissues unremarkable.
+
+**Bones:** No acute fracture appreciated.
+
+**IMPRESSION:** Right PICC line tip terminates slightly high in the distal SVC. Lungs are clear.</pre>
+        </div>
+        <div class="diff-col ft-col">
+          <div class="col-head">Fine-Tuned (Halo EP=8 LoRA) <span class="badge good">Score: 1.0000</span></div>
+          <pre>**EXAM:**
+AP Chest Radiograph
+
+**CLINICAL HISTORY:**
+74-year-old female for line placement.
+
+**COMPARISON:**
+No relevant prior.
+
+**TECHNIQUE:**
+AP radiograph of the chest was obtained.
+
+**FINDINGS:**
+**Lungs and Airways:**
+The lungs are clear.
+
+**Pleura:**
+No pleural effusion or pneumothorax.
+
+**Cardiomediastinal Silhouette:**
+The cardiomediastinal silhouette is within normal limits.
+
+**Bones and Soft Tissues:**
+The visualized osseous structures and soft tissues are unremarkable.
+
+**IMPRESSION:**
+- Right PICC line tip terminates slightly high in the distal SVC, slightly above the cavoatrial junction.
+
+- Clear lungs.</pre>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel " id="tab-2">
+      <div class="meta-bar">
+        <span><strong>Modality:</strong> CT</span>
+        <span><strong>Profile:</strong> <code>findingsStructure=subheaded, impressionStyle=paragraphs, writingStyle=narrative, tone=subspecialist</code></span>
+        <span><strong>Base Failures Fixed:</strong> <code>findings_layout</code></span>
+      </div>
+      <div class="dictation-box">
+        <div class="box-title">Raw Radiologist Dictation</div>
+        <pre>CT temporal bones, 38 year old female with progressive bilateral hearing loss, worse on the right. Small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. Ossicular chain is otherwise intact. Mastoid air cells are well pneumatized.</pre>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-col base-col">
+          <div class="col-head">Base Nemotron-3.5-Lightning <span class="badge bad">Score: 0.8889</span></div>
+          <pre>**EXAM:** CT temporal bones
+
+**CLINICAL HISTORY:** 38 year old female with progressive bilateral hearing loss, worse on the right.
+
+**FINDINGS:**
+
+**Lungs:** Not applicable.
+
+**Osseous structures:** Small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. Ossicular chain is otherwise intact.
+
+**Mastoid air cells:** Well pneumatized.
+
+**IMPRESSION:** Fenestral otosclerosis involving both sides with right greater than left. No evidence of middle ear effusion or soft tissue mass. Recommend follow-up audiometry in 6 months to monitor progression of hearing loss.</pre>
+        </div>
+        <div class="diff-col ft-col">
+          <div class="col-head">Fine-Tuned (Halo EP=8 LoRA) <span class="badge good">Score: 1.0000</span></div>
+          <pre>**EXAM:**
+CT Temporal Bones
+
+**CLINICAL HISTORY:**
+38-year-old female with progressive bilateral hearing loss, worse on the right.
+
+**COMPARISON:**
+No relevant prior.
+
+**TECHNIQUE:**
+Helical CT of the temporal bones was performed. Axial, coronal, and sagittal reformats were reviewed.
+
+**FINDINGS:**
+
+**External Auditory Canals and Middle Ear:**
+The external auditory canals are patent bilaterally without osseous or soft tissue debris. The middle ear cavities are clear bilaterally without soft tissue opacification or osseous erosion. The ossicular chains are intact bilaterally, with the malleus, incus, and stapes in normal anatomical position and normal articulation.
+
+**Inner Ear:**
+There is a small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. The cochlea, vestibule, and semicircular canals are otherwise normal in morphology bilaterally. The scala vestibuli and scala tympani are patent without fluid or abnormal endolymphatic hydrops.
+
+**Internal Auditory Canals and Facial Nerve Canals:**
+The internal auditory canals are symmetric and normal in caliber bilaterally, without mass or abnormal widening. The facial nerve canals are intact bilaterally without deviation or osseous erosion.
+
+**Mastoid Air Cells:**
+The mastoid air cells are well pneumatized bilaterally without abnormal osseous expansion or soft tissue mass.
+
+**Visualized Brain and Skull Base:**
+The visualized brain parenchyma and skull base are unremarkable, without acute hemorrhage, mass, or osseous lesion.
+
+**IMPRESSION:**
+Small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. The ossicular chains are intact bilaterally.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. How to Reproduce</h2>
+    <h3>Training (8&times; H200, Halo hopper-1.3.0, ~21 min)</h3>
+    <pre>torchrun --nproc_per_node=8 scripts/training/sft.py competition/configs/nemotron-3.5-lightning-smart-generate.yaml --report_to=none</pre>
+    <h3>3-Seed Evaluation (1&times; H200, ~6&ndash;7 min per model)</h3>
+    <pre>python3 competition/data_gen/eval_nemotron.py --model sanyamkatyal/nemotron-3.5-lightning-geminireporter --eval-data sanyamkatyal/geminireporter-smart-generate-15k --max-samples 30 --seeds 42 43 44 --out eval_nemotron_ft.json</pre>
+  </section>
+
+  <section>
+    <h2>6. Platforms Used</h2>
+    <ul>
+      <li><strong>Modal:</strong> Serverless GPU compute using <code>public.ecr.aws/whitecircle/halo:hopper-1.3.0</code> and persistent Volume <code>halo-runs</code>:
+        <ul>
+          <li>Base 3-seed evaluation + weight caching: <code>1&times; H200</code>, 7.39 min (~$0.55)</li>
+          <li>EP=8 LoRA SFT (2 epochs, 400 steps): <code>8&times; H200</code>, 20.92 min (~$12.50)</li>
+          <li>Folded 59 GiB checkpoint upload to Hugging Face: <code>8 vCPU / 32 GiB RAM (CPU-only)</code>, 1.59 min (~$0.01)</li>
+          <li>Fine-tuned 3-seed evaluation: <code>1&times; H200</code>, 6.09 min (~$0.46)</li>
+          <li>MedQA-USMLE 50q regression check: <code>1&times; H200</code>, 1.90 min (~$0.14)</li>
+          <li><strong>Total Modal spend: ~$13.66</strong> (kept well under budget by separating 8&times; H200 training, 1&times; H200 BF16 inference, and CPU-only Hub upload).</li>
+        </ul>
+      </li>
+      <li><strong>Hugging Face Hub &amp; Spaces:</strong> Public dataset hosting (<code>sanyamkatyal/geminireporter-smart-generate-15k</code>), public folded model checkpoint (<code>sanyamkatyal/nemotron-3.5-lightning-geminireporter</code>), and this static writeup Space.</li>
+      <li><strong>White Circle Halo:</strong> Distributed EP=8 LoRA training stack for <code>nemotron_h</code> with grouped expert-LoRA and folded BF16 export.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. Third-Party Materials &amp; Limitations</h2>
+    <ul>
+      <li><strong>Base weights:</strong> <code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code> (NVIDIA Open Model License).</li>
+      <li><strong>Training framework:</strong> White Circle Halo (<code>https://github.com/whitecircle/halo</code>).</li>
+      <li><strong>Evaluation benchmark:</strong> <code>GBaker/MedQA-USMLE-4-options</code> for general clinical QA regression checking.</li>
+      <li><strong>Synthetic dataset:</strong> 15,246 fully synthetic de-identified radiology reports generated with Google Gemini (zero real patient PHI). Intended strictly for research/developer evaluation and not cleared as a standalone medical device.</li>
+      <li><strong>Observed limitations:</strong> <code>recommendations_sec</code> dipped slightly (<code>0.9611 &rarr; 0.9333</code>), and a short Stage 2 SMPO preference pass could close the remaining gap on impression formatting and recommendations.</li>
+    </ul>
+  </section>
+
+  <footer>Team lead: @drskatyal &bull; White Circle Halo Competition (<code>ft-nemotron</code> + <code>modal</code>)</footer>
+</div>
+<script>
+function showTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+</script>
+</body>
+</html>

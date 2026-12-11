@@ -1,0 +1,467 @@
+{
+  "model": "sanyamkatyal/nemotron-3.5-lightning-geminireporter",
+  "samples": 30,
+  "mean_overall": 0.9844,
+  "mean_metrics": {
+    "structure": 1.0,
+    "impression_style": 0.9556,
+    "findings_layout": 1.0,
+    "declarative_clean": 1.0,
+    "recommendations_sec": 0.9333,
+    "plain_summary": 1.0,
+    "measurement_fmt": 1.0,
+    "laterality_keep": 1.0,
+    "number_keep": 0.971,
+    "overall": 0.9844
+  },
+  "seeds": [
+    {
+      "seed": 42,
+      "metrics": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 0.9333,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 0.9685,
+        "overall": 0.9891
+      }
+    },
+    {
+      "seed": 43,
+      "metrics": {
+        "structure": 1.0,
+        "impression_style": 0.9667,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 0.9333,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 0.9722,
+        "overall": 0.9858
+      }
+    },
+    {
+      "seed": 44,
+      "metrics": {
+        "structure": 1.0,
+        "impression_style": 0.9,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 0.9333,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 0.9722,
+        "overall": 0.9784
+      }
+    }
+  ],
+  "sample_generations": [
+    {
+      "index": 0,
+      "modality": "X-Ray",
+      "style": {
+        "writingStyle": "declarative",
+        "findingsStructure": "paragraph",
+        "impressionStyle": "paragraphs",
+        "pertinentNegativeDepth": "minimal",
+        "recommendations": "only_dictated",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "always",
+        "tone": "subspecialist",
+        "measurementFormat": "mm_no_space",
+        "seriesImageFormat": "brackets",
+        "locale": "us"
+      },
+      "dictation": "AP and lateral views of the left knee, 62 year old female with stiffness. No acute osseous abnormality. Joint spaces are grossly preserved. Small incidental enthesophyte at the superior pole of the patella. No joint effusion.",
+      "output": "**EXAM:**\nRadiograph Left Knee (AP and Lateral)\n\n**CLINICAL HISTORY:**\n62-year-old female with left knee stiffness.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nAP and lateral views of the left knee were obtained.\n\n**FINDINGS:**\nNo acute osseous abnormality. Small incidental enthesophyte at the superior pole of the patella. Joint spaces are grossly preserved. No joint effusion. Visualized soft tissues are unremarkable.\n\n**IMPRESSION:**\nNo acute osseous abnormality.\n\nSmall incidental enthesophyte at the superior pole of the patella.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 1,
+      "modality": "CT",
+      "style": {
+        "writingStyle": "declarative",
+        "findingsStructure": "hybrid",
+        "impressionStyle": "numbered",
+        "pertinentNegativeDepth": "minimal",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "mention",
+        "tone": "subspecialist",
+        "measurementFormat": "mm_space",
+        "seriesImageFormat": "words",
+        "locale": "uk"
+      },
+      "dictation": "CT abd pelvis w/ IV, 55yo F, RUQ pain. Distended GB, wall thickening 5mm, pericholecystic fluid, gallstones. Acute calculous cholecystitis.",
+      "output": "**EXAM:** CT Abdomen and Pelvis with Intravenous Contrast\n\n**CLINICAL HISTORY:** 55-year-old female presents with right upper quadrant pain.\n\n**COMPARISON:** No relevant prior.\n\n**TECHNIQUE:** Helical CT of the abdomen and pelvis was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:** Intravenous contrast administered.\n\n**FINDINGS:**\n\n**Lung Bases:** No focal consolidation, pleural effusion, or pneumothorax.\n\n**Liver and Biliary Tree:** Distended gallbladder with wall thickening measuring 5 mm, pericholecystic fluid, and gallstones. No intrahepatic or extrahepatic biliary dilatation. The liver is normal in size and attenuation without focal lesion.\n\n**Pancreas:** The pancreas is normal in size and attenuation without ductal dilatation or focal lesion.\n\n**Spleen:** The spleen is normal in size and attenuation without focal lesion.\n\n**Adrenal Glands:** The adrenal glands are unremarkable bilaterally.\n\n**Kidneys and Ureters:** The kidneys are normal in size and contour without hydronephrosis, calculus, or solid mass.\n\n**Urinary Bladder:** The urinary bladder is unremarkable.\n\n**Pelvic Organs:** The uterus and ovaries are unremarkable.\n\n**Bowel:** No bowel obstruction, wall thickening, or pericolonic inflammatory change. No CT imaging features of acute appendicitis.\n\n**Peritoneum and Mesentery:** No free intraperitoneal fluid, free air, or mesenteric lymphadenopathy.\n\n**Bones and Soft Tissues:** No acute fracture or suspicious osseous lesion. The abdominopelvic soft tissues are unremarkable.\n\n**IMPRESSION:**\n\n1.  Acute calculous cholecystitis, with a distended gallbladder, 5 mm wall thickening, pericholecystic fluid, and gallstones.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 2,
+      "modality": "CT",
+      "style": {
+        "writingStyle": "declarative",
+        "findingsStructure": "hybrid",
+        "impressionStyle": "paragraphs",
+        "pertinentNegativeDepth": "standard",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "always",
+        "tone": "subspecialist",
+        "measurementFormat": "mm_space",
+        "seriesImageFormat": "brackets",
+        "locale": "us"
+      },
+      "dictation": "CTA head and neck, 76-year-old male, sudden collapse. There is a 9 millimeter saccular aneurysm arising from the right MCA bifurcation with surrounding acute subarachnoid hemorrhage and a 3.5 centimeter right sylvian fissure hematoma. Impression ruptured right MCA bifurcation aneurysm with sylvian hematoma. Critical finding communicated to Dr. Morales at 00:45 hours.",
+      "output": "**EXAM:**\nCT Angiography of the Head and Neck\n\n**CLINICAL HISTORY:**\n76-year-old male presents with sudden collapse.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT angiography of the head and neck was performed following intravenous iodinated contrast. Axial, coronal, and sagittal reformations were reviewed.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n\n**Brain Parenchyma:**\nSurrounding acute subarachnoid hemorrhage and a 3.5 cm right sylvian fissure hematoma. No acute territorial infarct, intracranial mass, or parenchymal hemorrhage.\n\n**Ventricles and Sulci:**\nNo midline shift or hydrocephalus.\n\n**Posterior Fossa:**\nNo posterior fossa hemorrhage or mass.\n\n**Intracranial Vasculature:**\n9 mm saccular aneurysm arising from the right MCA bifurcation. No other intracranial aneurysm or large-vessel occlusion.\n\n**Neck Vasculature:**\nNo cervical carotid or vertebral artery occlusion or dissection.\n\n**Neck Soft Tissues:**\nNo cervical lymphadenopathy or mass.\n\n**Calvarium and Skull Base:**\nNo acute fracture or osseous lesion.\n\n**Paranasal Sinuses and Mastoids:**\nNo paranasal sinus or mastoid air cell opacification.\n\n**Orbits:**\nNo orbital abnormality.\n\n**IMPRESSION:**\n9 mm saccular aneurysm arising from the right MCA bifurcation with surrounding acute subarachnoid hemorrhage and a 3.5 cm right sylvian fissure hematoma.\n\n**COMMUNICATION:**\nCritical finding communicated to Dr. Morales at 00:45 hours.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 3,
+      "modality": "MRI",
+      "style": {
+        "writingStyle": "declarative",
+        "findingsStructure": "organ-lines",
+        "impressionStyle": "bulleted",
+        "pertinentNegativeDepth": "minimal",
+        "recommendations": "only_dictated",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "off",
+        "tone": "plain",
+        "measurementFormat": "mm_no_space",
+        "seriesImageFormat": "words",
+        "locale": "uk"
+      },
+      "dictation": "MRI brain without contrast, 81 year old female, memory loss. Comparison to prior MRI from April 14, 2024. There is mild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischemic disease. Mild generalized cerebral volume loss is stable. No acute infarct or hemorrhage. Impression: mild interval progression of chronic small vessel ischemic disease.",
+      "output": "**EXAM:**\nMRI Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\n81-year-old female with memory loss.\n\n**COMPARISON:**\nMRI Brain dated April 14, 2024.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\nMild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischemic disease.\nNo acute infarct or hemorrhage.\n\nStable mild generalized cerebral volume loss.\n\nVentricles and sulci are unremarkable.\n\nPosterior fossa is unremarkable.\n\nVisualised intracranial flow voids are unremarkable.\n\nCalvarium and skull base are unremarkable.\n\nParanasal sinuses and mastoid air cells are clear.\n\nOrbits are unremarkable.\n\n**IMPRESSION:**\n- Mild interval progression of chronic small vessel ischemic disease.\n\n- Stable mild generalized cerebral volume loss.\n\n**PATIENT-FRIENDLY SUMMARY:**\nThe MRI of the brain shows that the mild changes in the white matter, which are related to small blood vessel wear and tear, have progressed slightly since the last scan in April 2024. There is no sign of a new stroke or bleeding in the brain. The mild loss of brain volume is unchanged.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 4,
+      "modality": "MRI",
+      "style": {
+        "writingStyle": "declarative",
+        "findingsStructure": "narrative",
+        "impressionStyle": "bulleted",
+        "pertinentNegativeDepth": "comprehensive",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "off",
+        "tone": "subspecialist",
+        "measurementFormat": "cm",
+        "seriesImageFormat": "words",
+        "locale": "us"
+      },
+      "dictation": "MRI right knee. 19-year-old male s/p patellar dislocation. Complete MPFL tear at patellar attachment. Bone contusions medial patellar facet and lateral femoral condyle. Small osteochondral defect medial patella.",
+      "output": "**EXAM:**\nMRI Right Knee without Intravenous Contrast\n\n**CLINICAL HISTORY:**\n19-year-old male, history of patellar dislocation.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the right knee was performed without intravenous contrast.\n\n**FINDINGS:**\nComplete medial patellofemoral ligament (MPFL) tear at the patellar attachment. Small osteochondral defect in the medial patella. Bone contusions in the medial patellar facet and lateral femoral condyle. No acute fracture or additional marrow edema.\n\nThe quadriceps and patellar tendons are intact with normal signal intensity. The patella is normally positioned without subluxation or dislocation. The patellar tendon is intact with normal signal intensity.\n\nThe medial compartment is intact, with a normal meniscal signal intensity and no tear. The lateral compartment is intact, with a normal meniscal signal intensity and no tear. The articular cartilage is preserved throughout the medial and lateral compartments without significant thinning or focal loss.\n\nThe anterior cruciate ligament, posterior cruciate ligament, and collateral ligaments are intact with normal signal intensity. The joint space is clear without significant effusion or synovitis. The Hoffa fat pad and visualized periarticular soft tissues are unremarkable.\n\n**IMPRESSION:**\n- Complete medial patellofemoral ligament (MPFL) tear at the patellar attachment.\n\n- Bone contusions in the medial patellar facet and lateral femoral condyle.\n\n- Small osteochondral defect in the medial patella.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 5,
+      "modality": "X-Ray",
+      "style": {
+        "writingStyle": "narrative",
+        "findingsStructure": "subheaded",
+        "impressionStyle": "bulleted",
+        "pertinentNegativeDepth": "minimal",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "mention",
+        "tone": "subspecialist",
+        "measurementFormat": "cm",
+        "seriesImageFormat": "words",
+        "locale": "us"
+      },
+      "dictation": "AP chest 74 year old female for line placement. Right PICC line tip terminates at the cavoatrial junction, no, slightly high in the distal SVC. Lungs are clear.",
+      "output": "**EXAM:**\nAP Chest Radiograph\n\n**CLINICAL HISTORY:**\n74-year-old female for line placement.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nAP radiograph of the chest was obtained.\n\n**FINDINGS:**\n**Lungs and Airways:**\nThe lungs are clear.\n\n**Pleura:**\nNo pleural effusion or pneumothorax.\n\n**Cardiomediastinal Silhouette:**\nThe cardiomediastinal silhouette is within normal limits.\n\n**Bones and Soft Tissues:**\nThe visualized osseous structures and soft tissues are unremarkable.\n\n**IMPRESSION:**\n- Right PICC line tip terminates slightly high in the distal SVC, slightly above the cavoatrial junction.\n\n- Clear lungs.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 6,
+      "modality": "MRI",
+      "style": {
+        "writingStyle": "narrative",
+        "findingsStructure": "organ-lines",
+        "impressionStyle": "bulleted",
+        "pertinentNegativeDepth": "minimal",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": true,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "mention",
+        "tone": "subspecialist",
+        "measurementFormat": "cm",
+        "seriesImageFormat": "brackets",
+        "locale": "us"
+      },
+      "dictation": "MRCP, 63-year-old female. Normal biliary tree, common bile duct measures 5 millimeters. In the pancreatic head, there is a tiny 5 millimeter simple-appearing cyst without mural nodularity or main duct communication, likely a tiny side-branch IPMN or benign cyst. Main pancreatic duct is normal. Impression: normal biliary tree, incidental 5 millimeter pancreatic head cyst.",
+      "output": "**EXAM:**\nMagnetic Resonance Cholangiopancreatography (MRCP)\n\n**CLINICAL HISTORY:**\n63-year-old female.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI and MRCP of the abdomen were performed.\n\n**FINDINGS:**\nThe biliary tree is normal, with the common bile duct measuring 5 mm.\nThe main pancreatic duct is normal.\nIn the pancreatic head, there is a tiny 5 mm simple-appearing cyst without mural nodularity or main duct communication, likely a tiny side-branch IPMN or benign cyst.\n\nThe liver is unremarkable.\nThe spleen is unremarkable.\nThe adrenal glands are unremarkable.\nThe kidneys are unremarkable.\n\nThe visualized bowel is unremarkable.\nThe visualized osseous structures are unremarkable.\n\n**IMPRESSION:**\n- Normal biliary tree.\n\n- Incidental 5 mm pancreatic head cyst, likely a tiny side-branch IPMN or benign cyst.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 7,
+      "modality": "Nuclear Med / Cardiac MRI",
+      "style": {
+        "writingStyle": "narrative",
+        "findingsStructure": "hybrid",
+        "impressionStyle": "paragraphs",
+        "pertinentNegativeDepth": "comprehensive",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "off",
+        "tone": "subspecialist",
+        "measurementFormat": "mm_space",
+        "seriesImageFormat": "words",
+        "locale": "us"
+      },
+      "dictation": "Cardiac MRI on a 27 year old male with pleuritic chest pain following a viral illness. Left and right ventricular sizes and systolic functions are normal, with an LVEF of 60 percent. There is diffuse thickening and late gadolinium enhancement of the pericardium, most prominent along the lateral and inferior walls, with a small pericardial effusion. No myocardial LGE is seen, consistent with acute pericarditis.",
+      "output": "**EXAM:**\nCardiac MRI with Intravenous Contrast\n\n**CLINICAL HISTORY:**\n27-year-old male presents with pleuritic chest pain following a viral illness.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the heart was performed with intravenous contrast.\n\n**CONTRAST:**\nIntravenous contrast administered.\n\n**FINDINGS:**\n\n**Left and Right Ventricles:**\nThe left and right ventricular sizes and systolic functions are normal. The left ventricular ejection fraction is 60%. There is no myocardial late gadolinium enhancement.\n\n**Atria:**\nThe left and right atria are normal in size without thrombus.\n\n**Pericardium:**\nThere is diffuse thickening and late gadolinium enhancement of the pericardium, most prominent along the lateral and inferior walls, with a small pericardial effusion.\n\n**Great Vessels:**\nThe thoracic aorta and pulmonary arteries are normal in caliber.\n\n**Valves:**\nThe cardiac valves are unremarkable.\n\n**Lungs and Pleura:**\nThe visualized lung parenchyma and pleura are unremarkable.\n\n**Bones and Soft Tissues:**\nThe visualized mediastinum and soft tissues are unremarkable.\n\n**IMPRESSION:**\nDiffuse pericardial thickening and late gadolinium enhancement, most prominent along the lateral and inferior walls, with a small pericardial effusion, consistent with acute pericarditis. Normal left and right ventricular sizes, systolic functions, and left ventricular ejection fraction of 60%.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 8,
+      "modality": "X-Ray",
+      "style": {
+        "writingStyle": "declarative",
+        "findingsStructure": "subheaded",
+        "impressionStyle": "bulleted",
+        "pertinentNegativeDepth": "comprehensive",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "mention",
+        "tone": "subspecialist",
+        "measurementFormat": "mm_space",
+        "seriesImageFormat": "words",
+        "locale": "uk"
+      },
+      "dictation": "Left knee X-ray, three views, 62-year-old male with chronic pain. Medial compartment joint space is severely narrowed with subchondral sclerosis. Small suprapatellar joint effusion. Patellofemoral compartment also shows mild osteophytes. Soft tissues are otherwise unremarkable, and there's a small fabella posteriorly. No acute fracture.",
+      "output": "**EXAM:**\nRadiograph of the Left Knee (Three Views)\n\n**CLINICAL HISTORY:**\n62-year-old male presents with chronic left knee pain.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nThree views of the left knee were obtained.\n\n**FINDINGS:**\n**Bones and Joints:**\nMedial compartment joint space is severely narrowed with subchondral sclerosis. Small fabella posterior to the medial femoral condyle. Patellofemoral compartment demonstrates mild osteophytes. No acute fracture, dislocation, or focal osseous lesion. Remaining articular cartilage is preserved.\n\n**Ligaments and Tendons:**\nCruciate and collateral ligaments are intact. Quadriceps and patellar tendons are intact.\n\n**Fluid and Soft Tissues:**\nSmall suprapatellar joint effusion. Remaining soft tissues are otherwise unremarkable.\n\n**IMPRESSION:**\n- Medial compartment osteoarthritis with severe joint space narrowing and subchondral sclerosis.\n\n- Small suprapatellar joint effusion.\n\n- Mild patellofemoral osteophytes.\n\n- Small posterior fabella.\n\n- No acute fracture.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    },
+    {
+      "index": 9,
+      "modality": "CT",
+      "style": {
+        "writingStyle": "narrative",
+        "findingsStructure": "subheaded",
+        "impressionStyle": "paragraphs",
+        "pertinentNegativeDepth": "standard",
+        "recommendations": "inline",
+        "sections": {
+          "recommendations": {
+            "enabled": false,
+            "label": "RECOMMENDATIONS"
+          },
+          "limitations": {
+            "enabled": false,
+            "label": "LIMITATIONS"
+          }
+        },
+        "categorization": "always",
+        "tone": "subspecialist",
+        "measurementFormat": "cm",
+        "seriesImageFormat": "brackets",
+        "locale": "us"
+      },
+      "dictation": "CT temporal bones, 38 year old female with progressive bilateral hearing loss, worse on the right. Small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. Ossicular chain is otherwise intact. Mastoid air cells are well pneumatized.",
+      "output": "**EXAM:**\nCT Temporal Bones\n\n**CLINICAL HISTORY:**\n38-year-old female with progressive bilateral hearing loss, worse on the right.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the temporal bones was performed. Axial, coronal, and sagittal reformats were reviewed.\n\n**FINDINGS:**\n\n**External Auditory Canals and Middle Ear:**\nThe external auditory canals are patent bilaterally without osseous or soft tissue debris. The middle ear cavities are clear bilaterally without soft tissue opacification or osseous erosion. The ossicular chains are intact bilaterally, with the malleus, incus, and stapes in normal anatomical position and normal articulation.\n\n**Inner Ear:**\nThere is a small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. The cochlea, vestibule, and semicircular canals are otherwise normal in morphology bilaterally. The scala vestibuli and scala tympani are patent without fluid or abnormal endolymphatic hydrops.\n\n**Internal Auditory Canals and Facial Nerve Canals:**\nThe internal auditory canals are symmetric and normal in caliber bilaterally, without mass or abnormal widening. The facial nerve canals are intact bilaterally without deviation or osseous erosion.\n\n**Mastoid Air Cells:**\nThe mastoid air cells are well pneumatized bilaterally without abnormal osseous expansion or soft tissue mass.\n\n**Visualized Brain and Skull Base:**\nThe visualized brain parenchyma and skull base are unremarkable, without acute hemorrhage, mass, or osseous lesion.\n\n**IMPRESSION:**\nSmall focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. The ossicular chains are intact bilaterally.",
+      "scores": {
+        "structure": 1.0,
+        "impression_style": 1.0,
+        "findings_layout": 1.0,
+        "declarative_clean": 1.0,
+        "recommendations_sec": 1.0,
+        "plain_summary": 1.0,
+        "measurement_fmt": 1.0,
+        "laterality_keep": 1.0,
+        "number_keep": 1.0,
+        "overall": 1.0
+      }
+    }
+  ],
+  "elapsed_min": 6.09
+}

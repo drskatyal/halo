@@ -1,0 +1,161 @@
+[
+  {
+    "index": 3,
+    "modality": "MRI",
+    "style": {
+      "writingStyle": "declarative",
+      "findingsStructure": "organ-lines",
+      "impressionStyle": "bulleted",
+      "pertinentNegativeDepth": "minimal",
+      "recommendations": "only_dictated",
+      "sections": {
+        "recommendations": {
+          "enabled": false,
+          "label": "RECOMMENDATIONS"
+        },
+        "limitations": {
+          "enabled": false,
+          "label": "LIMITATIONS"
+        }
+      },
+      "categorization": "off",
+      "tone": "plain",
+      "measurementFormat": "mm_no_space",
+      "seriesImageFormat": "words",
+      "locale": "uk"
+    },
+    "dictation": "MRI brain without contrast, 81 year old female, memory loss. Comparison to prior MRI from April 14, 2024. There is mild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischemic disease. Mild generalized cerebral volume loss is stable. No acute infarct or hemorrhage. Impression: mild interval progression of chronic small vessel ischemic disease.",
+    "base_output": "**EXAM:** MRI brain without contrast\n**CLINICAL HISTORY:** 81 year old female, memory loss\n**COMPARISON:** Prior MRI from April 14, 2024\n**TECHNIQUE:** MRI brain without contrast\n**FINDINGS:**\nThe brain shows mild generalized cerebral volume loss, stable compared to prior. There is confluent periventricular and deep white matter T2 FLAIR hyperintensity, consistent with chronic small vessel ischemic disease. There is mild interval progression of these white matter changes compared to the prior study. No acute infarct, hemorrhage, or mass effect is identified. The pituitary gland and basal cisterns are normal. The posterior fossa structures are unremarkable.\nIMPRESSION: - mild interval progression of chronic small vessel ischemic disease.\n- stable generalized cerebral volume loss.\nPATIENT-FRIENDLY SUMMARY: The scan shows age-related changes in the brain's white matter that have slightly worsened since the last scan, along with some general shrinkage of the brain. These findings are consistent with small vessel disease and are not due to a new stroke or bleed.",
+    "base_scores": {
+      "structure": 0.6667,
+      "impression_style": 0.0,
+      "findings_layout": 1.0,
+      "declarative_clean": 0.25,
+      "recommendations_sec": 1.0,
+      "plain_summary": 0.0,
+      "measurement_fmt": 1.0,
+      "laterality_keep": 1.0,
+      "number_keep": 1.0,
+      "overall": 0.6574
+    },
+    "ft_output": "**EXAM:**\nMRI Brain without Intravenous Contrast\n\n**CLINICAL HISTORY:**\n81-year-old female with memory loss.\n\n**COMPARISON:**\nMRI Brain dated April 14, 2024.\n\n**TECHNIQUE:**\nMultiplanar, multisequence MRI of the brain was performed without intravenous contrast.\n\n**FINDINGS:**\nMild interval progression of confluent periventricular and deep white matter T2 FLAIR hyperintensities, consistent with chronic small vessel ischemic disease.\nNo acute infarct or hemorrhage.\n\nStable mild generalized cerebral volume loss.\n\nVentricles and sulci are unremarkable.\n\nPosterior fossa is unremarkable.\n\nVisualised intracranial flow voids are unremarkable.\n\nCalvarium and skull base are unremarkable.\n\nParanasal sinuses and mastoid air cells are clear.\n\nOrbits are unremarkable.\n\n**IMPRESSION:**\n- Mild interval progression of chronic small vessel ischemic disease.\n\n- Stable mild generalized cerebral volume loss.\n\n**PATIENT-FRIENDLY SUMMARY:**\nThe MRI of the brain shows that the mild changes in the white matter, which are related to small blood vessel wear and tear, have progressed slightly since the last scan in April 2024. There is no sign of a new stroke or bleeding in the brain. The mild loss of brain volume is unchanged.",
+    "ft_scores": {
+      "structure": 1.0,
+      "impression_style": 1.0,
+      "findings_layout": 1.0,
+      "declarative_clean": 1.0,
+      "recommendations_sec": 1.0,
+      "plain_summary": 1.0,
+      "measurement_fmt": 1.0,
+      "laterality_keep": 1.0,
+      "number_keep": 1.0,
+      "overall": 1.0
+    }
+  },
+  {
+    "index": 5,
+    "modality": "X-Ray",
+    "style": {
+      "writingStyle": "narrative",
+      "findingsStructure": "subheaded",
+      "impressionStyle": "bulleted",
+      "pertinentNegativeDepth": "minimal",
+      "recommendations": "inline",
+      "sections": {
+        "recommendations": {
+          "enabled": false,
+          "label": "RECOMMENDATIONS"
+        },
+        "limitations": {
+          "enabled": false,
+          "label": "LIMITATIONS"
+        }
+      },
+      "categorization": "mention",
+      "tone": "subspecialist",
+      "measurementFormat": "cm",
+      "seriesImageFormat": "words",
+      "locale": "us"
+    },
+    "dictation": "AP chest 74 year old female for line placement. Right PICC line tip terminates at the cavoatrial junction, no, slightly high in the distal SVC. Lungs are clear.",
+    "base_output": "**EXAM:** AP chest\n\n**CLINICAL HISTORY:** 74 year old female for line placement.\n\n**TECHNIQUE:** AP chest radiograph.\n\n**FINDINGS:**\n**Lungs:** Lung fields are clear with no focal consolidation, effusion, or pneumonitis visualized.\n\n**Heart:** Cardiac silhouette is within normal limits.\n\n**Mediastinum:** Mediastinal contours are unremarkable.\n\n**Diaphragm:** Both hemidiaphragms are visualized and intact.\n\n**Soft tissues:** Subcutaneous tissues unremarkable.\n\n**Bones:** No acute fracture appreciated.\n\n**IMPRESSION:** Right PICC line tip terminates slightly high in the distal SVC. Lungs are clear.",
+    "base_scores": {
+      "structure": 1.0,
+      "impression_style": 0.0,
+      "findings_layout": 0.0,
+      "declarative_clean": 1.0,
+      "recommendations_sec": 1.0,
+      "plain_summary": 1.0,
+      "measurement_fmt": 1.0,
+      "laterality_keep": 1.0,
+      "number_keep": 1.0,
+      "overall": 0.7778
+    },
+    "ft_output": "**EXAM:**\nAP Chest Radiograph\n\n**CLINICAL HISTORY:**\n74-year-old female for line placement.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nAP radiograph of the chest was obtained.\n\n**FINDINGS:**\n**Lungs and Airways:**\nThe lungs are clear.\n\n**Pleura:**\nNo pleural effusion or pneumothorax.\n\n**Cardiomediastinal Silhouette:**\nThe cardiomediastinal silhouette is within normal limits.\n\n**Bones and Soft Tissues:**\nThe visualized osseous structures and soft tissues are unremarkable.\n\n**IMPRESSION:**\n- Right PICC line tip terminates slightly high in the distal SVC, slightly above the cavoatrial junction.\n\n- Clear lungs.",
+    "ft_scores": {
+      "structure": 1.0,
+      "impression_style": 1.0,
+      "findings_layout": 1.0,
+      "declarative_clean": 1.0,
+      "recommendations_sec": 1.0,
+      "plain_summary": 1.0,
+      "measurement_fmt": 1.0,
+      "laterality_keep": 1.0,
+      "number_keep": 1.0,
+      "overall": 1.0
+    }
+  },
+  {
+    "index": 9,
+    "modality": "CT",
+    "style": {
+      "writingStyle": "narrative",
+      "findingsStructure": "subheaded",
+      "impressionStyle": "paragraphs",
+      "pertinentNegativeDepth": "standard",
+      "recommendations": "inline",
+      "sections": {
+        "recommendations": {
+          "enabled": false,
+          "label": "RECOMMENDATIONS"
+        },
+        "limitations": {
+          "enabled": false,
+          "label": "LIMITATIONS"
+        }
+      },
+      "categorization": "always",
+      "tone": "subspecialist",
+      "measurementFormat": "cm",
+      "seriesImageFormat": "brackets",
+      "locale": "us"
+    },
+    "dictation": "CT temporal bones, 38 year old female with progressive bilateral hearing loss, worse on the right. Small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. Ossicular chain is otherwise intact. Mastoid air cells are well pneumatized.",
+    "base_output": "**EXAM:** CT temporal bones\n\n**CLINICAL HISTORY:** 38 year old female with progressive bilateral hearing loss, worse on the right.\n\n**FINDINGS:**\n\n**Lungs:** Not applicable.\n\n**Osseous structures:** Small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. Ossicular chain is otherwise intact.\n\n**Mastoid air cells:** Well pneumatized.\n\n**IMPRESSION:** Fenestral otosclerosis involving both sides with right greater than left. No evidence of middle ear effusion or soft tissue mass. Recommend follow-up audiometry in 6 months to monitor progression of hearing loss.",
+    "base_scores": {
+      "structure": 1.0,
+      "impression_style": 1.0,
+      "findings_layout": 0.0,
+      "declarative_clean": 1.0,
+      "recommendations_sec": 1.0,
+      "plain_summary": 1.0,
+      "measurement_fmt": 1.0,
+      "laterality_keep": 1.0,
+      "number_keep": 1.0,
+      "overall": 0.8889
+    },
+    "ft_output": "**EXAM:**\nCT Temporal Bones\n\n**CLINICAL HISTORY:**\n38-year-old female with progressive bilateral hearing loss, worse on the right.\n\n**COMPARISON:**\nNo relevant prior.\n\n**TECHNIQUE:**\nHelical CT of the temporal bones was performed. Axial, coronal, and sagittal reformats were reviewed.\n\n**FINDINGS:**\n\n**External Auditory Canals and Middle Ear:**\nThe external auditory canals are patent bilaterally without osseous or soft tissue debris. The middle ear cavities are clear bilaterally without soft tissue opacification or osseous erosion. The ossicular chains are intact bilaterally, with the malleus, incus, and stapes in normal anatomical position and normal articulation.\n\n**Inner Ear:**\nThere is a small focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. The cochlea, vestibule, and semicircular canals are otherwise normal in morphology bilaterally. The scala vestibuli and scala tympani are patent without fluid or abnormal endolymphatic hydrops.\n\n**Internal Auditory Canals and Facial Nerve Canals:**\nThe internal auditory canals are symmetric and normal in caliber bilaterally, without mass or abnormal widening. The facial nerve canals are intact bilaterally without deviation or osseous erosion.\n\n**Mastoid Air Cells:**\nThe mastoid air cells are well pneumatized bilaterally without abnormal osseous expansion or soft tissue mass.\n\n**Visualized Brain and Skull Base:**\nThe visualized brain parenchyma and skull base are unremarkable, without acute hemorrhage, mass, or osseous lesion.\n\n**IMPRESSION:**\nSmall focus of lucency at the fissula ante fenestram bilaterally, more pronounced on the right, consistent with fenestral otosclerosis. The ossicular chains are intact bilaterally.",
+    "ft_scores": {
+      "structure": 1.0,
+      "impression_style": 1.0,
+      "findings_layout": 1.0,
+      "declarative_clean": 1.0,
+      "recommendations_sec": 1.0,
+      "plain_summary": 1.0,
+      "measurement_fmt": 1.0,
+      "laterality_keep": 1.0,
+      "number_keep": 1.0,
+      "overall": 1.0
+    }
+  }
+]
