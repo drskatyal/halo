@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "train": 4127,
+    "rlvr_prompts": 280,
+    "test": 400
+  },
+  "unique_images": {
+    "train": 2872,
+    "rlvr_prompts": 263,
+    "test": 327
+  },
+  "image_overlap": {
+    "train_test": 0,
+    "train_rlvr": 0,
+    "rlvr_test": 0
+  },
+  "train_by_source": {
+    "slake": 1400,
+    "rocov2": 2400,
+    "vqa-rad": 327
+  },
+  "train_by_task": {
+    "vqa_radiology": 1727,
+    "vision_dictation_audit": 2400
+  },
+  "train_audit_classes": {
+    "CONSISTENT": 600,
+    "FINDING_CONTRADICTION": 600,
+    "MODALITY_MISMATCH": 600,
+    "LATERALITY_FLIP": 600
+  },
+  "rlvr_by_task": {
+    "vqa_radiology": 120,
+    "vision_dictation_audit": 160
+  },
+  "rlvr_audit_classes": {
+    "CONSISTENT": 40,
+    "MODALITY_MISMATCH": 40,
+    "LATERALITY_FLIP": 40,
+    "FINDING_CONTRADICTION": 40
+  },
+  "test_by_source": {
+    "slake": 120,
+    "rocov2": 160,
+    "vqa-rad": 120
+  },
+  "test_by_task": {
+    "vqa_radiology": 240,
+    "vision_dictation_audit": 160
+  },
+  "test_audit_classes": {
+    "CONSISTENT": 40,
+    "LATERALITY_FLIP": 40,
+    "MODALITY_MISMATCH": 40,
+    "FINDING_CONTRADICTION": 40
+  }
+}

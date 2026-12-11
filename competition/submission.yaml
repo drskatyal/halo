@@ -1,165 +1,83 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
-
 schema: 1
 
-# ------------------------------------------------------------------------------------------------------------
-# 1. What this is                                                                               (every track)
-# ------------------------------------------------------------------------------------------------------------
+track: "ft-gemma"
+partner_tracks:
+  - "modal"
+title: "Multimodal Radiology Vision-vs-Dictation Clinical Audit & VQA on MedGemma-2-26B-A4B (Halo EP=8 VLM LoRA SFT + VLM-SMPO Ablation)"
+description: "Two-stage multimodal post-training of google/medgemma-2-26B-A4B-it (Gemma 4 26B-A4B MoE VLM, 128 routed experts + SigLIP vision tower) with Halo EP=8 on Modal H200s over a 100% public, strictly image-disjoint radiology benchmark (sanyamkatyal/medgemma2-radiology-vision-audit: 4,127 train / 280 rlvr_prompts / 400 test across VQA-RAD, SLAKE, and ROCOv2; 0 RGB SHA-256 image overlap). Stage 1 EP=8 VLM LoRA SFT (lora_r=32 across LLM attention + all 128 routed experts, moe_balancing=none, attn_implementation=sdpa, folded into a standalone 12-shard BF16 Gemma4ForConditionalGeneration checkpoint via merge_expert_lora_on_save=true in 24.82 min on 8x H200) raises Overall Combined Verifier Score from 0.7435 -> 0.8563 (+11.28 pts), Real Radiology VQA from 67.08% -> 74.17% (+7.09 pts; SLAKE 69.17% -> 86.67%, Open VQA 52.50% -> 63.33%), and 4-Class Adversarial Vision-vs-Dictation Clinical Audit from 74.38% -> 96.25% (+21.87 pts; Macro-F1 0.7336 -> 0.9624, +22.88 pts; LATERALITY_FLIP recall 70% -> 95%, FINDING_CONTRADICTION recall 45% -> 97.5%). Stage 2 EP=8 On-Policy Verifier-Guided VLM-SMPO (1,120 rollouts on 280 disjoint prompts -> 68 pairs, 3 epochs / 21 steps in 20.8 min on 8x H200) is published transparently as an ablation (sanyamkatyal/medgemma2-26b-radiology-vision-audit-rlvr): it boosts error-detection sensitivity to 100% FINDING_CONTRADICTION recall, 97.5% LATERALITY_FLIP recall, and 99.69% grounding, while over-flagging CONSISTENT scans (Macro-F1 0.8809), establishing Stage 1 folded BF16 SFT as our optimal primary checkpoint."
+base_commit: "4a6c0a60420262c1da8de11b32277a0d1bc1581b"
 
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
-
-# ------------------------------------------------------------------------------------------------------------
-# 2. How we run it                                                                              (every track)
-# ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "python3 competition/data_gen/eval_gemma_vlm.py --model sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft --eval-data sanyamkatyal/medgemma2-radiology-vision-audit --split test --batch-size 8 --out competition/data_gen/eval_gemma_sft.json"
+  config: "competition/configs/medgemma2-26b-a4b-vision-audit-sft.yaml"
+  gpus: 1
+  hardware: "H200"
+  minutes: 6
 
-# ------------------------------------------------------------------------------------------------------------
-# 3. What you measured                                                                          (every track)
-# ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "Combined Multimodal Radiology Verifier Score (VQA + 4-Class Vision-Dictation Audit)"
+  unit: "score (0-1)"
+  baseline: 0.7435
+  value: 0.8563
+  repeats: 1
+  seed: 42
+  conditions: "400 strictly held-out multimodal radiology examples (0 RGB SHA-256 image overlap with train & rlvr_prompts): 240 Real Radiology VQA (120 VQA-RAD + 120 SLAKE English) + 160 4-Class Adversarial Vision-vs-Dictation Audit (40/class from ROCOv2). Deterministic greedy decoding (do_sample=False, max_new_tokens=320, attn_implementation=sdpa, enable_thinking=False), 100% deterministic verifier (zero LLM-as-a-judge)."
+  points:
+    - {label: "Overall Combined Verifier Score (N=400; Stage 2 SMPO=0.8186)", baseline: 0.7435, value: 0.8563}
+    - {label: "Task A: Real Radiology VQA Overall Accuracy (N=240; SMPO=0.7250)", baseline: 0.6708, value: 0.7417}
+    - {label: "Task A: VQA Exact Match (N=240; SMPO=0.6583)", baseline: 0.5958, value: 0.6792}
+    - {label: "Task A: VQA Closed Accuracy (N=120; SMPO=0.8250)", baseline: 0.8167, value: 0.8500}
+    - {label: "Task A: VQA Open Accuracy (N=120; SMPO=0.6250)", baseline: 0.5250, value: 0.6333}
+    - {label: "Task A: SLAKE Held-Out Accuracy (N=120; SMPO=0.8500)", baseline: 0.6917, value: 0.8667}
+    - {label: "Task A: VQA-RAD Held-Out Accuracy (N=120; SMPO=0.6000)", baseline: 0.6500, value: 0.6167}
+    - {label: "Task B: 4-Class Adversarial Vision-Dictation Audit Accuracy (N=160; SMPO=0.8875)", baseline: 0.7438, value: 0.9625}
+    - {label: "Task B: 4-Class Audit Macro-F1 (N=160; SMPO=0.8809)", baseline: 0.7336, value: 0.9624}
+    - {label: "Task B: CONSISTENT F1 (N=40; SMPO=0.7500)", baseline: 0.8293, value: 0.9487}
+    - {label: "Task B: LATERALITY_FLIP F1 (N=40; R 70%->95%; SMPO=0.9070, R=97.5%)", baseline: 0.7778, value: 0.9620}
+    - {label: "Task B: MODALITY_MISMATCH F1 (N=40; R 97.5%->100%; SMPO=0.9873)", baseline: 0.7647, value: 0.9877}
+    - {label: "Task B: FINDING_CONTRADICTION F1 (N=40; R 45%->97.5%; SMPO=0.8791, R=100%)", baseline: 0.5625, value: 0.9512}
+    - {label: "Task B: Vision-Grounded Corrected Impression Score (SMPO=0.9969)", baseline: 0.9531, value: 0.9906}
 
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
-# ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "https://huggingface.co/sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft"
+  recipe: "competition/configs/medgemma2-26b-a4b-vision-audit-sft.yaml"
+  command: "torchrun --nproc_per_node=8 scripts/training/sft.py competition/configs/medgemma2-26b-a4b-vision-audit-sft.yaml --report_to=none"
+  dataset: "https://huggingface.co/datasets/sanyamkatyal/medgemma2-radiology-vision-audit"
+  dataset_code: "competition/data_gen/build_gemma_dataset.py"
+  generated_with:
+    - "public_datasets: flaviagiammarino/vqa-rad, BoKelvin/SLAKE, eltorio/ROCOv2-radiology"
+  eval_command: "python3 competition/data_gen/eval_gemma_vlm.py --model sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft --eval-data sanyamkatyal/medgemma2-radiology-vision-audit --split test --batch-size 8 --out competition/data_gen/eval_gemma_sft.json"
+  eval_data: "https://huggingface.co/datasets/sanyamkatyal/medgemma2-radiology-vision-audit"
+  post: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 6. Best-use tracks                                                               (anything in partner_tracks)
-# ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal (Stage B Base 1x H200 eval 6.36 min; Stage C 8x H200 EP=8 VLM LoRA SFT 24.82 min + 1x H200 eval 6.20 min; Stage D 1x H200 1,120-rollout sampling 11.76 min + 8x H200 EP=8 VLM-SMPO 20.80 min + 1x H200 eval 8.58 min + CPU-only Hub uploads using halo:hopper-1.3.0; total Modal spend ~$28)"
+  url: "https://huggingface.co/spaces/sanyamkatyal/medgemma2-26b-radiology-vision-audit-writeup"
   video: ""
 
-# ------------------------------------------------------------------------------------------------------------
-# 7. Which submission is judged, and the rest                                                   (every track)
-# ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
+final_review: true
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on:
+  - "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+  - "https://github.com/whitecircle/halo"
+writeup: "https://huggingface.co/spaces/sanyamkatyal/medgemma2-26b-radiology-vision-audit-writeup"
+artifacts:
+  - "competition/data_gen/gemma_dataset_stats.json"
+  - "competition/data_gen/eval_gemma_base.json"
+  - "competition/data_gen/eval_gemma_sft.json"
+  - "competition/data_gen/eval_gemma_smpo.json"
+  - "competition/data_gen/gemma_rollout_stats.json"
+agents:
+  - {name: "Antigravity", model: "Gemini 4 Hydrogen / Neon"}
+notes: "Primary submission checkpoint is Stage 1 folded BF16 EP=8 VLM LoRA SFT (sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft), achieving 0.8563 overall verifier score (+11.28 pts over Base 0.7435), 74.17% Radiology VQA (+7.09 pts), and 96.25% / 0.9624 Macro-F1 4-class Adversarial Vision-vs-Dictation Audit (+22.88 pts Macro-F1). Stage 2 EP=8 VLM-SMPO (sanyamkatyal/medgemma2-26b-radiology-vision-audit-rlvr) is published transparently as a full multimodal preference ablation (0.8186 overall, 0.8809 Macro-F1, 100% FINDING_CONTRADICTION recall, 97.5% LATERALITY_FLIP recall, 0.9969 grounding). Note: Halo's scripts/training/grpo/offline.py explicitly rejects image columns (text-only), so Stage 2 uses Halo's native EP=8 VLM-SMPO trainer (scripts/training/preference/smpo.py) with DataCollatorForVLMSMPO."
+limitations: "Trained on public de-identified research radiology datasets (VQA-RAD, SLAKE, ROCOv2); developer/research model not cleared as a standalone clinical diagnostic device. Strict RGB SHA-256 deduplication across VQA-RAD removed official-train images that overlapped official-test, leaving 327 VQA-RAD train rows vs 1,400 SLAKE train rows, which explains why SLAKE jumped +17.50 pts while VQA-RAD moved from 65.00% -> 61.67%. Stage 2 VLM-SMPO trained on 52 error-skewed on-policy pairs increased error-detection recall to 97.5%-100% at the cost of CONSISTENT recall (92.5% -> 60.0%)."
+extra:
+  model: "google/medgemma-2-26B-A4B-it"
+  ablation_checkpoint: "https://huggingface.co/sanyamkatyal/medgemma2-26b-radiology-vision-audit-rlvr"

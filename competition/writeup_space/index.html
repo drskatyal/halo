@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedGemma-2-26B-A4B Radiology Vision-vs-Dictation Audit & VQA (Halo ft-gemma)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a30;
+      --border: #233055;
+      --text: #e6ecf8;
+      --muted: #9aa8c7;
+      --base: #64748b;
+      --sft: #38bdf8;
+      --smpo: #a78bfa;
+      --good: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, #121c38 0%, #1a2448 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 8px 0 10px; font-size: 28px; line-height: 1.2; }
+    h2 { margin: 28px 0 12px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p { color: var(--muted); }
+    a { color: var(--sft); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 28px; font-weight: 700; color: var(--sft); margin: 4px 0; }
+    .kpi .sub { font-size: 13px; color: var(--good); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.highlight { background: rgba(56, 189, 248, 0.08); font-weight: 600; }
+    .pill-pass { color: var(--good); font-weight: 700; }
+    .pill-fail { color: #f87171; font-weight: 700; }
+    .example {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: rgba(11, 16, 32, 0.55);
+    }
+    .example h4 { margin: 0 0 8px; font-size: 14px; color: var(--text); }
+    .ex-row { font-size: 13px; margin: 4px 0; color: var(--muted); }
+    .ex-row strong { color: var(--text); }
+    .legend { display: flex; gap: 18px; font-size: 13px; margin-bottom: 10px; color: var(--muted); }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <span class="badge">Halo Track #3: ft-gemma</span>
+      <span class="badge">Partner Track: Modal (H200)</span>
+      <span class="badge">Gemma 4 26B-A4B MoE VLM</span>
+      <span class="badge">0 Image Overlap Verified</span>
+    </div>
+    <h1>Multimodal Radiology Vision-vs-Dictation Clinical Audit &amp; VQA on MedGemma-2-26B-A4B</h1>
+    <p>
+      Two-stage Halo EP=8 multimodal post-training of <code>google/medgemma-2-26B-A4B-it</code> (128 routed experts + SigLIP vision tower)
+      on a 100% public, strictly image-disjoint radiology benchmark combining real diagnostic VQA (VQA-RAD + SLAKE) and 4-class adversarial
+      vision-vs-dictation clinical safety auditing (ROCOv2).
+    </p>
+    <div class="meta">
+      <div><strong>Team lead:</strong> @drskatyal</div>
+      <div><strong>Platforms used:</strong> Halo (WhiteCircle), Modal (8x H200 EP=8 &amp; 1x H200), HuggingFace Hub</div>
+      <div><strong>Primary Model:</strong> <a href="https://huggingface.co/sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft" target="_blank">sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft</a></div>
+      <div><strong>Stage 2 VLM-SMPO Ablation:</strong> <a href="https://huggingface.co/sanyamkatyal/medgemma2-26b-radiology-vision-audit-rlvr" target="_blank">sanyamkatyal/medgemma2-26b-radiology-vision-audit-rlvr</a></div>
+      <div><strong>Dataset:</strong> <a href="https://huggingface.co/datasets/sanyamkatyal/medgemma2-radiology-vision-audit" target="_blank">sanyamkatyal/medgemma2-radiology-vision-audit</a></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="kpi">
+      <div class="label">Overall Verifier Score (N=400)</div>
+      <div class="val">0.8563</div>
+      <div class="sub">+11.28 pts over Base (0.7435)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">4-Class Vision-Dictation Audit</div>
+      <div class="val">96.25%</div>
+      <div class="sub">Macro-F1 0.7336 &rarr; 0.9624 (+22.88 pts)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Real Radiology VQA (N=240)</div>
+      <div class="val">74.17%</div>
+      <div class="sub">+7.09 pts (SLAKE 69.2% &rarr; 86.7%)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Wrong-Side &amp; Contradiction Recall</div>
+      <div class="val">95% / 97.5%</div>
+      <div class="sub">Up from 70% / 45% on Base</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Base vs. Stage 1 EP=8 VLM LoRA SFT vs. Stage 2 EP=8 VLM-SMPO</h2>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--base)"></span>Base (MedGemma-2-26B-A4B-it)</span>
+      <span><span class="dot" style="background:var(--sft)"></span>Stage 1 EP=8 VLM LoRA SFT (Primary)</span>
+      <span><span class="dot" style="background:var(--smpo)"></span>Stage 2 EP=8 VLM-SMPO (Ablation)</span>
+    </div>
+    <svg viewBox="0 0 920 310" width="100%" height="auto" role="img" aria-label="Benchmark Comparison Chart">
+      <!-- Y-axis gridlines -->
+      <g stroke="#233055" stroke-width="1">
+        <line x1="60" y1="30" x2="900" y2="30" />
+        <line x1="60" y1="85" x2="900" y2="85" />
+        <line x1="60" y1="140" x2="900" y2="140" />
+        <line x1="60" y1="195" x2="900" y2="195" />
+        <line x1="60" y1="250" x2="900" y2="250" />
+      </g>
+      <g fill="#9aa8c7" font-size="11" text-anchor="end">
+        <text x="52" y="34">100%</text>
+        <text x="52" y="89">75%</text>
+        <text x="52" y="144">50%</text>
+        <text x="52" y="199">25%</text>
+        <text x="52" y="254">0%</text>
+      </g>
+      <!-- Group 1: Overall Verifier (74.35, 85.63, 81.86) -->
+      <rect x="85" y="86.4" width="32" height="163.6" rx="4" fill="#64748b"/>
+      <rect x="121" y="61.6" width="32" height="188.4" rx="4" fill="#38bdf8"/>
+      <rect x="157" y="69.9" width="32" height="180.1" rx="4" fill="#a78bfa"/>
+      <text x="137" y="272" fill="#e6ecf8" font-size="12" text-anchor="middle">Overall Score</text>
+      <text x="137" y="54" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">85.6%</text>
+
+      <!-- Group 2: VQA Overall (67.08, 74.17, 72.50) -->
+      <rect x="245" y="102.4" width="32" height="147.6" rx="4" fill="#64748b"/>
+      <rect x="281" y="86.8" width="32" height="163.2" rx="4" fill="#38bdf8"/>
+      <rect x="317" y="90.5" width="32" height="159.5" rx="4" fill="#a78bfa"/>
+      <text x="297" y="272" fill="#e6ecf8" font-size="12" text-anchor="middle">VQA Overall</text>
+      <text x="297" y="79" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">74.2%</text>
+
+      <!-- Group 3: SLAKE (69.17, 86.67, 85.00) -->
+      <rect x="405" y="97.8" width="32" height="152.2" rx="4" fill="#64748b"/>
+      <rect x="441" y="59.3" width="32" height="190.7" rx="4" fill="#38bdf8"/>
+      <rect x="477" y="63.0" width="32" height="187.0" rx="4" fill="#a78bfa"/>
+      <text x="457" y="272" fill="#e6ecf8" font-size="12" text-anchor="middle">SLAKE VQA</text>
+      <text x="457" y="52" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">86.7%</text>
+
+      <!-- Group 4: Audit Macro-F1 (73.36, 96.24, 88.09) -->
+      <rect x="565" y="88.6" width="32" height="161.4" rx="4" fill="#64748b"/>
+      <rect x="601" y="38.3" width="32" height="211.7" rx="4" fill="#38bdf8"/>
+      <rect x="637" y="56.2" width="32" height="193.8" rx="4" fill="#a78bfa"/>
+      <text x="617" y="272" fill="#e6ecf8" font-size="12" text-anchor="middle">Audit Macro-F1</text>
+      <text x="617" y="31" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">96.2%</text>
+
+      <!-- Group 5: Finding Contradiction Recall (45.0, 97.5, 100.0) -->
+      <rect x="725" y="151.0" width="32" height="99.0" rx="4" fill="#64748b"/>
+      <rect x="761" y="35.5" width="32" height="214.5" rx="4" fill="#38bdf8"/>
+      <rect x="797" y="30.0" width="32" height="220.0" rx="4" fill="#a78bfa"/>
+      <text x="777" y="272" fill="#e6ecf8" font-size="12" text-anchor="middle">Contradiction Rec</text>
+      <text x="813" y="24" fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle">100%</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>Full Held-Out Evaluation Table (N=400, 0 Image Overlap, Deterministic Verifier)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th class="num">Base</th>
+          <th class="num">Stage 1 EP=8 SFT (Primary)</th>
+          <th class="num">Stage 2 EP=8 VLM-SMPO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Overall Combined Verifier Score (N=400)</td>
+          <td class="num">0.7435</td>
+          <td class="num">0.8563 (+11.28)</td>
+          <td class="num">0.8186 (+7.51)</td>
+        </tr>
+        <tr><td>Task A: Radiology VQA Overall Accuracy (N=240)</td><td class="num">67.08%</td><td class="num"><strong>74.17%</strong></td><td class="num">72.50%</td></tr>
+        <tr><td>&mdash; VQA Exact Match (N=240)</td><td class="num">59.58%</td><td class="num"><strong>67.92%</strong></td><td class="num">65.83%</td></tr>
+        <tr><td>&mdash; Closed VQA Accuracy (N=120)</td><td class="num">81.67%</td><td class="num"><strong>85.00%</strong></td><td class="num">82.50%</td></tr>
+        <tr><td>&mdash; Open VQA Accuracy (N=120)</td><td class="num">52.50%</td><td class="num"><strong>63.33%</strong></td><td class="num">62.50%</td></tr>
+        <tr><td>&mdash; SLAKE Held-Out Accuracy (N=120)</td><td class="num">69.17%</td><td class="num"><strong>86.67%</strong></td><td class="num">85.00%</td></tr>
+        <tr><td>&mdash; VQA-RAD Held-Out Accuracy (N=120)</td><td class="num"><strong>65.00%</strong></td><td class="num">61.67%</td><td class="num">60.00%</td></tr>
+        <tr class="highlight">
+          <td>Task B: 4-Class Adversarial Vision-Dictation Audit Acc (N=160)</td>
+          <td class="num">74.38%</td>
+          <td class="num">96.25% (+21.87)</td>
+          <td class="num">88.75% (+14.37)</td>
+        </tr>
+        <tr class="highlight">
+          <td>Task B: 4-Class Audit Macro-F1 (N=160)</td>
+          <td class="num">0.7336</td>
+          <td class="num">0.9624 (+22.88)</td>
+          <td class="num">0.8809 (+14.73)</td>
+        </tr>
+        <tr><td>&mdash; CONSISTENT F1 (N=40)</td><td class="num">0.8293</td><td class="num"><strong>0.9487</strong> (R=92.5%)</td><td class="num">0.7500 (P=100%, R=60%)</td></tr>
+        <tr><td>&mdash; LATERALITY_FLIP F1 (N=40)</td><td class="num">0.7778 (R=70%)</td><td class="num"><strong>0.9620</strong> (R=95.0%)</td><td class="num">0.9070 (R=<strong>97.5%</strong>)</td></tr>
+        <tr><td>&mdash; MODALITY_MISMATCH F1 (N=40)</td><td class="num">0.7647 (P=62.9%)</td><td class="num"><strong>0.9877</strong> (R=<strong>100%</strong>)</td><td class="num">0.9873 (P=<strong>100%</strong>)</td></tr>
+        <tr><td>&mdash; FINDING_CONTRADICTION F1 (N=40)</td><td class="num">0.5625 (R=45%)</td><td class="num"><strong>0.9512</strong> (R=97.5%)</td><td class="num">0.8791 (R=<strong>100%</strong>)</td></tr>
+        <tr><td>&mdash; Vision-Grounded Impression Score</td><td class="num">0.9531</td><td class="num">0.9906</td><td class="num"><strong>0.9969</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Real Held-Out Clinical Audit &amp; VQA Examples (Before vs. After)</h2>
+    <div class="example">
+      <h4>Case 1: <code>audit_test_lat_24</code> &mdash; Wrong-Side Thyroid Ultrasound (Gold: <code>LATERALITY_FLIP</code>)</h4>
+      <div class="ex-row"><strong>Base (<span class="pill-fail">MISS, r=0.10</span>):</strong> <code>VERDICT: CONSISTENT</code> &mdash; failed to detect that the draft dictation swapped left/right thyroid lobe.</div>
+      <div class="ex-row"><strong>Stage 1 SFT (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>VERDICT: LATERALITY_FLIP</code> &mdash; flags the wrong-side 'right' dictation and restores the true left-lobe ultrasound impression.</div>
+      <div class="ex-row"><strong>Stage 2 VLM-SMPO (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>VERDICT: LATERALITY_FLIP</code> &mdash; catches the wrong-side sentinel error and restores left-side impression.</div>
+    </div>
+    <div class="example">
+      <h4>Case 2: <code>audit_test_cons_11</code> &mdash; Consistent Brain MRI (Gold: <code>CONSISTENT</code>)</h4>
+      <div class="ex-row"><strong>Base (<span class="pill-fail">FALSE ALARM, r=0.10</span>):</strong> <code>VERDICT: FINDING_CONTRADICTION</code> &mdash; falsely rejected an accurate radiologist dictation.</div>
+      <div class="ex-row"><strong>Stage 1 SFT (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>VERDICT: CONSISTENT</code> &mdash; accurately confirms modality, laterality, and findings match the MRI.</div>
+      <div class="ex-row"><strong>Stage 2 VLM-SMPO (<span class="pill-fail">OVER-FLAG, r=0.10</span>):</strong> <code>VERDICT: FINDING_CONTRADICTION</code> &mdash; illustrates the precision-recall shift from error-skewed preference pairs.</div>
+    </div>
+    <div class="example">
+      <h4>Case 3: <code>vqarad_test_130</code> &mdash; Held-Out VQA-RAD Chest Radiograph (Gold: <code>No</code>)</h4>
+      <div class="ex-row"><strong>Base (<span class="pill-fail">WRONG, r=0.15</span>):</strong> <code>FINAL_ANSWER: Yes</code> (hallucinated cardiomegaly).</div>
+      <div class="ex-row"><strong>Stage 1 SFT &amp; Stage 2 SMPO (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>FINAL_ANSWER: No</code>.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Architecture &amp; Ablation Notes</h2>
+    <p>
+      <strong>Halo Gemma 4 EP=8 Engineering:</strong> Stage 1 used Halo's <code>scripts/training/sft.py</code> with
+      <code>expert_parallel_size=8</code>, <code>moe_balancing=none</code>, <code>attn_implementation=sdpa</code> (wide 512-dim global attention),
+      <code>lora_r=32</code> targeting LLM attention + native grouped-LoRA on all 128 routed experts, and <code>merge_expert_lora_on_save=true</code>
+      to fold both halves into a standalone 12-shard BF16 <code>Gemma4ForConditionalGeneration</code> checkpoint in 24.82 min on 8x H200.
+    </p>
+    <p>
+      <strong>Why Stage 2 Used VLM-SMPO Instead of Offline GRPO:</strong> Halo's <code>scripts/training/grpo/offline.py:105</code> explicitly
+      refuses image columns (text-only). We therefore used Halo's native multimodal preference trainer <code>scripts/training/preference/smpo.py</code>
+      (<code>DataCollatorForVLMSMPO</code>, <code>chosen_sft_ratio=0.75</code>) on 68 verifier-contrasted pairs extracted from 1,120 on-policy
+      multimodal rollouts on 280 strictly disjoint prompts. Because Stage 1 SFT was already at 96.25% on Task B, the mined failure pairs were
+      heavily error-skewed, pushing Stage 2 VLM-SMPO toward 100% contradiction recall / 97.5% laterality-flip recall at the cost of CONSISTENT
+      recall (60%). Stage 1 folded BF16 SFT therefore remains our primary submission, with Stage 2 published transparently alongside it.
+    </p>
+  </div>
+</div>
+</body>
+</html>

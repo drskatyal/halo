@@ -1,0 +1,468 @@
+{
+  "model": "/mnt/halo/checkpoints/medgemma2-26b-a4b-vision-audit-sft/checkpoint-258",
+  "eval_data": "sanyamkatyal/medgemma2-radiology-vision-audit",
+  "split": "test",
+  "elapsed_min": 6.2,
+  "metrics": {
+    "n_total": 400,
+    "overall_verifier_score": 0.8563,
+    "task_a_vqa": {
+      "n": 240,
+      "overall_accuracy": 0.7417,
+      "exact_match": 0.6792,
+      "closed_n": 120,
+      "closed_accuracy": 0.85,
+      "open_n": 120,
+      "open_accuracy": 0.6333,
+      "open_token_f1": 0.6053,
+      "format_ok": 1.0,
+      "mean_reward": 0.7831,
+      "by_source": {
+        "slake": {
+          "n": 120,
+          "accuracy": 0.8667,
+          "exact_match": 0.8417,
+          "token_f1": 0.8724,
+          "format_ok": 1.0,
+          "mean_reward": 0.8922
+        },
+        "vqa-rad": {
+          "n": 120,
+          "accuracy": 0.6167,
+          "exact_match": 0.5167,
+          "token_f1": 0.5829,
+          "format_ok": 1.0,
+          "mean_reward": 0.6739
+        }
+      }
+    },
+    "task_b_audit": {
+      "n": 160,
+      "accuracy": 0.9625,
+      "macro_f1": 0.9624,
+      "format_ok": 1.0,
+      "grounding_score": 0.9906,
+      "mean_reward": 0.9662,
+      "invalid_verdict_count": 0,
+      "per_class": {
+        "CONSISTENT": {
+          "precision": 0.9737,
+          "recall": 0.925,
+          "f1": 0.9487,
+          "support": 40
+        },
+        "LATERALITY_FLIP": {
+          "precision": 0.9744,
+          "recall": 0.95,
+          "f1": 0.962,
+          "support": 40
+        },
+        "MODALITY_MISMATCH": {
+          "precision": 0.9756,
+          "recall": 1.0,
+          "f1": 0.9877,
+          "support": 40
+        },
+        "FINDING_CONTRADICTION": {
+          "precision": 0.9286,
+          "recall": 0.975,
+          "f1": 0.9512,
+          "support": 40
+        }
+      }
+    }
+  },
+  "sample_generations": [
+    {
+      "id": "slake_test_11970",
+      "source": "slake",
+      "task": "vqa_radiology",
+      "answer_type": "CLOSED",
+      "gold_answer": "Yes",
+      "gold_verdict": "",
+      "response": "REASONING: Inspection of this X-Ray scan of the lung demonstrates visual features consistent with the answer: Yes.\nFINAL_ANSWER: Yes",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "CLOSED",
+        "pred_raw": "Yes",
+        "pred_norm": "yes",
+        "gold_norm": "yes",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "correct": 1.0,
+        "format_ok": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "vqarad_test_222",
+      "source": "vqa-rad",
+      "task": "vqa_radiology",
+      "answer_type": "OPEN",
+      "gold_answer": "diverticulitis",
+      "gold_verdict": "",
+      "response": "REASONING: Careful examination of the provided diagnostic radiology image supports the answer: cecal diverticulosis.\nFINAL_ANSWER: cecal diverticulosis",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "OPEN",
+        "pred_raw": "cecal diverticulosis",
+        "pred_norm": "cecal diverticulosis",
+        "gold_norm": "diverticulitis",
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "correct": 0.0,
+        "format_ok": 1.0,
+        "reward": 0.15
+      }
+    },
+    {
+      "id": "slake_test_12892",
+      "source": "slake",
+      "task": "vqa_radiology",
+      "answer_type": "OPEN",
+      "gold_answer": "Black",
+      "gold_verdict": "",
+      "response": "REASONING: Inspection of this CT scan of the chest_heart demonstrates visual features consistent with the answer: Black.\nFINAL_ANSWER: Black",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "OPEN",
+        "pred_raw": "Black",
+        "pred_norm": "black",
+        "gold_norm": "black",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "correct": 1.0,
+        "format_ok": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "vqarad_test_354",
+      "source": "vqa-rad",
+      "task": "vqa_radiology",
+      "answer_type": "OPEN",
+      "gold_answer": "axial",
+      "gold_verdict": "",
+      "response": "REASONING: Careful examination of the provided diagnostic radiology image supports the answer: axial.\nFINAL_ANSWER: axial",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "OPEN",
+        "pred_raw": "axial",
+        "pred_norm": "axial",
+        "gold_norm": "axial",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "correct": 1.0,
+        "format_ok": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "slake_test_12910",
+      "source": "slake",
+      "task": "vqa_radiology",
+      "answer_type": "CLOSED",
+      "gold_answer": "No",
+      "gold_verdict": "",
+      "response": "REASONING: Inspection of this CT scan of the pelvic cavity demonstrates visual features consistent with the answer: No.\nFINAL_ANSWER: No",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "CLOSED",
+        "pred_raw": "No",
+        "pred_norm": "no",
+        "gold_norm": "no",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "correct": 1.0,
+        "format_ok": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "slake_test_12508",
+      "source": "slake",
+      "task": "vqa_radiology",
+      "answer_type": "OPEN",
+      "gold_answer": "Lower Left Lung",
+      "gold_verdict": "",
+      "response": "REASONING: Inspection of this X-Ray scan of the lung demonstrates visual features consistent with the answer: Left Lung.\nFINAL_ANSWER: Left Lung",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "OPEN",
+        "pred_raw": "Left Lung",
+        "pred_norm": "left lung",
+        "gold_norm": "lower left lung",
+        "exact_match": 0.0,
+        "token_f1": 0.8,
+        "correct": 1.0,
+        "format_ok": 1.0,
+        "reward": 0.8725
+      }
+    },
+    {
+      "id": "slake_test_12104",
+      "source": "slake",
+      "task": "vqa_radiology",
+      "answer_type": "OPEN",
+      "gold_answer": "Right Lung",
+      "gold_verdict": "",
+      "response": "REASONING: Inspection of this CT scan of the abdomen demonstrates visual features consistent with the answer: Liver.\nFINAL_ANSWER: Liver",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "OPEN",
+        "pred_raw": "Liver",
+        "pred_norm": "liver",
+        "gold_norm": "right lung",
+        "exact_match": 0.0,
+        "token_f1": 0.0,
+        "correct": 0.0,
+        "format_ok": 1.0,
+        "reward": 0.15
+      }
+    },
+    {
+      "id": "vqarad_test_130",
+      "source": "vqa-rad",
+      "task": "vqa_radiology",
+      "answer_type": "CLOSED",
+      "gold_answer": "No",
+      "gold_verdict": "",
+      "response": "REASONING: Careful examination of the provided diagnostic radiology image supports the answer: No.\nFINAL_ANSWER: No",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "CLOSED",
+        "pred_raw": "No",
+        "pred_norm": "no",
+        "gold_norm": "no",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "correct": 1.0,
+        "format_ok": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "vqarad_test_25",
+      "source": "vqa-rad",
+      "task": "vqa_radiology",
+      "answer_type": "OPEN",
+      "gold_answer": "ct with contrast",
+      "gold_verdict": "",
+      "response": "REASONING: Careful examination of the provided diagnostic radiology image supports the answer: ct abdomen.\nFINAL_ANSWER: ct abdomen",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "OPEN",
+        "pred_raw": "ct abdomen",
+        "pred_norm": "ct abdomen",
+        "gold_norm": "ct with contrast",
+        "exact_match": 0.0,
+        "token_f1": 0.4,
+        "correct": 0.0,
+        "format_ok": 1.0,
+        "reward": 0.49
+      }
+    },
+    {
+      "id": "vqarad_test_407",
+      "source": "vqa-rad",
+      "task": "vqa_radiology",
+      "answer_type": "CLOSED",
+      "gold_answer": "Yes",
+      "gold_verdict": "",
+      "response": "REASONING: Careful examination of the provided diagnostic radiology image supports the answer: Yes.\nFINAL_ANSWER: Yes",
+      "score": {
+        "task": "vqa_radiology",
+        "answer_type": "CLOSED",
+        "pred_raw": "Yes",
+        "pred_norm": "yes",
+        "gold_norm": "yes",
+        "exact_match": 1.0,
+        "token_f1": 1.0,
+        "correct": 1.0,
+        "format_ok": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_cons_6",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "CONSISTENT",
+      "gold_verdict": "CONSISTENT",
+      "response": "VERDICT: CONSISTENT\nAUDIT_RATIONALE: The imaging modality, anatomical laterality, and primary diagnostic findings in the draft dictation accurately match the visual evidence on the scan.\nCORRECTED_IMPRESSION: Transesophageal echocardiogram with a mid-position view displaying a vegetation (white arrows) on the mitral annulus with extension to the anterior and posterior mitral leaflets and perforation of the anterior mitral leaflet (red arrow)",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "CONSISTENT",
+        "gold_verdict": "CONSISTENT",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_lat_12",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "LATERALITY_FLIP",
+      "gold_verdict": "LATERALITY_FLIP",
+      "response": "VERDICT: LATERALITY_FLIP\nAUDIT_RATIONALE: The draft dictation states 'right' side, which directly contradicts the scan; visual inspection confirms the finding is on the left side.\nCORRECTED_IMPRESSION: Transthoracic echocardiogram showing a giant mass (white arrow) in the left atrium obstructing the mitral valve (yellow arrow) that is suggestive of myxoma",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "LATERALITY_FLIP",
+        "gold_verdict": "LATERALITY_FLIP",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_lat_24",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "LATERALITY_FLIP",
+      "gold_verdict": "LATERALITY_FLIP",
+      "response": "VERDICT: LATERALITY_FLIP\nAUDIT_RATIONALE: The draft dictation states 'right' side, which directly contradicts the scan; visual inspection confirms the finding is on the left side.\nCORRECTED_IMPRESSION: Ultrasound image of the left thyroid area during US-FNABAn ultrasound examination during US-FNAB revealed a hypoechoic cystic lesion (red arrow) in the left thyroid. The margins were smooth and well-defined. A few echogenic granules were observed in the capsule. An FNAB was then performed with two needle passes of a 21-gauge needle. A hypoechoic solid lesion (white star).",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "LATERALITY_FLIP",
+        "gold_verdict": "LATERALITY_FLIP",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_lat_4",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "LATERALITY_FLIP",
+      "gold_verdict": "LATERALITY_FLIP",
+      "response": "VERDICT: LATERALITY_FLIP\nAUDIT_RATIONALE: The draft dictation states 'left' side, which directly contradicts the scan; visual inspection confirms the finding is on the right side.\nCORRECTED_IMPRESSION: CT pulmonary angiogram showing large pockets of gas within the right breast parenchyma (blue arrows) with edema of the overlying skin. CT: computed tomography",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "LATERALITY_FLIP",
+        "gold_verdict": "LATERALITY_FLIP",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_lat_19",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "LATERALITY_FLIP",
+      "gold_verdict": "LATERALITY_FLIP",
+      "response": "VERDICT: LATERALITY_FLIP\nAUDIT_RATIONALE: The draft dictation states 'right' side, which directly contradicts the scan; visual inspection confirms the finding is on the left side.\nCORRECTED_IMPRESSION: Transverse view of the ultrasound-guided fine needle aspiration of the left thyroid lobe. The arrows are pointing to the fine needle.",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "LATERALITY_FLIP",
+        "gold_verdict": "LATERALITY_FLIP",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_mod_21",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "MODALITY_MISMATCH",
+      "gold_verdict": "MODALITY_MISMATCH",
+      "response": "VERDICT: MODALITY_MISMATCH\nAUDIT_RATIONALE: The draft dictation describes a X-Ray study, which contradicts the image; the scan is clearly a CT examination.\nCORRECTED_IMPRESSION: Reconstructed micro-CT image for measuring the distance between the incisive canal and the apex of the mesial root of the first molar (red arrow).",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "MODALITY_MISMATCH",
+        "gold_verdict": "MODALITY_MISMATCH",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_cons_32",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "CONSISTENT",
+      "gold_verdict": "CONSISTENT",
+      "response": "VERDICT: CONSISTENT\nAUDIT_RATIONALE: The imaging modality, anatomical laterality, and primary diagnostic findings in the draft dictation accurately match the visual evidence on the scan.\nCORRECTED_IMPRESSION: CT Chest before starting chemotherapy showed bilateral parenchymal metastatic nodules(red arrow)",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "CONSISTENT",
+        "gold_verdict": "CONSISTENT",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_cons_11",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "CONSISTENT",
+      "gold_verdict": "CONSISTENT",
+      "response": "VERDICT: CONSISTENT\nAUDIT_RATIONALE: The imaging modality, anatomical laterality, and primary diagnostic findings in the draft dictation accurately match the visual evidence on the scan.\nCORRECTED_IMPRESSION: MRI with contrast (no significant findings)",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "CONSISTENT",
+        "gold_verdict": "CONSISTENT",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_lat_3",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "LATERALITY_FLIP",
+      "gold_verdict": "LATERALITY_FLIP",
+      "response": "VERDICT: LATERALITY_FLIP\nAUDIT_RATIONALE: The draft dictation states 'right' side, which directly contradicts the scan; visual inspection confirms the finding is on the left side.\nCORRECTED_IMPRESSION: Left lateral thoracic radiograph showing sternal and tracheobronchial lymphadenomegaly",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "LATERALITY_FLIP",
+        "gold_verdict": "LATERALITY_FLIP",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    },
+    {
+      "id": "audit_test_cons_4",
+      "source": "rocov2",
+      "task": "vision_dictation_audit",
+      "answer_type": "AUDIT_4CLASS",
+      "gold_answer": "CONSISTENT",
+      "gold_verdict": "CONSISTENT",
+      "response": "VERDICT: CONSISTENT\nAUDIT_RATIONALE: The imaging modality, anatomical laterality, and primary diagnostic findings in the draft dictation accurately match the visual evidence on the scan.\nCORRECTED_IMPRESSION: A 39-year-old patient. Coronal T2-weighted HASTE sequence showing retroplacental areas of low-intensity signal halo loss (arrows), together with myometrial thinning.",
+      "score": {
+        "task": "vision_dictation_audit",
+        "pred_verdict": "CONSISTENT",
+        "gold_verdict": "CONSISTENT",
+        "verdict_correct": 1.0,
+        "format_ok": 1.0,
+        "grounding_score": 1.0,
+        "reward": 1.0
+      }
+    }
+  ],
+  "wall_min": 6.48
+}

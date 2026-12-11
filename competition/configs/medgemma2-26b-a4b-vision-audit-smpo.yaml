@@ -1,0 +1,58 @@
+# Stage 2: MedGemma-2-26B-A4B-it — On-Policy Verifier-Guided EP=8 VLM-SMPO
+# Note: Halo's Offline GRPO (scripts/training/grpo/offline.py) explicitly refuses image columns
+# (text-only). Halo's native multimodal preference/RLVR trainer is VLM-SMPO (DataCollatorForVLMSMPO),
+# which keeps live radiology images through the SigLIP vision tower and pairs a scheduled margin
+# objective with a built-in SFT anchor (chosen_sft_ratio: 0.75) to prevent distribution collapse.
+# Launch: torchrun --nproc_per_node=8 scripts/training/preference/smpo.py competition/configs/medgemma2-26b-a4b-vision-audit-smpo.yaml
+
+# --- Model (Folded BF16 Stage 1 SFT checkpoint) ---
+model_name_or_path: /mnt/halo/checkpoints/medgemma2-26b-a4b-vision-audit-sft
+moe_balancing: none
+attn_implementation: sdpa
+
+# --- Parallelism ---
+expert_parallel_size: 8
+
+# --- Dataset (On-policy verifier-selected VLM preference pairs; 'images' column auto-detected) ---
+dataset: /mnt/halo/data/medgemma2_vlm_smpo_pairs
+
+# --- SMPO Hyperparameters ---
+beta: 1.0
+initial_margin: 0.2
+target_margin: 0.4
+chosen_sft_ratio: 0.75
+loss_type: smooth_lower_bound
+
+# --- Sequence Lengths ---
+max_length: 4096
+max_prompt_length: 2048
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1        # 8 GPUs * 1 * 1 = 8 global batch size (~6 steps/epoch * 3 epochs = 18 steps)
+num_train_epochs: 3.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true                 # Required under EP
+learning_rate: 3.0e-06
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 3
+max_grad_norm: 1.0
+
+# --- Full FT under EP=8 (~62 GiB/GPU on 141 GiB H200s per agent-docs/models/gemma4.md) ---
+use_peft: false
+
+# --- Checkpointing & Eval ---
+output_dir: /mnt/halo/checkpoints/medgemma2-26b-a4b-vision-audit-smpo
+save_strategy: epoch
+eval_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+
+# --- Logging & DataLoader ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2

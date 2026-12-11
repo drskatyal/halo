@@ -1,0 +1,23 @@
+{
+  "model": "/mnt/halo/checkpoints/medgemma2-26b-a4b-vision-audit-sft/checkpoint-258",
+  "dataset": "sanyamkatyal/medgemma2-radiology-vision-audit",
+  "split": "rlvr_prompts",
+  "num_prompts": 280,
+  "k": 4,
+  "total_rollouts": 1120,
+  "mean_reward": 0.8517,
+  "std_reward": 0.3156,
+  "non_degenerate_on_policy_groups": 36,
+  "pure_on_policy_pairs": 36,
+  "hard_failure_gold_pairs": 32,
+  "total_pairs": 68,
+  "train_pairs": 52,
+  "test_pairs": 16,
+  "pairs_by_task": {
+    "vqa_radiology": 46,
+    "vision_dictation_audit": 22
+  },
+  "elapsed_min": 11.76,
+  "out_dir": "/mnt/halo/data/medgemma2_vlm_smpo_pairs",
+  "wall_min": 12.05
+}
