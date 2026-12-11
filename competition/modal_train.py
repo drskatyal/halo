@@ -266,6 +266,145 @@ def generate_examples(
     return results
 
 
+@app.function(
+    image=image,
+    gpu="H200",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=4 * 3600,
+)
+def run_stage2_and_medqa(
+    dataset_id: str = "sanyamkatyal/geminireporter-smart-generate-15k",
+    hub_model_id: str = "sanyamkatyal/inkling2-mini-geminireporter-s2",
+) -> dict:
+    """Stage 2: Rejection-sampled hard-case refinement (100%-verified layout + measurement rows) + 3-seed eval + MedQA check."""
+    import json
+    import os
+    import shutil
+    import subprocess
+    import sys
+    from datasets import Dataset, load_dataset
+
+    sys.path.insert(0, "/workspace/competition/data_gen")
+    from eval_smart_generate import score_report
+
+    for subdir in ("hf", "hf/datasets", "tmp", "checkpoints", "evals", "stage2_data"):
+        (Path("/mnt/halo") / subdir).mkdir(parents=True, exist_ok=True)
+
+    # 1. Run 50-question MedQA general-capability regression check on Epoch 2 first (~5 mins)
+    out_medqa = "/mnt/halo/evals/eval_medqa.json"
+    subprocess.run(
+        [
+            "python3",
+            "/workspace/competition/data_gen/eval_medqa.py",
+            "--adapter",
+            "sanyamkatyal/inkling2-mini-geminireporter-e2",
+            "--n",
+            "50",
+            "--out",
+            out_medqa,
+        ],
+        check=True,
+    )
+    volume.commit()
+
+    # 2. Reuse or build Stage 2 hard-case curated dataset from TRAIN split only
+    s2_ds_repo = "sanyamkatyal/geminireporter-smart-generate-s2-hard"
+    try:
+        load_dataset(s2_ds_repo, split="train")
+        print(f"Reusing existing Stage 2 hard dataset: {s2_ds_repo}", flush=True)
+    except Exception:
+        ds_train = load_dataset(dataset_id, split="train")
+        hard_rows = []
+        for r in ds_train:
+            st = json.loads(r["style_json"])
+            fs = st.get("findingsStructure", "")
+            user_txt = r["messages"][1]["content"]
+            dictation = user_txt.split("USER INPUT (findings & history):\n")[-1]
+            ans = r["messages"][2]["content"]
+            sc = score_report(dictation, st, ans)
+            if sc.get("findings_layout", 0) == 1.0 and sc.get("number_keep", 0) >= 0.95 and sc.get("laterality_keep", 0) == 1.0 and sc.get("impression_style", 0) == 1.0:
+                if fs in ("subheaded", "hybrid", "organ-lines") or len(hard_rows) < 2500:
+                    hard_rows.append(r)
+            if len(hard_rows) >= 3000:
+                break
+        Dataset.from_list(hard_rows).push_to_hub(s2_ds_repo, private=False)
+        print(f"Pushed {len(hard_rows)} 100%-verified Stage 2 hard rows -> {s2_ds_repo}", flush=True)
+
+    # 3. Resume from Epoch 2 checkpoint intact (keeping trainer_state.json) for 1 focused epoch on Stage 2 hard-case set
+    e2_root = Path("/mnt/halo/checkpoints/inkling2-mini-smart-generate-e2")
+    ckpts = sorted([p for p in e2_root.glob("checkpoint-*") if p.is_dir()], key=lambda p: int(p.name.split("-")[-1]))
+    src_ckpt = ckpts[-1]
+    s2_dir = Path("/mnt/halo/checkpoints/inkling2-mini-smart-generate-s2b")
+    s2_resume = s2_dir / src_ckpt.name
+    if not s2_resume.exists():
+        s2_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(src_ckpt, s2_resume)
+        # Keep trainer_state.json intact; only reset epoch=0 and global_step=0 so Trainer runs 1 fresh epoch at lr=2e-5
+        ts_path = s2_resume / "trainer_state.json"
+        if ts_path.exists():
+            ts = json.loads(ts_path.read_text(encoding="utf-8"))
+            ts["epoch"] = 0.0
+            ts["global_step"] = 0
+            ts_path.write_text(json.dumps(ts, indent=2), encoding="utf-8")
+        sched = s2_resume / "scheduler.pt"
+        if sched.exists():
+            sched.unlink()
+
+    # Write Stage 2 config pointing to the hard-case dataset
+    s2_cfg = Path("/mnt/halo/stage2_data/s2_config.yaml")
+    base_cfg_txt = Path("/workspace/competition/configs/inkling2-mini-smart-generate.yaml").read_text(encoding="utf-8")
+    s2_cfg_txt = base_cfg_txt.replace(
+        "sanyamkatyal/geminireporter-smart-generate-15k@train",
+        f"{s2_ds_repo}@train",
+    ).replace("learning_rate: 1.0e-04", "learning_rate: 2.0e-05")
+    s2_cfg.write_text(s2_cfg_txt, encoding="utf-8")
+
+    os.chdir("/workspace")
+    sft_cmd = [
+        "python3",
+        "scripts/training/sft.py",
+        str(s2_cfg),
+        f"--resume_from_checkpoint={s2_resume}",
+        "--num_train_epochs=1.0",
+        f"--output_dir={s2_dir}",
+        "--report_to=none",
+        "--push_to_hub=true",
+        f"--hub_model_id={hub_model_id}",
+    ]
+    res = subprocess.run(sft_cmd, check=False)
+    volume.commit()
+    if res.returncode != 0:
+        raise SystemExit(res.returncode)
+
+    # 4. 3-seed eval on Stage 2 checkpoint
+    out_s2 = "/mnt/halo/evals/eval_ft_s2.json"
+    subprocess.run(
+        [
+            "python3",
+            "/workspace/competition/data_gen/eval_smart_generate.py",
+            "--model",
+            hub_model_id,
+            "--eval-data",
+            dataset_id,
+            "--max-samples",
+            "30",
+            "--seeds",
+            "42",
+            "43",
+            "44",
+            "--out",
+            out_s2,
+        ],
+        check=True,
+    )
+    volume.commit()
+    return {
+        "stage2_eval": json.loads(Path(out_s2).read_text(encoding="utf-8")),
+        "medqa": json.loads(Path(out_medqa).read_text(encoding="utf-8")),
+    }
+
+
 @app.local_entrypoint()
 def main(
     action: str = "train",

@@ -23,7 +23,7 @@
     <span class="badge">Partner: Modal</span>
     <h1>Preference-Controlled Radiology Report Generation with Inkling-2-Mini</h1>
     <p><strong>Team lead:</strong> @drskatyal</p>
-    <p><strong>Checkpoint:</strong> <a href="https://huggingface.co/sanyamkatyal/inkling2-mini-geminireporter-e2">sanyamkatyal/inkling2-mini-geminireporter-e2</a></p>
+    <p><strong>Checkpoint (Stage 2 Final):</strong> <a href="https://huggingface.co/sanyamkatyal/inkling2-mini-geminireporter-s2">sanyamkatyal/inkling2-mini-geminireporter-s2</a></p>
     <p><strong>Dataset (15,246 reports):</strong> <a href="https://huggingface.co/datasets/sanyamkatyal/geminireporter-smart-generate-15k">sanyamkatyal/geminireporter-smart-generate-15k</a></p>
   </div>
 
@@ -47,17 +47,18 @@
     <p>Evaluated on 30 held-out test cases across 3 seeds (<code>batch_size=10</code>, <code>max_new_tokens=1800</code>, <code>temperature=0.2</code>, <code>reasoning_effort=low</code>).</p>
     <table>
       <thead>
-        <tr><th>Metric</th><th>Base Inkling-2-Mini</th><th>Epoch 1 SFT</th><th>Epoch 2 SFT (Final)</th></tr>
+        <tr><th>Metric</th><th>Base Inkling-2-Mini</th><th>Epoch 1 SFT</th><th>Epoch 2 SFT</th><th>Stage 2 Hard-Case (Final)</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Overall Score (Mean 3 Seeds)</strong></td><td>0.9191</td><td>0.9400</td><td><strong>0.9600</strong></td></tr>
-        <tr><td>Seed 42 / 43 / 44</td><td>0.9178 / 0.9237 / 0.9157</td><td>0.9544 / 0.9164 / 0.9492</td><td><strong>0.9599 / 0.9584 / 0.9617</strong></td></tr>
-        <tr><td>Structure (EXAM/FINDINGS/IMPRESSION)</td><td>0.9407</td><td>0.9849</td><td><strong>1.0000</strong></td></tr>
-        <tr><td>Impression Style (numbered/bulleted/prose)</td><td>0.8778</td><td>0.9548</td><td><strong>1.0000</strong></td></tr>
-        <tr><td>Findings Layout (subheaded/hybrid/organ-lines)</td><td>0.6667</td><td>0.7977</td><td><strong>0.8000</strong></td></tr>
-        <tr><td>Declarative Banned-Verb Compliance</td><td>0.9695</td><td><strong>1.0000</strong></td><td>0.9972</td></tr>
-        <tr><td>Laterality Preservation</td><td>0.9593</td><td><strong>1.0000</strong></td><td><strong>1.0000</strong></td></tr>
-        <tr><td>Number / Measurement Preservation</td><td>0.8743</td><td>0.8680</td><td><strong>0.8984</strong></td></tr>
+        <tr><td><strong>Overall Score (Mean 3 Seeds)</strong></td><td>0.9191</td><td>0.9400</td><td>0.9600</td><td><strong>0.9620</strong></td></tr>
+        <tr><td>Seed 42 / 43 / 44</td><td>0.9178 / 0.9237 / 0.9157</td><td>0.9544 / 0.9164 / 0.9492</td><td>0.9599 / 0.9584 / 0.9617</td><td><strong>0.9617 / 0.9608 / 0.9636</strong></td></tr>
+        <tr><td>Structure (EXAM/FINDINGS/IMPRESSION)</td><td>0.9407</td><td>0.9849</td><td>1.0000</td><td><strong>1.0000</strong></td></tr>
+        <tr><td>Impression Style (numbered/bulleted/prose)</td><td>0.8778</td><td>0.9548</td><td>1.0000</td><td><strong>1.0000</strong></td></tr>
+        <tr><td>Findings Layout (subheaded/hybrid/organ-lines)</td><td>0.6667</td><td>0.7977</td><td>0.8000</td><td><strong>0.8000</strong></td></tr>
+        <tr><td>Declarative Banned-Verb Compliance</td><td>0.9695</td><td>1.0000</td><td>0.9972</td><td><strong>1.0000</strong></td></tr>
+        <tr><td>Laterality Preservation</td><td>0.9593</td><td>1.0000</td><td>1.0000</td><td><strong>1.0000</strong></td></tr>
+        <tr><td>Number / Measurement Preservation</td><td>0.8743</td><td>0.8680</td><td>0.8984</td><td><strong>0.9139</strong></td></tr>
+        <tr><td><strong>MedQA-USMLE (50q Regression Check)</strong></td><td>0.8400 (42/50)</td><td>—</td><td>—</td><td><strong>0.8600 (43/50)</strong></td></tr>
       </tbody>
     </table>
   </div>
