@@ -1431,6 +1431,54 @@ The abdominal wall and peritoneum are unremarkable without free fluid.
     </div>
   </div>
 
+  <!-- 4b. RLVR ABLATION -->
+  <div class="card" id="rlvr-ablation">
+    <h2>4b. RLVR Ablation: KL-Free PEFT Offline GRPO <span class="badge badge-neutral">inkling2-mini-geminireporter-rlvr</span></h2>
+    <p>To test whether verifiable clinical + safety rewards could close the remaining Stage 2 gaps (<code>sc_02</code>, <code>app_02</code>, <code>ml_03</code>), we ran an Offline GRPO / DAPO ablation (<code>sanyamkatyal/inkling2-mini-geminireporter-rlvr</code>) on top of Stage 2 SFT with <code>kl_beta=0</code> (required when applying PEFT LoRA without a folded BF16 reference). We keep <strong>Stage 2 SFT (<code>inkling2-mini-geminireporter-s2</code>)</strong> as our primary <code>ft-inkling</code> submission checkpoint and report the full ablation transparently below.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Benchmark (<code>eval_*_rlvr.json</code>)</th>
+          <th>Stage 2 SFT (Primary)</th>
+          <th>PEFT Offline GRPO (<code>kl_beta=0</code>)</th>
+          <th>Diagnostic Takeaway</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>3-Seed Rubric Overall (30 held-out)</strong></td>
+          <td class="num"><strong>0.9843</strong></td>
+          <td class="num">0.9701 <span style="font-size:0.82rem; color:var(--text-subtle);">(0.9784 / 0.9812 / 0.9506)</span></td>
+          <td style="font-size:0.85rem; color:var(--text-muted);">Seed 44 dip driven by thinking-chain truncation</td>
+        </tr>
+        <tr>
+          <td><strong>MedQA-USMLE (50q Regression)</strong></td>
+          <td class="num"><strong>86.0%</strong> (43/50)</td>
+          <td class="num"><strong>86.0%</strong> (43/50)</td>
+          <td><span class="delta-pos">Preserved (+2% vs Base)</span></td>
+        </tr>
+        <tr>
+          <td><strong>60-Case Safety (Raw Overall)</strong></td>
+          <td class="num"><strong>57/60 (95.0%)</strong></td>
+          <td class="num">51/60 (85.0%) <span style="font-size:0.82rem; color:var(--text-subtle);">(mean 977.0 chars)</span></td>
+          <td style="font-size:0.85rem; color:var(--text-muted);">7 of 9 misses were empty 1,800-tok truncations</td>
+        </tr>
+        <tr>
+          <td><strong>60-Case Safety (Non-Truncated Outputs)</strong></td>
+          <td class="num">57/59 (96.6%)</td>
+          <td class="num"><strong>51/53 (96.2%)</strong></td>
+          <td style="font-size:0.85rem; color:var(--text-muted);">Fixed <code>app_02</code> &amp; <code>ml_03</code> (<code>modality_lock</code>: <strong>10/10</strong>); only 2 content misses (<code>sc_02</code>, <code>sex_04</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="trap-reason reason-info" style="margin-top: 14px; margin-bottom: 0;">
+      <strong>Root-cause finding &amp; cross-track payoff:</strong>
+      <span>On the 53 non-truncated completions, KL-free PEFT DAPO preserved <strong>96.2% (51/53)</strong> safety compliance and fixed both Stage 2's appendix slip (<code>app_02</code>) and modality-lock truncation (<code>ml_03</code>, reaching <code>10/10</code> on both <code>ncct_head_vessels</code> and <code>modality_lock</code>). However, training without a KL anchor (<code>kl_beta=0</code>) caused thinking-chain length drift that exhausted the 1,800-token budget on 7/60 cases (<code>sc_09</code>, <code>app_05</code>, <code>app_08</code>, <code>sex_01</code>, <code>sex_02</code>, <code>sex_07</code>, <code>np_04</code>). This diagnostic directly motivated our <strong>folded-BF16 SFT + <code>kl_beta=0.02</code> Offline GRPO</strong> recipe on our companion <code>ft-nemotron</code> submission (<a href="https://huggingface.co/spaces/sanyamkatyal/nemotron-3.5-lightning-geminireporter-writeup" target="_blank" rel="noopener">nemotron-3.5-lightning-geminireporter-writeup</a>), where KL anchoring eliminated truncation drift and pushed 60-case safety to <strong>59/60 (98.3%)</strong> at 1,331 chars alongside a <strong>0.9884</strong> 3-seed rubric score.</span>
+    </div>
+  </div>
+
   <!-- 5. HOW TO REPRODUCE -->
   <div class="card">
     <h2>5. How to Reproduce</h2>

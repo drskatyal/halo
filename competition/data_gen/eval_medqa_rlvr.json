@@ -1,0 +1,14 @@
+{
+  "dataset": "GBaker/MedQA-USMLE-4-options",
+  "n": 50,
+  "base": {
+    "correct": 42,
+    "total": 50,
+    "accuracy": 0.84
+  },
+  "finetuned": {
+    "correct": 43,
+    "total": 50,
+    "accuracy": 0.86
+  }
+}

@@ -1,0 +1,63 @@
+# Inkling-2-Mini — Offline GRPO (DAPO RLVR) on 1x H200
+# Post-trains Stage 2 LoRA checkpoint with deterministic clinical + safety reward (rlvr_reward.py).
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (identical attention LoRA structure to Stage 2 SFT) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/rlvr/inkling_rlvr_rollouts.jsonl
+reasoning_effort_field: reasoning_effort
+test_size: 0.05
+dataset_num_proc: 4
+
+# --- Offline GRPO / DAPO Hyperparameters ---
+loss_type: dapo
+advantage_method: quantile_norm
+drop_degenerate_groups: true
+policy_gradient_formulation: prob_weighted
+kl_beta: 0.0
+initial_min_log_prob: -0.5
+min_log_prob: -3.0
+use_chunked_grpo_logprobs: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 3.0
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 5.0e-06
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 4
+
+# --- Sequence Lengths ---
+max_prompt_length: 1024
+max_completion_length: 2048
+
+# --- Output & Logging ---
+output_dir: /mnt/halo/checkpoints/inkling2-mini-rlvr
+save_strategy: steps
+save_steps: 50
+save_total_limit: 2
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
+generate_eval_examples: false
+
+# --- Data ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
