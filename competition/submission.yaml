@@ -55,7 +55,7 @@ finetune:
     - "public_datasets: flaviagiammarino/vqa-rad, BoKelvin/SLAKE, eltorio/ROCOv2-radiology"
   eval_command: "python3 competition/data_gen/eval_gemma_vlm.py --model sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft --eval-data sanyamkatyal/medgemma2-radiology-vision-audit --split test --batch-size 8 --out competition/data_gen/eval_gemma_sft.json"
   eval_data: "https://huggingface.co/datasets/sanyamkatyal/medgemma2-radiology-vision-audit"
-  post: ""
+  post: "https://x.com/SanyamKatyal92/status/2131789994163597712"
 
 partner:
   used: "Modal (Stage B Base 1x H200 eval 6.36 min; Stage C 8x H200 EP=8 VLM LoRA SFT 24.82 min + 1x H200 eval 6.20 min; Stage D 1x H200 1,120-rollout sampling 11.76 min + 8x H200 EP=8 VLM-SMPO 20.80 min + 1x H200 eval 8.58 min + CPU-only Hub uploads using halo:hopper-1.3.0; total Modal spend ~$28)"
