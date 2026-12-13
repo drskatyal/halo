@@ -170,7 +170,7 @@
     <span class="pill">White Circle Halo Competition &bull; Track: ft-nemotron &bull; Partner: Modal</span>
     <h1>Two-Stage SFT + Offline GRPO (DAPO) Radiology Report Generation on Nemotron-3.5-Lightning</h1>
     <p class="sub">Post-training <code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code> (31.6B total / 3B active hybrid Mamba-2 + MoE) with Halo EP=8 LoRA SFT (20.9 min) followed by Halo EP=8 Offline GRPO / DAPO with folded-BF16 SFT KL anchoring (<code>kl_beta=0.02</code>, 5.4 min) on Modal 8&times; H200.</p>
-    <p class="sub"><strong>Team lead: @drskatyal</strong></p>
+    <p class="sub"><strong>Team lead: @drskatyal</strong> &bull; Dr. Sanyam Katyal (MD Radiologist &amp; Founder, FlowRad AI)</p>
     <div class="links">
       <a href="https://huggingface.co/sanyamkatyal/nemotron-3.5-lightning-geminireporter-rlvr" target="_blank">Primary RLVR Checkpoint (Folded 59 GiB BF16)</a>
       <a href="https://huggingface.co/sanyamkatyal/nemotron-3.5-lightning-geminireporter" target="_blank">Stage 1 SFT Checkpoint</a>
@@ -201,6 +201,11 @@
       <div class="k-sub">SFT 20.9m + RLVR 5.4m on 8&times; H200 + 1&times; H200 evals</div>
     </div>
   </div>
+
+  <section>
+    <h2>0. From the Reading Room: Clinical Motivation</h2>
+    <p>As a practicing radiologist (MD Radiology) building <strong>FlowRad AI</strong>, I dictate and sign off dozens of CT, MRI, ultrasound, and X-ray studies daily. Two real-world reading-room failures stop generic LLMs from being trusted at sign-off: (1) every radiologist has strict personal reporting preferences (organ-subheaded vs. prose findings, numbered vs. bulleted impressions, declarative phrasing without filler verbs), and (2) standard SFT models frequently hallucinate unexamined anatomy under real dictation edge cases — inventing <em>"patent intracranial vessels / normal flow voids"</em> on a non-contrast head CT, describing a <em>"uterus"</em> or <em>"prostate"</em> when patient sex is unknown, or keeping a retracted spoken self-correction in the final legal report. Every rubric rule and all 6 adversarial clinical safety traps in this submission were engineered directly from real reading-room error modes.</p>
+  </section>
 
   <section>
     <h2>1. The Core Finding: SFT Creates a Clinical Safety Regression; 5.4 Minutes of KL-Anchored Offline GRPO Fixes It</h2>
