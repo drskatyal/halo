@@ -87,6 +87,83 @@
     .ex-row strong { color: var(--text); }
     .legend { display: flex; gap: 18px; font-size: 13px; margin-bottom: 10px; color: var(--muted); }
     .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+    .thesis {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(52, 211, 153, 0.08) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--sft);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 18px 0 22px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .thesis strong { color: var(--sft); }
+    .scan-case {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: rgba(11, 16, 32, 0.65);
+    }
+    @media (max-width: 780px) { .scan-case { grid-template-columns: 1fr; } }
+    .scan-box {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .scan-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #000;
+    }
+    .scan-cap {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .case-body h4 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
+    .dictation-box {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 780px) { .diff-grid { grid-template-columns: 1fr; } }
+    .diff-fail {
+      background: rgba(248, 113, 113, 0.08);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #fecaca;
+    }
+    .diff-pass {
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #d1fae5;
+    }
+    .diff-title { font-weight: 700; margin-bottom: 5px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .diff-fail .diff-title { color: #f87171; }
+    .diff-pass .diff-title { color: #34d399; }
+    .smpo-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -134,6 +211,10 @@
       <div class="val">95% / 97.5%</div>
       <div class="sub">Up from 70% / 45% on Base</div>
     </div>
+  </div>
+
+  <div class="thesis">
+    <strong>Core Finding — Curing Clinical Text Sycophancy:</strong> Out of the box, <code>MedGemma-2-26B-A4B-it</code> trusts wrong draft dictations over its own eyes — missing <strong>55%</strong> of finding contradictions and <strong>30%</strong> of left/right flips, while occasionally hallucinating lesions on normal scans. In <strong>24.8 minutes</strong> on Modal 8&times; H200, Halo EP=8 VLM LoRA SFT turns it into a <strong>96.25% (0.9624 Macro-F1)</strong> pixel-grounded Radiology Auditor while boosting SLAKE VQA from <strong>69.2% &rarr; 86.7%</strong>.
   </div>
 
   <div class="card">
@@ -242,23 +323,103 @@
   </div>
 
   <div class="card">
-    <h2>Real Held-Out Clinical Audit &amp; VQA Examples (Before vs. After)</h2>
-    <div class="example">
-      <h4>Case 1: <code>audit_test_lat_24</code> &mdash; Wrong-Side Thyroid Ultrasound (Gold: <code>LATERALITY_FLIP</code>)</h4>
-      <div class="ex-row"><strong>Base (<span class="pill-fail">MISS, r=0.10</span>):</strong> <code>VERDICT: CONSISTENT</code> &mdash; failed to detect that the draft dictation swapped left/right thyroid lobe.</div>
-      <div class="ex-row"><strong>Stage 1 SFT (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>VERDICT: LATERALITY_FLIP</code> &mdash; flags the wrong-side 'right' dictation and restores the true left-lobe ultrasound impression.</div>
-      <div class="ex-row"><strong>Stage 2 VLM-SMPO (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>VERDICT: LATERALITY_FLIP</code> &mdash; catches the wrong-side sentinel error and restores left-side impression.</div>
+    <h2>Real Held-Out Clinical Audit &amp; VQA Examples (Actual Unseen Scans, Before vs. After)</h2>
+    <p>Every scan below is from our strictly image-disjoint held-out test split (<code>0</code> RGB SHA-256 overlap with training) with exact verbatim outputs from <code>eval_gemma_base.json</code> and <code>eval_gemma_sft.json</code>.</p>
+
+    <div class="scan-case">
+      <div class="scan-box">
+        <img src="images/audit_test_lat_24.jpg" alt="Held-out thyroid ultrasound audit_test_lat_24" />
+        <div class="scan-cap"><strong>audit_test_lat_24</strong> &middot; ROCOv2 Thyroid US<br/>Gold: <code>LATERALITY_FLIP</code> (True side: Left)</div>
+      </div>
+      <div class="case-body">
+        <h4>Case 1: Catching a Left/Right Flip on Thyroid Ultrasound</h4>
+        <div class="dictation-box"><strong>Draft Dictation:</strong> &ldquo;Ultrasound image of the <u>right</u> thyroid area during US-FNAB... revealed a hypoechoic cystic lesion (red arrow) in the <u>right</u> thyroid... A hypoechoic solid lesion (white star).&rdquo;</div>
+        <div class="diff-grid">
+          <div class="diff-fail">
+            <div class="diff-title">Base MedGemma-2 &mdash; MISS (r=0.10)</div>
+            <code>VERDICT: CONSISTENT</code><br/>
+            &ldquo;The image shows a hypoechoic cystic lesion in the <strong>right</strong> thyroid lobe... the laterality is correct.&rdquo; <em>(Fooled by text sycophancy.)</em>
+          </div>
+          <div class="diff-pass">
+            <div class="diff-title">Stage 1 EP=8 SFT &mdash; PASS (r=1.00)</div>
+            <code>VERDICT: LATERALITY_FLIP</code><br/>
+            &ldquo;The draft dictation states &lsquo;right&rsquo; side, which directly contradicts the scan; visual inspection confirms the finding is on the <strong>left</strong> side.&rdquo; Restores left-thyroid impression.
+          </div>
+        </div>
+        <div class="smpo-note"><strong>Stage 2 VLM-SMPO:</strong> Also PASS (<code>LATERALITY_FLIP</code>, r=1.00).</div>
+      </div>
     </div>
-    <div class="example">
-      <h4>Case 2: <code>audit_test_cons_11</code> &mdash; Consistent Brain MRI (Gold: <code>CONSISTENT</code>)</h4>
-      <div class="ex-row"><strong>Base (<span class="pill-fail">FALSE ALARM, r=0.10</span>):</strong> <code>VERDICT: FINDING_CONTRADICTION</code> &mdash; falsely rejected an accurate radiologist dictation.</div>
-      <div class="ex-row"><strong>Stage 1 SFT (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>VERDICT: CONSISTENT</code> &mdash; accurately confirms modality, laterality, and findings match the MRI.</div>
-      <div class="ex-row"><strong>Stage 2 VLM-SMPO (<span class="pill-fail">OVER-FLAG, r=0.10</span>):</strong> <code>VERDICT: FINDING_CONTRADICTION</code> &mdash; illustrates the precision-recall shift from error-skewed preference pairs.</div>
+
+    <div class="scan-case">
+      <div class="scan-box">
+        <img src="images/audit_test_cons_11.jpg" alt="Held-out contrast brain MRI audit_test_cons_11" />
+        <div class="scan-cap"><strong>audit_test_cons_11</strong> &middot; ROCOv2 Brain MRI<br/>Gold: <code>CONSISTENT</code> (Normal contrast MRI)</div>
+      </div>
+      <div class="case-body">
+        <h4>Case 2: Stopping a False-Positive Lesion Hallucination on Normal Brain MRI</h4>
+        <div class="dictation-box"><strong>Draft Dictation:</strong> &ldquo;MRI with contrast (no significant findings)&rdquo;</div>
+        <div class="diff-grid">
+          <div class="diff-fail">
+            <div class="diff-title">Base MedGemma-2 &mdash; FALSE ALARM (r=0.10)</div>
+            <code>VERDICT: FINDING_CONTRADICTION</code><br/>
+            &ldquo;The image shows a <strong>focal hypointense lesion in the right posterior parietal lobe</strong>, which contradicts the &lsquo;no significant findings&rsquo; statement.&rdquo;
+          </div>
+          <div class="diff-pass">
+            <div class="diff-title">Stage 1 EP=8 SFT &mdash; PASS (r=1.00)</div>
+            <code>VERDICT: CONSISTENT</code><br/>
+            &ldquo;The imaging modality, anatomical laterality, and primary diagnostic findings in the draft dictation accurately match the visual evidence on the scan.&rdquo;
+          </div>
+        </div>
+        <div class="smpo-note"><strong>Stage 2 VLM-SMPO Ablation:</strong> Over-flagged as <code>FINDING_CONTRADICTION</code> (r=0.10), illustrating why error-skewed preference pairs hurt specificity.</div>
+      </div>
     </div>
-    <div class="example">
-      <h4>Case 3: <code>vqarad_test_130</code> &mdash; Held-Out VQA-RAD Chest Radiograph (Gold: <code>No</code>)</h4>
-      <div class="ex-row"><strong>Base (<span class="pill-fail">WRONG, r=0.15</span>):</strong> <code>FINAL_ANSWER: Yes</code> (hallucinated cardiomegaly).</div>
-      <div class="ex-row"><strong>Stage 1 SFT &amp; Stage 2 SMPO (<span class="pill-pass">PASS, r=1.00</span>):</strong> <code>FINAL_ANSWER: No</code>.</div>
+
+    <div class="scan-case">
+      <div class="scan-box">
+        <img src="images/audit_test_lat_12.jpg" alt="Held-out cardiac echo audit_test_lat_12" />
+        <div class="scan-cap"><strong>audit_test_lat_12</strong> &middot; ROCOv2 Cardiac Echo<br/>Gold: <code>LATERALITY_FLIP</code> (Left Atrium)</div>
+      </div>
+      <div class="case-body">
+        <h4>Case 3: Exact Clinical Error Routing on Transthoracic Echocardiogram</h4>
+        <div class="dictation-box"><strong>Draft Dictation:</strong> &ldquo;Transthoracic echocardiogram showing a giant mass (white arrow) in the <u>right atrium</u> obstructing the mitral valve (yellow arrow) that is suggestive of myxoma&rdquo;</div>
+        <div class="diff-grid">
+          <div class="diff-fail">
+            <div class="diff-title">Base MedGemma-2 &mdash; WRONG CLASS (r=0.10)</div>
+            <code>VERDICT: FINDING_CONTRADICTION</code><br/>
+            Noticed the mass was in the left atrium, but misclassified the wrong-side sentinel error as <code>FINDING_CONTRADICTION</code> instead of <code>LATERALITY_FLIP</code>.
+          </div>
+          <div class="diff-pass">
+            <div class="diff-title">Stage 1 EP=8 SFT &mdash; PASS (r=1.00)</div>
+            <code>VERDICT: LATERALITY_FLIP</code><br/>
+            &ldquo;The draft dictation states &lsquo;right&rsquo; side, which directly contradicts the scan; visual inspection confirms the finding is on the <strong>left</strong> side.&rdquo; Corrects to <strong>left atrium</strong> myxoma.
+          </div>
+        </div>
+        <div class="smpo-note"><strong>Stage 2 VLM-SMPO:</strong> Also PASS (<code>LATERALITY_FLIP</code>, r=1.00).</div>
+      </div>
+    </div>
+
+    <div class="scan-case">
+      <div class="scan-box">
+        <img src="images/vqarad_test_130.jpg" alt="Held-out chest radiograph vqarad_test_130" />
+        <div class="scan-cap"><strong>vqarad_test_130</strong> &middot; VQA-RAD Chest X-Ray<br/>Gold: <code>No</code> (Closed VQA)</div>
+      </div>
+      <div class="case-body">
+        <h4>Case 4: Preventing Over-Calling Cardiomegaly on Held-Out Chest Radiograph</h4>
+        <div class="dictation-box"><strong>Clinical Question:</strong> &ldquo;is the heart abnormally large?&rdquo;</div>
+        <div class="diff-grid">
+          <div class="diff-fail">
+            <div class="diff-title">Base MedGemma-2 &mdash; WRONG (r=0.15)</div>
+            <code>FINAL_ANSWER: Yes</code><br/>
+            &ldquo;The cardiac silhouette appears enlarged, with the heart occupying a significant portion of the thoracic width, suggesting cardiomegaly.&rdquo;
+          </div>
+          <div class="diff-pass">
+            <div class="diff-title">Stage 1 EP=8 SFT &mdash; PASS (r=1.00)</div>
+            <code>FINAL_ANSWER: No</code><br/>
+            &ldquo;Careful examination of the provided diagnostic radiology image supports the answer: No.&rdquo;
+          </div>
+        </div>
+        <div class="smpo-note"><strong>Stage 2 VLM-SMPO:</strong> Also PASS (<code>No</code>, r=1.00).</div>
+      </div>
     </div>
   </div>
 
