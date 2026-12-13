@@ -182,7 +182,7 @@
       vision-vs-dictation clinical safety auditing (ROCOv2).
     </p>
     <div class="meta">
-      <div><strong>Team lead:</strong> @drskatyal</div>
+      <div><strong>Team lead:</strong> @drskatyal (Dr. Sanyam Katyal, MD Radiologist &amp; Founder, FlowRad AI)</div>
       <div><strong>Platforms used:</strong> Halo (WhiteCircle), Modal (8x H200 EP=8 &amp; 1x H200), HuggingFace Hub</div>
       <div><strong>Primary Model:</strong> <a href="https://huggingface.co/sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft" target="_blank">sanyamkatyal/medgemma2-26b-radiology-vision-audit-sft</a></div>
       <div><strong>Stage 2 VLM-SMPO Ablation:</strong> <a href="https://huggingface.co/sanyamkatyal/medgemma2-26b-radiology-vision-audit-rlvr" target="_blank">sanyamkatyal/medgemma2-26b-radiology-vision-audit-rlvr</a></div>
@@ -214,7 +214,7 @@
   </div>
 
   <div class="thesis">
-    <strong>Core Finding — Curing Clinical Text Sycophancy:</strong> Out of the box, <code>MedGemma-2-26B-A4B-it</code> trusts wrong draft dictations over its own eyes — missing <strong>55%</strong> of finding contradictions and <strong>30%</strong> of left/right flips, while occasionally hallucinating lesions on normal scans. In <strong>24.8 minutes</strong> on Modal 8&times; H200, Halo EP=8 VLM LoRA SFT turns it into a <strong>96.25% (0.9624 Macro-F1)</strong> pixel-grounded Radiology Auditor while boosting SLAKE VQA from <strong>69.2% &rarr; 86.7%</strong>.
+    <strong>From the Reading Room (Clinical Motivation):</strong> As a practicing radiologist (MD Radiology, FlowRad AI), wrong-side (<em>Left &harr; Right</em>) dictation errors are among the most serious sentinel events in diagnostic imaging — yet during high-volume shifts, speech-recognition slips and side flips happen constantly. General medical VLMs fail as a second pair of eyes because of <strong>text sycophancy</strong>: out of the box, <code>MedGemma-2-26B-A4B-it</code> trusts wrong draft dictations over its own eyes, missing <strong>55%</strong> of finding contradictions and <strong>30%</strong> of left/right flips while occasionally hallucinating lesions on normal scans. In <strong>24.8 minutes</strong> on Modal 8&times; H200, Halo EP=8 VLM LoRA SFT turns it into a <strong>96.25% (0.9624 Macro-F1)</strong> pixel-grounded Radiology Auditor while boosting SLAKE VQA from <strong>69.2% &rarr; 86.7%</strong>.
   </div>
 
   <div class="card">
